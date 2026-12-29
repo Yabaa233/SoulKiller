@@ -2,35 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-///<summary>
-
-
-////// 弾丸のテスト
-
-
-///</summary>
 public class BulletTest : MonoBehaviour
 {
-    //移動速度
+    //移动速度
     public float speed = 20f;
-    public GameObject shotter;//Launcher
+    public GameObject shotter;//发射人
     public GameObject muzzlePrefab;
 	public GameObject hitPrefab;
     public List<GameObject> trails;
-    //物理学
+    //物理
     Rigidbody myRigidbody;
 
-    //初期化
+    //初始化
     public void Awake()
     {
         myRigidbody = gameObject.AddComponent<Rigidbody>();
         myRigidbody.constraints = RigidbodyConstraints.FreezeRotation;
         myRigidbody.useGravity = false;
     }
-
-    /// <summary>
-    /// テストの初期化
-    /// </summary>
     public void Init()
     {
         
@@ -43,7 +32,7 @@ public class BulletTest : MonoBehaviour
 
     private void Start()
     {
-        //特殊効果リソースの接続
+        //特效资源接入
         // if(muzzlePrefab != null)
         // {
         //     var muzzleVFX = Instantiate (muzzlePrefab, transform.position, Quaternion.identity);
@@ -61,8 +50,8 @@ public class BulletTest : MonoBehaviour
         // myRigidbody.velocity = transform.forward * speed;
     }
 
-    private void OnEnable() {//往復活性化後に速度が同じであることを確認してください。
-        // //特殊効果リソースの接続
+    private void OnEnable() {//确保来回激活之后速度相同
+        // //特效资源接入
         if(muzzlePrefab != null)
         {
             var muzzleVFX = Instantiate (muzzlePrefab, transform.position, Quaternion.identity);
@@ -78,17 +67,14 @@ public class BulletTest : MonoBehaviour
         myRigidbody.useGravity = false;
     }
 
-    /// <summary>
-    /// テストの更新
-    /// </summary>
     private void Update() {
         transform.Translate(transform.forward * speed * Time.deltaTime, Space.World);
     }
 
     private void OnCollisionEnter(Collision other)
     {
-        // Debug.Log("Begin detection");
-        //特殊効果処理
+        // Debug.Log("进入检测");
+        //特效处理
         if(trails.Count > 0)
         {
             for (int i = 0; i < trails.Count; i++)
@@ -124,7 +110,7 @@ public class BulletTest : MonoBehaviour
                 Destroy(hitVFX, ps.main.duration);
         }
 
-        //ダメージ計算
+        //伤害计算 
         if (other.gameObject.layer == LayerMask.NameToLayer("Obstacle"))
         {
             StartCoroutine(DestroyParticle(0f));
@@ -139,7 +125,7 @@ public class BulletTest : MonoBehaviour
                     GameManager.Instance.EnemyAttack(shotter.GetComponent<BaseEnemyControl>());
                 }
             }
-            else if (other.gameObject.layer == 12)//盾に当たっても一度ダメージを与える必要があります。
+            else if (other.gameObject.layer == 12)//打到盾上也要造成一次伤害
             {
                 if (shotter != null)
                 {
@@ -151,13 +137,8 @@ public class BulletTest : MonoBehaviour
         StartCoroutine(DestroyParticle(0f));
     }
 
-    ///<summary>
 
 
-    ////// テストの終了
-
-
-    ///</summary>
     public IEnumerator DestroyParticle (float waitTime) {
 
 		if (transform.childCount > 0 && waitTime != 0) {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 /// <summary>
-/// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®ç¾åœ¨ã®ãƒãƒ•ï¼ˆèƒ½åŠ›ï¼‰ãƒ‘ãƒãƒ«
+/// ½ÇÉ«µ±Ç°µÄ Buff£¨ÄÜÁ¦£© Ãæ°å
 /// xushi
 /// </summary>
 public class BuffInfoPanel : BasePanel
@@ -12,19 +12,19 @@ public class BuffInfoPanel : BasePanel
 
     public BuffInfoPanel() : base(new UIType(path)) { }
 
-    //å·¦å´ã®å±æ€§ãƒãƒ•ãƒªã‚¹ãƒˆ
+    //×ó²àÊôĞÔbuffÁĞ±í
     GameObject propertyList;
-    //å³å´ã®æ­¦å™¨ãƒãƒ•ãƒªã‚¹ãƒˆ
+    //ÓÒ²àÎäÆ÷buffÁĞ±í
     GameObject weaponList;
-    //æˆ»ã‚‹ãƒœã‚¿ãƒ³
+    //·µ»Ø°´Å¥
     Button back;
 
-    //ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’åˆã‚ã¦é–‹ãã¾ã™ã‹ï¼Ÿ
+    //ÊÇ·ñÊÇµÚÒ»´Î´ò¿ª½çÃæ
     bool isFirst = true;
 
     Area_MainBuff area_MainBuff;
 
-    //ã‚µã‚¦ãƒ³ãƒ‰ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ã‚³ãƒ«ãƒ¼ãƒãƒ³
+    //ÒôĞ§Ğ­³Ì
     Coroutine soundCoro;
 
     public override void OnShow(params object[] para)
@@ -65,7 +65,7 @@ public class BuffInfoPanel : BasePanel
     {
         base.OnClose();
         Time.timeScale=1.0f;
-        //ä»¥å‰ã®UIã‚’ç ´å£Šã™ã‚‹
+        //Ïú»ÙÖ®Ç°µÄui
         foreach (var item in PanelManager.Instance.GetAllPanel("Buff_Property"))
         {
             item.Close();
@@ -81,7 +81,7 @@ public class BuffInfoPanel : BasePanel
 
         if (PanelManager.Instance.GetPanel("PausePanel") != null)
         {
-            //ä¸€æ™‚åœæ­¢ä¸­ã«èƒ½åŠ›ãƒ‘ãƒãƒ«ã‚’é–‹ã
+            //ÔÚ´ò¿ªÔİÍ£µÄÇé¿öÏÂ´ò¿ªÄÜÁ¦Ãæ°å
             Time.timeScale = 0f;
             coroutines.Add(MonoHelper.Instance.StartCoroutine(ReListenPause()));
         }
@@ -118,16 +118,16 @@ public class BuffInfoPanel : BasePanel
     }
 
 
-    //å·¦å´ã«ã‚¢ã‚¤ãƒ†ãƒ ï¼ˆãƒ†ã‚¹ãƒˆï¼‰ã‚’åŸ‹ã‚è¾¼ã‚€
+    //×ó²àÌî³äitem£¨²âÊÔ£©
     public void InitPropertyBuff()
     {
-        //ä»¥å‰ã®UIã‚’ç ´å£Šã™ã‚‹
+        //Ïú»ÙÖ®Ç°µÄui
         foreach (var item in PanelManager.Instance.GetAllPanel("Buff_Property"))
         {
             item.Close();
         }
 
-        //ç”Ÿæˆ
+        //Éú³É
         foreach (var item in BuffDataManager.Instance.playerCurrentBuff)
         {
             E_BuffKind buffKind=item.buffKind;
@@ -142,10 +142,10 @@ public class BuffInfoPanel : BasePanel
         }
         //Debug.Log("init");
     }
-    //å³å´ã«ã‚¢ã‚¤ãƒ†ãƒ ï¼ˆãƒ†ã‚¹ãƒˆï¼‰ã‚’åŸ‹ã‚ã‚‹
+    //ÓÒ²àÌî³äitem£¨²âÊÔ£©
     public void InitWeaponBuff()
     {
-        //ä»¥å‰ã®UIã‚’ç ´å£Šã™ã‚‹
+        //Ïú»ÙÖ®Ç°µÄui
         foreach (var item in PanelManager.Instance.GetAllPanel("Buff_Weapon"))
         {
             item.Close();
@@ -165,7 +165,7 @@ public class BuffInfoPanel : BasePanel
         }
     }
 
-    //ESCã§ãƒ‘ãƒãƒ«ã‚’é–‰ã˜ã‚‹
+    //ESC¹Ø±ÕÃæ°å
     public void EscClose(KeyCode keyCode)
     {
         if ((keyCode == KeyCode.Escape||keyCode==KeyCode.B)&&!isFirst)

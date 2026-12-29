@@ -5,17 +5,17 @@ using UnityEngine;
 public class BossMove_Dodge : StateMachineBehaviour
 {
     private BossControl boss;
-    [Header("スプリントアタックNode")]
+    [Header("冲刺攻击Node")]
     public ComboNode comboNode;
-    [Header("手を挙げる動作の割合")]
+    [Header("抬手动作占比")]
     public float speedUpPer = 0.4f;
-    [Header("スプリントアニメーションの手を挙げる再生速度を期待しています")]
+    [Header("期望冲刺动画的抬手播放速度")]
     public float animSpeed = 1.5f;
-    [Header("開始停止パーセンテージ")]
+    [Header("开始停止百分比")]
     public float stopPer = 0.75f;
-    [Header("スプリント力")]
+    [Header("冲刺力度")]
     public float dodgePower = 2.0f;
-    [Header("停止力")]
+    [Header("停止力度")]
     public float stopPower = 2.0f;
     public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
@@ -33,16 +33,16 @@ public class BossMove_Dodge : StateMachineBehaviour
     {
         if (stateInfo.normalizedTime < speedUpPer)
         {
-            boss.UpdatePlayerPosition();    //キャラクターの位置座標を更新する
+            boss.UpdatePlayerPosition();    //更新角色位置坐标
             animator.speed = animSpeed / stateInfo.speed;
             boss.StopMove(stopPower);
         }
-        else if (stateInfo.normalizedTime > speedUpPer && stateInfo.normalizedTime < stopPer)  //持続的なスプリント
+        else if (stateInfo.normalizedTime > speedUpPer && stateInfo.normalizedTime < stopPer)  //持续冲刺
         {
             animator.speed = stateInfo.speed;
             boss.DodgeToPlayer(dodgePower);
         }
-        else if (stateInfo.normalizedTime > stopPer)     //スプリントが終了し、停止します。
+        else if (stateInfo.normalizedTime > stopPer)     //冲刺结束,停止
         {
             boss.StopMove(stopPower);
         }

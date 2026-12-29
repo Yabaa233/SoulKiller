@@ -5,7 +5,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 /// <summary>
-/// キャラクターのバフ表示パネルで、バフのアップグレード状況を表示します。
+/// �ڽ�ɫbuffչʾ��壬��ʾbuff���������
 /// xushi
 /// </summary>
 public class Btn_Buff : BasePanel
@@ -14,24 +14,24 @@ public class Btn_Buff : BasePanel
 
     public Btn_Buff() : base(new UIType(path)) { }
 
-    //バフ画像
+    //buffͼƬ
     Image img;
 
-    //アイコンの詳細情報
+    //ͼ����ϸ��Ϣ
     GameObject buffInfo;
-    //アイコンの詳細情報テキスト
+    //ͼ����ϸ��Ϣ����
     Text buffInfoT;
 
-    //渡されたホバー表示情報 親オブジェクト
+    //�������ͣչʾ��Ϣ ������
     GameObject buffInfoParent;
 
-    //現在のUIで使用されているコルーチン
+    //��ǰUI�õ���Э��
     Coroutine openBuffInfo;
 
-    //現在のバフレベル情報
+    //��ǰbuff�ȼ���Ϣ
     BuffLevelData levelData;
 
-    //現在、詳細を表示することは可能ですか？
+    //��ǰ�Ƿ����չʾ����
     bool canShow = true;
 
     public override void OnShow(params object[] para)
@@ -42,7 +42,7 @@ public class Btn_Buff : BasePanel
         UITool.addTriggersListener(EventTriggerType.PointerEnter, PointerEnter);
         UITool.addTriggersListener(EventTriggerType.PointerExit, PointerExit);
 
-        //親UIの表示コンポーネントを伝達します
+        //���ݸ�ui����ʾ���
         if (para.Length!=0)
         {
             if (para.Length == 3)
@@ -97,23 +97,23 @@ public class Btn_Buff : BasePanel
         OpenInfo();
     }
 
-    //ホバーで詳細情報を開く
+    //��ͣ����ϸ��Ϣ
     public void OpenInfo()
     {
         buffInfoT.text = levelData.levelDescribe;
         //buffInfo.transform.GetComponent<Image>().sprite = img.sprite;
-        //詳細情報を表示する
+        //��ʾ��ϸ��Ϣ
         buffInfo.transform.SetParent(buffInfo.transform.parent.parent.parent.parent);
         buffInfo.SetActive(true);
     }
-    //詳細情報を閉じる
+    //�ر���ϸ��Ϣ
     public void CloseInfo()
     {
         buffInfo.transform.SetParent(buffInfoParent.transform);
         buffInfo.SetActive(false);
     }
 
-    //canShowを変更する
+    //����canShow
     public void SwitchShow(bool a)
     {
         canShow = a;

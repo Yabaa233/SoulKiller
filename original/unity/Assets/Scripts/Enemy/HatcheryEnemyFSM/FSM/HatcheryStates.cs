@@ -36,7 +36,8 @@ public class HatcheryEnemy_IdleState : IState
     public void OnEnter()
     {
         parameter.animator.Play("Idle");
-
+        /*parameter.intervalTime = Time.time;*/
+        ///����״̬,��һ״̬����Ϊ:1.���� 2.�ܻ�
     }
     public void OnUpDate()
     {
@@ -58,24 +59,22 @@ public class HatcheryEnemy_IdleState : IState
     }
     public void OnLateUpDade()
     {
-        ///最初のフレームの実行
+        ///��һִ֡��
     }
     public void OnExit()
     {
-        ///ステータスが終了しました
+        ///�˳�״̬
     }
 }
-///<summary>
-
-////// 敵の状態、攻撃を受けると逃走状態に切り替わる
-
-///</summary>
+/// <summary>
+/// ��������״̬���������ܻ�����������������
+/// </summary>
 public class HatcheryEnemy_ProductionState : IState
 {
     private HatcheryEnemyFSM manager;
     private HatcheryEnemyParameter parameter;
-    private float beginProductionTime;///生産開始時間
-    private float needTime = 2f;///生産プロセスの時間、変更可能
+    private float beginProductionTime;///��ʼ������ʱ��
+    private float needTime = 2f;///�������̵�ʱ�䣬�ɱ����
     public HatcheryEnemy_ProductionState(HatcheryEnemyFSM _manager)
     {
         manager = _manager;
@@ -84,12 +83,12 @@ public class HatcheryEnemy_ProductionState : IState
     public void OnEnter()
     {
         parameter.animator.Play("Attack");
-        beginProductionTime = Time.time;///生産開始時間を記録する
+        beginProductionTime = Time.time;///��¼��ʼ����ʱ��
         
     }
     public void OnUpDate()
     {
-        if (parameter.getHit)///攻撃を受けると逃走状態に切り替わる
+        if (parameter.getHit)///���������ܻ��������ᱻ��ϡ�
         {
             manager.TranstionState(E_EnemyStateType.Hit);
             return;
@@ -97,8 +96,9 @@ public class HatcheryEnemy_ProductionState : IState
         if (Time.time >= needTime + beginProductionTime)
         {
             
-            ///1体の敵を生成する
-            GameObject son = manager.SonProduction(parameter.sonBorn);///生成位置は事前に設定された位置を使用します。
+            ///����һ��1������
+            GameObject son = manager.SonProduction(parameter.sonBorn);///���ɵ�λ�þ�������֮ǰԤ��׼���õ�����        
+            /*FMODUnity.RuntimeManager.PlayOneShot("event:/Monster/NorMal/duiduiBorn");                                                                        ///���Զ����ɵĶ��ӽ��в���*/
             son.transform.parent = manager.transform.parent;
             manager.gameObject.GetComponent<HatcheryEnemyControl>().room.enemyCount++;
             son.SetActive(true);
@@ -108,11 +108,11 @@ public class HatcheryEnemy_ProductionState : IState
     }
     public void OnLateUpDade()
     {
-        ///最初のフレームの実行
+        ///��һִ֡��
     }
     public void OnExit()
     {
-        ///生産が終了したら、アイドル状態に戻ります。
+        ///������˳��������Է���Idle����
     }
 
 }
@@ -121,7 +121,7 @@ public class HatcheryEnemy_HitState : IState
     private HatcheryEnemyFSM manager;
     private HatcheryEnemyParameter parameter;
     private float nextTime;
-    private float timeBtwState = 0.5f;///硬直停止時間
+    private float timeBtwState = 0.5f;///Ӳֱͣ��ʱ��
     public HatcheryEnemy_HitState(HatcheryEnemyFSM _manager)
     {
         manager = _manager;
@@ -131,7 +131,7 @@ public class HatcheryEnemy_HitState : IState
     {
         parameter.animator.Play("Hit");
         nextTime = Time.time;
-        ///ダメージ処理は既にcontrolスクリプトに移行されているため、省略します。parameter.enemyData.currentHealth -= 1; ///この部分はplayerのAttack値に置き換える必要があります。
+        ///�˺����������Ѿ�Ų����control�ű�������ʡ�ԣ�parameter.enemyData.currentHealth -= 1;///�����������Ӧ�滻Ϊplayer��Attack��ֵ
     }
     public void OnUpDate()
     {
@@ -155,7 +155,7 @@ public class HatcheryEnemy_HitState : IState
     }
     public void OnLateUpDade()
     {
-        //最初のフレームの実行
+        //��һִ֡��
     }
     public void OnExit()
     {
@@ -171,7 +171,7 @@ public class HatcheryEnemy_DeadState : IState
         manager = _manager;
         parameter = _manager.parameter;
     }
-    //TODO：母体の死亡処理
+    //TODO:ĸ����������
     public void OnEnter()
     {
         parameter.isDead = true;

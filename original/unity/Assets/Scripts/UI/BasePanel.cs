@@ -5,15 +5,15 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// すべてのインターフェースの基底クラスで、インターフェース情報と共通メソッドを保存します。
+/// 所有界面的基类，存放界面信息和通用方法
 /// xushi
 /// </summary>
 public class BasePanel
 {
-    //UI基本情報
+    //UI基本信息
     public UIType UIType { get; private set; }
 
-    //UIツール
+    //UI工具
     public UITool UITool { get; private set; }
 
     public BasePanel(UIType uIType)
@@ -21,45 +21,45 @@ public class BasePanel
         UIType = uIType;
     }
 
-    //UIが起動したすべてのコルーチン情報
+    //UI启动的所有协程信息
     protected List<Coroutine> coroutines;
 
-    //UIは更新が必要ですか？
+    //UI是否需要Update
     public bool ifNeedUpdate = false;
 
-    //初期化読み込み
+    //初始化加载
     public void Init(UITool tool){
-        //肌
-        // GameObject skinPrefab = ResManager.LoadPrefab(skinPath); //リソースロードモジュールは後で補充する必要があります
+        //皮肤
+        // GameObject skinPrefab = ResManager.LoadPrefab(skinPath);//资源加载模块后续要补
 
-        //現在のUIのUIツール（現在のGameObject情報を含む）
+        //当前UI的UI工具（包括当前GameObject信息）
         UITool = tool;
         coroutines = new List<Coroutine>();
     }
-    //閉じる
+    //关闭
     public virtual void Close()
     {
         PanelManager.Instance.Close(UIType);
     }
 
-    //一時停止時に
+    //暂停时
     public virtual void OnPause()
     {
 
     }
 
-    //初期化時に
+    //初始化时
     public virtual void OnInit(){
 
     }
 
-    //表示するとき
+    //显示的时候
     public virtual void OnShow(params object[] para){
         
     }
-    //閉じる時に
+    //关闭的时候
     public virtual void OnClose(){
-        //すべてのコルーチンを閉じる
+        //关闭所有协程
         if (coroutines != null)
             foreach (var item in coroutines)
             {
@@ -67,23 +67,23 @@ public class BasePanel
             }
     }
 
-    //アップデート配布時間の受信
+    //接收分发Update时间
     public virtual void Update()
     {
 
     }
 
-    //マウスエンターメソッド
+    //鼠标进入方法
     public virtual void PointerEnter(BaseEventData data)
     {
 
     }
-    //マウスアウトメソッド
+    //鼠标移出方法
     public virtual void PointerExit(BaseEventData data)
     {
 
     }
-    //マウスクリック方法
+    //鼠标点击方法
     public virtual void PointerClick(BaseEventData data)
     {
 

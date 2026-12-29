@@ -4,22 +4,20 @@ using UnityEngine;
 
 
 // [CreateAssetMenu(menuName = "ScriptableObject/Battle/GunEmyStateData")]
-///<summary>
-
-////// 敵を遠距離から攻撃するための記述ファイル、すべての属性はここに配置されます。
-
-///</summary>
+/// <summary>
+/// 远距离攻击敌人的描述文件，所有属性都放在这里
+/// </summary>
 public class longEmyStateData_SO : ScriptableObject
 {
-    [Header("攻撃距離")]
+    [Header("攻击距离")]
     public float attackDistance;
-    [Header("攻撃間隔")]
+    [Header("攻击间隔")]
     public float attackSpeed;
-    [Header("基本移動速度")]
+    [Header("基础移动速度")]
     public float moveSpeed;
-    [Header("攻撃音効")]
+    [Header("攻击音效")]
     public FMODUnity.EventReference attackSound;
-    [Header("フラッシュサウンドエフェクト")]
+    [Header("闪现音效")]
 
     public FMODUnity.EventReference shiftSound;
 

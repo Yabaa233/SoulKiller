@@ -2,63 +2,61 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 /// <summary>
-/// ã™ã¹ã¦ã®ãƒãƒ•æƒ…å ±ã‚’ä¿å­˜ã™ã‚‹
+/// ´¢´æËùÓĞµÄbuffĞÅÏ¢
 /// xushi
 /// </summary>
 [CreateAssetMenu(menuName = "ScriptableObject/UI/BuffInfoList")]
 public class BuffInfoListSO : ScriptableObject
 {
-    //ãƒãƒ•ãƒªã‚¹ãƒˆ
+    //buffÁĞ±í
     public List<BuffItemData> buffItems;
 
 }
 /// <summary>
-/// ãƒãƒ•ã®ã‚¢ã‚¤ã‚³ãƒ³ã€èª¬æ˜ãªã©ã®æƒ…å ±ã‚’ä¿å­˜ã—ã¾ã™ã€‚
+/// ´¢´æbuffµÄÍ¼±ê¡¢ÃèÊöµÈĞÅÏ¢
 /// </summary>
 [System.Serializable]
 public class BuffItemData
 {
-    //ãƒãƒ•å
+    //buffÃû³Æ
     public string buffName;
-    //ãƒãƒ•ã®ç¨®é¡
+    //buffÖÖÀà
     public E_BuffKind buffKind;
-    //ãƒãƒ•ã‚¢ã‚¤ã‚³ãƒ³
+    //buffÍ¼±ê
     public Sprite buffSprite;
-    //ãƒãƒ•ã®èª¬æ˜
+    //buffÃèÊö
     [TextArea]
     public string buffDescribe;
-    //ãƒãƒ•ã®ã‚¹ãƒˆãƒ¼ãƒªãƒ¼ãƒãƒƒã‚¯ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰
+    //buff¹ÊÊÂ±³¾°
     [TextArea]
     public string buffStory;
-    //ãƒãƒ•ãƒ¬ãƒ™ãƒ«
+    //buffµÈ¼¶
     public List<BuffLevelData> buffLevelDatas;
 
-    //ã‚¹ãƒ†ãƒ¼ã‚¸é–¢é€£
-    //å‹åˆ©æ¡ä»¶
+    //¹Ø¿¨Ïà¹Ø
+    //Ê¤ÀûÌõ¼ş
     [TextArea]
     public string Levelcondition;
-    //ã‚¹ãƒ†ãƒ¼ã‚¸ã®ãƒ’ãƒ³ãƒˆ
+    //¹Ø¿¨ÌáÊ¾
     [TextArea]
     public string LevelTips;
 
-    //ãƒãƒ•ãƒ†ã‚­ã‚¹ãƒˆã‚¢ã‚¤ã‚³ãƒ³
+    //buffÎÄ×ÖÍ¼±ê
     public Sprite buffSpriteText;
 }
-///<summary>
-
-////// ç¾åœ¨ã®ãƒãƒ•ãƒ¬ãƒ™ãƒ«ã®æƒ…å ±ã‚’ä¿å­˜ã™ã‚‹
-
-///</summary>
+/// <summary>
+/// ´¢´æbuffµ±Ç°µÈ¼¶µÄĞÅÏ¢
+/// </summary>
 [System.Serializable]
 public class BuffLevelData
 {
-    //ç¾åœ¨ã®ãƒ¬ãƒ™ãƒ«
+    //µ±Ç°µÈ¼¶
     public int curLevel;
-    //ãƒ©ãƒ³ã‚¯å
+    //µÈ¼¶Ãû³Æ
     public string levelName;
-    //ãƒ©ãƒ³ã‚¯ã‚¢ã‚¤ã‚³ãƒ³
+    //µÈ¼¶Í¼±ê
     public Sprite levelSprite;
-    //ãƒ¬ãƒ™ãƒ«ã®èª¬æ˜
+    //µÈ¼¶ÃèÊö
     [TextArea]
     public string levelDescribe;
 }

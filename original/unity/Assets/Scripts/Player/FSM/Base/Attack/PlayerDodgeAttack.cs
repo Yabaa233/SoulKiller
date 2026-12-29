@@ -4,16 +4,16 @@ using UnityEngine;
 
 public class PlayerDodgeAttack : StateMachineBehaviour
 {
-    private PlayerControl currentPlayer;    //現在のキャラクター
-    public ComboNode curComboNode;    //現在の攻撃コンボ
-    [Header("ステップが開始する時間点")]
+    private PlayerControl currentPlayer;    //当前角色
+    public ComboNode curComboNode;    //当前攻击的连招
+    [Header("冲刺开始的时间点")]
     public float dodgeStartPer = 0.4f;
-    [Header("ステップの速度")]
+    [Header("冲刺速度")]
     public float dodgeSpeed = 1.0f;
     private bool dodged = false;
     private Vector3 resDir = new Vector3();
-    [Header("移動可能なパーセンテージ")] public float movePercent = 0.95f;  //アニメーション終了のパーセンテージ
-    [Header("攻撃につながるパーセンテージ")] public float attackPercent = 0.5f;  //アニメーション終了のパーセンテージ
+    [Header("可以移动的百分比")] public float movePercent = 0.95f;  //动画播放结束的百分比
+    [Header("可以衔接攻击的百分比")] public float attackPercent = 0.5f;  //动画播放结束的百分比
 
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
@@ -22,7 +22,7 @@ public class PlayerDodgeAttack : StateMachineBehaviour
             currentPlayer = animator.gameObject.GetComponent<PlayerControl>();
         }
         currentPlayer.PlayerAttackMove_Plunge();
-        currentPlayer.ChangeCombo(curComboNode);    //プレイヤーのComboNodeを切り替えます
+        currentPlayer.ChangeCombo(curComboNode);    //切换Player的ComboNode
         dodged = false;
     }
 
@@ -32,17 +32,17 @@ public class PlayerDodgeAttack : StateMachineBehaviour
         {
             dodged = true;
             resDir = (currentPlayer.targetPoint - currentPlayer.transform.position).normalized * dodgeSpeed;
-            currentPlayer.PlayerAttackMove_Plunge();    //方向を再設定します
+            currentPlayer.PlayerAttackMove_Plunge();    //重新设置朝向
             currentPlayer.OpenTrigger();
             currentPlayer.CreateEffect();
             currentPlayer.PlayerForceMove(resDir);
         }
         if (stateInfo.normalizedTime > attackPercent)
         {
-            //すべての状態を回復します。
+            //恢复各状态
             animator.SetBool("canAttack", true);
         }
-        if (stateInfo.normalizedTime > movePercent) //まだ少し硬直時間が残っています
+        if (stateInfo.normalizedTime > movePercent) //留一点硬直时间
         {
             animator.SetBool("canDodge", true);
             animator.SetBool("canMove", true);

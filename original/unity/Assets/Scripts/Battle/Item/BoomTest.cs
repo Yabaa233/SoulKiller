@@ -5,87 +5,72 @@ using UnityEngine;
 
 public class BoomTest : MonoBehaviour
 {
-    public float time = 3;          // A点からBまでの所要時間
+    public float time = 3;          // 代表从A点出发到B经过的时长
     public Transform pointA;        // 点A
     public Transform pointB;        // 点B
-    public GameObject shotter;      // Launcher
+    public GameObject shotter;      // 发射人
     public float g = -10;           // 重力加速度
-    private bool isBoom = false;    // 初めて地面に触れ、爆発マークの準備をします。
-    private Vector3 speed;          // 初期速度ベクトル
-
-    private Rigidbody rb;           // 剛体コンポーネント
-    private float firstTouchTime;   // タッチタイミング
+    private bool isBoom = false;    // 第一次接触地面，准备爆炸标记
+    private Vector3 speed;          // 初速度向量
+/*    private Vector3 Gravity;        // 重力向量*/
+    private Rigidbody rb;           // 刚体组件
+    private float firstTouchTime;   // 触碰计时
     private bool inBlast;
-    ///<summary>
-
-    ////// 自分でpointAとpointBを登録して使用します。
-
-    ///</summary>
-    /*
-private void Awake()
+    /// <summary>
+    /// 使用自行注册pointA和pointB
+    /// </summary>
+    /*    private void Awake()
         {
             pointA = transform;
             pointB = GameObject.Find("Player").transform;
-        }
-*/
-    ///<summary>
- 　//爆発テスト
-    ///</summary>
+        }*/
     void Start()
     {
         // rb = GetComponent<Rigidbody>();
         // inBlast = false;
         // //gameObject.GetComponent<Collider>().enabled = false;
- // // 物体をA点に置く
+        // // 将物体置于A点
         // transform.position = pointA.position + new Vector3(0,1,0);
  
- // // 式を使って初速度を計算する
+        // // 通过一个式子计算初速度
         // speed = new Vector3(
         //     (pointB.position.x - pointA.position.x) / time,
         //     (pointB.position.y - pointA.position.y) / time - 0.5f * g * time, 
         //     (pointB.position.z - pointA.position.z) / time);
  
- // // 重力の初速度は0です
+        // // 重力初始速度为0
         // rb.AddForce(speed, ForceMode.Impulse);
     }
 
-    /// <summary>
-    //テストの初期化
-    /// </summary>
     private void OnEnable() 
     {
         rb = GetComponent<Rigidbody>();
         inBlast = false;
         //gameObject.GetComponent<Collider>().enabled = false;
- // オブジェクトをA点に置きます。
+        // 将物体置于A点
         if(pointA != null && pointB != null)
         {
             pointB = GameManager.Instance.currentPlayer.transform;
             transform.position = pointA.position + new Vector3(0,1,0);
     
- // 式を使って初速度を計算する
+            // 通过一个式子计算初速度
             speed = new Vector3(
                 (pointB.position.x - pointA.position.x) / time,
                 (pointB.position.y - pointA.position.y) / time - 0.5f * g * time, 
                 (pointB.position.z - pointA.position.z) / time);
     
- // 重力の初速度は0です
+            // 重力初始速度为0
             rb.AddForce(speed, ForceMode.Impulse);
         }
     }
-    /// <summary>
-    //テストの更新
-    /// </summary>
     void FixedUpdate()
     {
- // 重力シミュレーション
- // transform.Translate(speed * Time.deltaTime); // 位置のシミュレーション
+        // 重力模拟
+        // transform.Translate(speed * Time.deltaTime); // 模拟位移
         // transform.Translate(Gravity * Time.deltaTime);
         ///<summary>
-
-        //着地時間が3秒を超えた場合、サブオブジェクトのトリガーを起動し、爆発が終了した後、オブジェクトプールに回収します。
-
-        ///</summary>
+        ///如果落地时间超过3秒，就启动子物体的trigger，并且在爆炸结束之后回收至对象池
+        /// </summary>
         if (isBoom)
         {
             if (Time.time > firstTouchTime + 3f)
@@ -105,19 +90,16 @@ private void Awake()
             }
         }
     }
-    ///<summary>
-
-    //地球検出
- /// タイマーと接触マークの起動が開始されます
-
-    ///</summary>
+    /// <summary>
+    /// 接触地面的检测
+    /// 会启动计时与接触标记
+    /// </summary>
     /// <param name="collision"></param>
     private void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.layer == LayerJudge("Ground"))
         {
-            /*Debug.Log("Enter Ground");
-*/
+            /*Debug.Log("Enter Ground");*/
             if (!isBoom)
             {
                 isBoom = true;
@@ -133,11 +115,9 @@ private void Awake()
             }
         }
     }
-    ///<summary>
-
-    ////// 検出をトリガー（複数フレーム）、playbodyにマークを付ける
-
-    ///</summary>
+    /// <summary>
+    /// 触发检测(多帧)，对playbody进行标记
+    /// </summary>
     /// <param name="other"></param>
     private void OnTriggerStay(Collider other)
     {
@@ -146,11 +126,9 @@ private void Awake()
             inBlast = true;
         }
     }
-    ///<summary>
-
-    ////// 同期を保証し、プレイヤーが退出する際に現在の状態を更新します。
-
-    ///</summary>
+    /// <summary>
+    /// 保证同步，退出时更新玩家所处状态
+    /// </summary>
     /// <param name="other"></param>
     private void OnTriggerExit(Collider other)
     {
@@ -163,19 +141,12 @@ private void Awake()
     {
         return LayerMask.NameToLayer(LayerName);
     }
-    ///<summary>
-
-    ////// 送信者を設定します
-
-    ///</summary>
+    /// <summary>
+    /// 设置发射者
+    /// </summary>
     /// <param name="gameObject"></param>
     public void SetShotter(GameObject gameObject)
     {
         shotter = gameObject;
     }
-    ///<summary>
-
-    ////// テストの終了
-
-    ///</summary>
 }

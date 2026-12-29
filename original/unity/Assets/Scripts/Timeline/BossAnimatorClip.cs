@@ -18,8 +18,8 @@ public class BossAnimatorClip : PlayableAsset
     }
 }
 
-//TimeLineで制御されるボスの状態
+//TimeLine控制的Boss状态
 public enum E_BossClipState
 {
-    Boss_Dodge,//ボスラッシュ
+    Boss_Dodge,//Boss冲刺
 }

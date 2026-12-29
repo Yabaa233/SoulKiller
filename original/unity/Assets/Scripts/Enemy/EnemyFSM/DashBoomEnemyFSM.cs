@@ -7,36 +7,36 @@ using UnityEngine.AI;
 public class DashBoomEnemyParameter
 {
     public CharacterData enemyData;
-    public Animator animator;//アニメーションコントローラー
-    public GameObject _mainCamera;//カメラの位置
-    public Transform body;//体の部分
+    public Animator animator;//动画控制器
+    public GameObject _mainCamera;//相机位置
+    public Transform body;//身体部分
     public DBoomEmyStateData_SO enemyStateData;
     public Transform target;
     public bool ableAttact;
     public bool getHit;
-    public NavMeshAgent agent;//ナビゲーションコンポーネント
-    public Transform enemyPos;//自分の位置
+    public NavMeshAgent agent;//导航组件
+    public Transform enemyPos;//自己的位置
     public float moveSpeed;
-    public bool isDead;//死んでいるかどうか
-    public bool isDash;//スティックを押したかどうか
-    public bool isDizzy;//壁に衝突したかどうか
-    public bool isBoom;//自爆が開始されたかどうか
-    public bool playerIsStay;//プレイヤーが爆発範囲内にいるかどうか
+    public bool isDead;//是否已经死亡
+    public bool isDash;//是否施加过冲刺
+    public bool isDizzy;//是否撞到了墙体
+    public bool isBoom;//是否开启自爆
+    public bool playerIsStay;//玩家是否还在爆炸区域内
 }
 public class DashBoomEnemyFSM : BaseEnemyFSM
 {
     public DashBoomEnemyParameter parameter;
     // private IState currentState;
     // private Dictionary<E_EnemyStateType, IState> states = new Dictionary<E_EnemyStateType, IState>();
-    //必要なコンポーネントを取得する
+    //需要获取的组件
     public Rigidbody rb;
 
-    //補助計算の属性
+    //辅助计算的属性
     private Vector3 lastDir;
     
     private void Start()
     {
-        //必要なコンポーネントを取得する
+        //得到相应的组件
         rb = GetComponent<Rigidbody>();
 
         states.Add(E_EnemyStateType.Idle,new DBoomEnemy_IdleState(this));
@@ -48,34 +48,30 @@ public class DashBoomEnemyFSM : BaseEnemyFSM
         states.Add(E_EnemyStateType.Boom,new DBoomEnemy_BoomState(this));
 
 
-        TranstionState(E_EnemyStateType.Idle); //初期状態をIdleに設定し、初期状態を待機状態にします。
+        TranstionState(E_EnemyStateType.Idle); //初始化状态为Idle，设置初始状态为待机状态
     }
 
-    private void Update() {//ここで現在の状態機の更新を実行します
+    private void Update() {//在这里执行当前的状态机Update
         currentState.OnUpDate();
         FaceToCamera();
     }
     private void FixedUpdate() {
         lastDir = rb.velocity;
-        // Debug.Log("BoomDashの速度は：" + lastDir.magnitude);
+        // Debug.Log("BoomDash的速度为:"+ lastDir.magnitude);
     }
-    // public void TranstionState(E_EnemyStateType state)//状態変換メソッド
+    // public void TranstionState(E_EnemyStateType state)//转换方法
     // {
     //     if (currentState != null)
     //     {
-    //         currentState.OnExit();  //現在の状態を終了する前に状態を切り替えます
+    //         currentState.OnExit();  //切换状态先退出当前状态
     //     }
     //     currentState = states[state];
     //     currentState.OnEnter();
     // }
 
-    ///<summary>
-
-
-    ////// 敵をプレイヤーの左右に向ける
-
-
-    ///</summary>
+    /// <summary>
+    /// 让敌人朝向玩家的左右
+    /// </summary>
     public void RotateToTarget()
     {
         float  weight = parameter.target.transform.position.x - transform.position.x;
@@ -93,7 +89,7 @@ public class DashBoomEnemyFSM : BaseEnemyFSM
     }
 
     /// <summary>
-    /// オブジェクトをプレイヤーの方向に向けます
+    /// 让物体指向玩家方向
     /// </summary>
     /// <param name="other"></param>
     public void FaceToTarget()
@@ -103,13 +99,9 @@ public class DashBoomEnemyFSM : BaseEnemyFSM
         transform.rotation = Quaternion.LookRotation(lookVector);
     }
 
-    ///<summary>
-
-
-    ////// 自爆クラスの敵は特別な処理が必要です。
-
-
-    ///</summary>
+    /// <summary>
+    /// 自爆类敌人需要特殊处理
+    /// </summary>
     public void RecycleStatePanel()
     {
         BaseEnemyControl baseEnemyControl = gameObject.GetComponent<BaseEnemyControl>();
@@ -157,7 +149,7 @@ public class DashBoomEnemyFSM : BaseEnemyFSM
     private void OnCollisionEnter(Collision other) {
         if(other.transform.tag == "Wall")
         {
-            //衝突時の速度を反転させる
+            //碰撞时速度进行反弹
             Vector3 reflexAngle = Vector3.Reflect(lastDir,other.contacts[0].normal);
             rb.velocity = reflexAngle.normalized * lastDir.magnitude;
             parameter.isDizzy = true;

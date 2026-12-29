@@ -43,7 +43,7 @@ public class RoomTipPanel : BasePanel
         }
         returnButton.onClick.AddListener(CloseMySelf);
 
-        //一時的にメインパネルを非表示にします
+        //暂时隐藏主面板
         SetMainUIActive(false);
     }
 
@@ -51,7 +51,7 @@ public class RoomTipPanel : BasePanel
     public void CloseMySelf()
     {
         Time.timeScale = 1;
-        //メインパネルを表示する
+        //显示主面板
         SetMainUIActive(true);
         Close();
     }
@@ -63,7 +63,7 @@ public class RoomTipPanel : BasePanel
     }
     public void SetMainUIActive(bool state)
     {
-        // Debug.Log("It has been executed.");
+        // Debug.Log("运行了");
         BattleMainPanel battleMainPanel = PanelManager.Instance.GetPanel("BattleMainPanel") as BattleMainPanel;
         battleMainPanel.UITool.GetUI().SetActive(state);
 

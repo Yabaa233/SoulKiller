@@ -42,10 +42,10 @@ public class Area_MainBuff : BasePanel
     //����
      GameObject shieldGO;
 
-    ////能力パネルはすでに開いていますか？
+    ////是否已经打开能力面板
     //public bool isOpenBuff=false;
     //public bool isOpenPause=false;
-    ////先ほど能力パネルを閉じましたか？
+    ////是否刚刚关闭能力面板
     //public bool isBuffClosing=false;
     //public bool isOpenClosing = false;
 
@@ -85,13 +85,9 @@ public class Area_MainBuff : BasePanel
         PanelManager.Instance.KeyBoardUpdateAction -= OpenBuffInfo;
     }
 
-    ///<summary>
-
-
-    ////// 画面を更新するボタンが表示されます
-
-
-    ///</summary>
+    /// <summary>
+    /// 重新刷新界面按钮显示
+    /// </summary>
     public void RefreshBuffButton()
     {
         attackSwordGO.SetActive(false);
@@ -171,14 +167,14 @@ public class Area_MainBuff : BasePanel
             maxBullet.text = ((int)num).ToString();
     }
 
-    //能力パネルを開く
+    //打开能力面板
     public void OpenBuffInfo(KeyCode keyCode)
     {
         
         if (keyCode == KeyCode.Escape)
         {
             PanelManager.Instance.Open(new PausePanel());
-            //パネルを開くと現在の監視が停止します。
+            //打开面板则停止当前的监听
             PanelManager.Instance.KeyBoardUpdateAction -= OpenBuffInfo;
         }
         
@@ -186,7 +182,7 @@ public class Area_MainBuff : BasePanel
         {
             PanelManager.Instance.Open(new BuffInfoPanel());
 
-            //パネルを開くと現在の監視が停止します。
+            //打开面板则停止当前的监听
             PanelManager.Instance.KeyBoardUpdateAction -= OpenBuffInfo;
         }
     }

@@ -31,23 +31,23 @@ public class SelectPanel : BasePanel
 
     //????????????��????
     GameObject LeftFocusGO;
-    //能力タイトルを放棄する
+    //舍弃能力标题
     GameObject titleAbondon;
-    //能力タイトルのアップグレード
+    //升级能力标题
     GameObject titleLevelUp;
 
-    //能力背景を放棄する
+    //舍弃能力背景
     GameObject backCardAbondon;
-    //能力向上の背景
+    //升级能力背景
     GameObject backCardLevelUP;
 
     //??????
     //??????????buff???????????????????????
     int abandonBuffLevel;
-    //操作ヒントテキスト
+    //操作提示文字
     Text textTips;
 
-    //abandonのコルーチンを開く
+    //打开abandon的协程
     Coroutine openAbandon;
 
     public override void OnShow(params object[] para)
@@ -91,15 +91,15 @@ public class SelectPanel : BasePanel
         if (para.Length == 2)
             abandonBuffLevel = (int)para[1];
 
-        if ((string)para[0] == "Abandon")
+        if ((string)para[0] == "舍弃")
         {
             InitAbandonBuff();
-            textTips.text = "長押しで放棄";
+            textTips.text = "长按舍弃";
         }
         else
         {
             InitLevelUp();
-            textTips.text = "アップグレードをクリックしてください";
+            textTips.text = "点击升级";
         }
 
 
@@ -131,7 +131,7 @@ public class SelectPanel : BasePanel
         //???????buff?????4??
         if (BuffDataManager.Instance.playerCurrentBuff.Count < 4)
         {
-            Debug.Log("戻る" + BuffDataManager.Instance.playerCurrentBuff.Count);
+            Debug.Log("返回" + BuffDataManager.Instance.playerCurrentBuff.Count);
             Close();
             return;
         }
@@ -183,7 +183,7 @@ public class SelectPanel : BasePanel
     }
 
     /// <summary>
-    /// btn_abandonの呼び出しを遅延させて開く
+    /// 延迟调用btn_abandon打开
     /// </summary>
     /// <returns></returns>
     IEnumerator LateOpenAbandon(List<S_BuffKindAndLevel> buffShowList)

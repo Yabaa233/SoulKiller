@@ -4,41 +4,41 @@ using UnityEngine;
 
 public class Piece : MonoBehaviour
 {
-    //プレイヤーの攻撃は戦闘システムにカウントされません。
-    [Tooltip("Highest Health Points")] public float maxHealth = 100.0f;
-    [Tooltip("Current HP, fixed damage when attacked.")] public float curHealth = 100.0f;
-    [Tooltip("Damage value during close combat attack")] public float getSwordDamage = 20.0f;
-    [Tooltip("Damage value during bullet attack")] public float getShotDamage = 1.0f;
-    [Tooltip("Damage value during magic attack")] public float getMagicDamage = 15.0f;
+    //被玩家攻击不计入战斗系统
+    [Tooltip("最高血量")] public float maxHealth = 100.0f;
+    [Tooltip("当前血量 被攻击固定掉血")] public float curHealth = 100.0f;
+    [Tooltip("受到近战攻击时伤害值")] public float getSwordDamage = 20.0f;
+    [Tooltip("受到子弹攻击时伤害值")] public float getShotDamage = 1.0f;
+    [Tooltip("受到魔法攻击时伤害值")] public float getMagicDamage = 15.0f;
 
-    [Tooltip("Attack Power")] public float attack = 10;
-    [Tooltip("The power to defeat the player")] public float forcePower = 10;
-    [Header("Rising Related Parameters")]
-    [Tooltip("Rate of ascent")] public float upSpeed = 10.0f;
-    [Tooltip("Ascending altitude")] public float targetY = 3.0f;
-    [Tooltip("Ascending altitude")] public float upWait = 1.5f;
-    [Header("Horizontal Movement Related Parameters")]
-    [Tooltip("Horizontal moving speed")] public float mvoeSpeed = 10.0f;
-    [Header("Decline-related Parameters")]
-    [Tooltip("Descent speed")] public float downSpeed = 20.0f;
-    [Tooltip("ダウン待機")] public float downWait = 1.5f;
-    [Tooltip("Landing point location")] public float downTargetY = 10.0f;
-    [Header("Current state-related parameters")]
+    [Tooltip("攻击力")] public float attack = 10;
+    [Tooltip("击退玩家的力度")] public float forcePower = 10;
+    [Header("上升相关参数")]
+    [Tooltip("上升速度")] public float upSpeed = 10.0f;
+    [Tooltip("上升高度")] public float targetY = 3.0f;
+    [Tooltip("上升高度")] public float upWait = 1.5f;
+    [Header("平移相关参数")]
+    [Tooltip("平移速度")] public float mvoeSpeed = 10.0f;
+    [Header("下落相关参数")]
+    [Tooltip("下落速度")] public float downSpeed = 20.0f;
+    [Tooltip("下落等待")] public float downWait = 1.5f;
+    [Tooltip("下落落点位置")] public float downTargetY = 10.0f;
+    [Header("当前状态相关参数")]
     public bool isMoveing = false;
     public bool isAttacking = false;
-    [Header("KingまたはQueenかどうか")] public bool isKingOrQueen = false;
-    [Header("Kingかどうか")] public bool isKing;
-    [Header("Queenかどうか")] public bool isQueen;
-    [Header("Whether it's white or not.")] public bool isWhite;
+    [Header("是否是King或者Queen")] public bool isKingOrQueen = false;
+    [Header("是King")] public bool isKing;
+    [Header("是Queen")] public bool isQueen;
+    [Header("是白色方")] public bool isWhite;
 
-    [Header("Number of times the chess piece is hit and vibrates")] public float pieceHurtCount;
-    [Header("Duration of a single vibration when the chess piece is hit")] public float pieceHurtTime;
-    [Header("The coefficient of inverse proportionality between the damage value and the hit taken by the chess piece.")] public float pieceHurtPer;
-    [Header("Vibration and damage ratio curve when hit")] public AnimationCurve hurtEffCurve;
-    private IEnumerator moveToTartgetPoint; //現在の移動コルーチンを保存する
+    [Header("棋子受击震动次数")] public float pieceHurtCount;
+    [Header("棋子受击震动单次时间")] public float pieceHurtTime;
+    [Header("棋子受击与伤害值关联反比例系数")] public float pieceHurtPer;
+    [Header("受击时震动与伤害的比例曲线")] public AnimationCurve hurtEffCurve;
+    private IEnumerator moveToTartgetPoint; //存储当前运动协程
     private bool moveStarted;
-    private Collider weapon;    //攻撃範囲
-    private CheckerBoard checkerBoard;  //チェッカーボードスクリプト
+    private Collider weapon;    //攻击范围
+    private CheckerBoard checkerBoard;  //棋盘脚本
     private StateBar stateBar;
     private Material[] pieceMaterial;
     private bool isDead = false;
@@ -58,21 +58,21 @@ public class Piece : MonoBehaviour
     }
     private void Start()
     {
-        curHealth = maxHealth;  //HP初期化
+        curHealth = maxHealth;  //初始化血量
         if (isKingOrQueen)
         {
             checkerBoard.kingOrQueenCount++;
         }
         checkerBoard.pieceCount++;
         stateBar = PanelManager.Instance.GenerateCommonStatePanel(this.transform);
-        stateBar.SetPositionBias(new Vector3(0, 2, 0)); //HPバーのオフセット設定
+        stateBar.SetPositionBias(new Vector3(0, 2, 0)); //设置血条偏移
         curPlayerTF = GameManager.Instance.currentPlayer.transform;
     }
     private void OnDisable()
     {
         if (moveStarted)
         {
-            Debug.Log("The movement has been destroyed, restoring canNext.");
+            Debug.Log("正在移动被摧毁了，恢复canNext");
             checkerBoard.CanNext(true);
         }
         if (stateBar != null) stateBar.DestroyThis();
@@ -89,14 +89,10 @@ public class Piece : MonoBehaviour
         if (stateBar != null) stateBar.UpdateState(curHealth, maxHealth);
     }
 
-    ///<summary>
-
-
-    ////// 駒の移動
-
-
-    ///</summary>
-    /// <param name="targetPosition"> 移動先の目標地点 </param>
+    /// <summary>
+    /// 棋子移动
+    /// </summary>
+    /// <param name="targetPosition"> 移动到的目标点 </param>
     public void Move(Vector3 targetPosition)
     {
         moveStarted = true;
@@ -105,30 +101,30 @@ public class Piece : MonoBehaviour
     }
 
     /// <summary>
-    /// モバイル制御コルーチン
+    /// 移动控制协程
     /// </summary>
-    /// <param name="target"> 目的地 </param>
+    /// <param name="target"> 目标点 </param>
     /// <returns></returns>
     IEnumerator MoveToTartgetPoint(Vector3 target)
     {
-        float time = 0; //時間計測用
-        //リフトアップ
+        float time = 0; //计时用
+        //抬起
         if (pieceDownEff != null) Destroy(pieceDownEff);
-        isMoveing = true;   //移動が開始されると、プレイヤーは攻撃することができず、また他のプレイヤーからの攻撃も受けることができません。
+        isMoveing = true;   //开始移动，玩家无法攻击到，也无法攻击玩家
         while (transform.position.y < targetY)
         {
             transform.Translate(Vector3.up * Time.deltaTime * upSpeed, Space.World);
             yield return null;
         }
-        while (time < upWait) //スタンバイ
+        while (time < upWait) //等待
         {
             time += Time.deltaTime;
             yield return null;
         }
         time = 0;
-        //水平移動
+        //平移
         Vector3 curtarget = target;
-        curtarget.y = targetY;  //上下の動きを防ぐ
+        curtarget.y = targetY;  //防止上下位移
         Vector3 dir = curtarget - transform.position;
         while (dir.magnitude > 0.5f)
         {
@@ -136,24 +132,24 @@ public class Piece : MonoBehaviour
             dir = curtarget - transform.position;
             yield return null;
         }
-        //下降
-        isAttacking = true;     //攻撃状態開始
-        while (time < downWait) //ダウン待機
+        //下落
+        isAttacking = true;     //攻击状态开始
+        while (time < downWait) //下落等待
         {
             time += Time.deltaTime;
             yield return null;
         }
-        weapon.enabled = true;  //コライダーを有効にします
-        isMoveing = false;  //プレイヤーが攻撃可能になる
+        weapon.enabled = true;  //开启碰撞体
+        isMoveing = false;  //玩家可以攻击到了
         while (transform.position.y > downTargetY)
         {
             transform.Translate(Vector3.down * Time.deltaTime * downSpeed, Space.World);
             dir = curtarget - transform.position;
             yield return null;
         }
-        checkerBoard.CanNext(true);    //次のピースを進めてください。
-        weapon.enabled = false; //コライダーを無効にします
-        isAttacking = false;    //攻撃状態が終了しました。
+        checkerBoard.CanNext(true);    //可以下一步棋子
+        weapon.enabled = false; //关闭碰撞体
+        isAttacking = false;    //攻击状态结束
         pieceDownEff = Instantiate(checkerBoard.pieceDownEff, transform.position, Quaternion.identity, transform);
 
         FMODUnity.RuntimeManager.PlayOneShot("event:/Level/AoMan/qiziGround");
@@ -161,13 +157,9 @@ public class Piece : MonoBehaviour
         yield break;
     }
 
-    ///<summary>
-
-
-    ////// 駒がダメージを受けた時のヒットシェイク効果
-
-
-    ///</summary>
+    /// <summary>
+    /// 棋子受伤时的受击震动效果
+    /// </summary>
     /// <param name="damage"></param>
     /// <returns></returns>
     IEnumerator IE_PieceHurt(float damage)
@@ -199,13 +191,10 @@ public class Piece : MonoBehaviour
         yield break;
     }
 
-    ///<summary>
-
-
-    ////// 駒はプレイヤーによって破壊される可能性があります。また、プレイヤーが攻撃することも可能です。
-
-
-    ///</summary>
+    /// <summary>
+    /// 棋子可能被玩家摧毁
+    /// 也可以攻击玩家
+    /// </summary>
     /// <param name="other"></param>
     private void OnTriggerEnter(Collider other)
     {
@@ -240,16 +229,16 @@ public class Piece : MonoBehaviour
     }
 
     /// <summary>
-    /// weaponスクリプトからの呼び出し用
+    /// 供weapon脚本调用
     /// </summary>
     public void WeaponAttackPlayer()
     {
         GameManager.Instance.TrickAttackPlayer(AttackPlayer);
     }
     /// <summary>
-    /// プレイヤーの攻撃ロジック
+    /// 攻击玩家逻辑
     /// </summary>
-    /// <param name="curPlayer"> 現在のプレイヤーを取得 </param>
+    /// <param name="curPlayer"> 获取当前玩家 </param>
     private void AttackPlayer(PlayerControl curPlayer)
     {
         Vector3 dir = curPlayer.transform.position - transform.position;
@@ -262,21 +251,17 @@ public class Piece : MonoBehaviour
     }
 
     /// <summary>
-    /// weaponスクリプトからの呼び出し用
+    /// 供weapon脚本调用
     /// </summary>
     public void WeaponAttackEnemy(BaseEnemyControl baseEnemyControl)
     {
         GameManager.Instance.TrickAttackEnemy(AttackEnemy, baseEnemyControl);
     }
 
-    ///<summary>
-
-
-    ////// 小さなモンスターの攻撃ロジック
-
-
-    ///</summary>
-    /// <param name="enemy"> 現在のモンスターを取得 </param>
+    /// <summary>
+    /// 攻击小怪逻辑
+    /// </summary>
+    /// <param name="enemy"> 获取当前小怪 </param>
     private float AttackEnemy(BaseEnemyControl enemy)
     {
         Vector3 dir = enemy.transform.position - transform.position;
@@ -291,13 +276,9 @@ public class Piece : MonoBehaviour
         return attack;
     }
 
-    ///<summary>
-
-
-    ////// 現在の駒は攻撃により破壊されました。
-
-
-    ///</summary>
+    /// <summary>
+    /// 受击摧毁当前棋子
+    /// </summary>
     private void BreakThisPiece()
     {
         if (moveToTartgetPoint != null)
@@ -309,9 +290,9 @@ public class Piece : MonoBehaviour
             return;
         }
         isDead = true;
-        if (stateBar != null) stateBar.DestroyThis();   //ヘルスバーを閉じる
+        if (stateBar != null) stateBar.DestroyThis();   //关闭血条
         stateBar = null;
-        gameObject.GetComponent<BoxCollider>().enabled = false; //プレイヤーが通過できるようにする
+        gameObject.GetComponent<BoxCollider>().enabled = false; //让玩家可以通过
         if (isKingOrQueen)
         {
             BreakKingOrQueen();
@@ -329,7 +310,7 @@ public class Piece : MonoBehaviour
     }
 
     /// <summary>
-    /// キングとクイーンが全て壊され、結果として現在の駒も壊されました。
+    /// 因为King和Queen全部摧毁从而摧毁当前棋子
     /// </summary>
     public void BreakAllPiece_One()
     {
@@ -342,9 +323,9 @@ public class Piece : MonoBehaviour
             return;
         }
         isDead = true;
-        if (stateBar != null) stateBar.DestroyThis();   //ヘルスバーを閉じる
+        if (stateBar != null) stateBar.DestroyThis();   //关闭血条
         stateBar = null;
-        gameObject.GetComponent<BoxCollider>().enabled = false; //プレイヤーが通過できるようにする
+        gameObject.GetComponent<BoxCollider>().enabled = false; //让玩家可以通过
         if (isKingOrQueen)
         {
             BreakKingOrQueen();
@@ -357,13 +338,9 @@ public class Piece : MonoBehaviour
         checkerBoard.pieceCount--;
     }
 
-    ///<summary>
-
-
-    ////// 王と女王の破壊効果を発動する
-
-
-    ///</summary>
+    /// <summary>
+    /// 调用王和后的摧毁效果
+    /// </summary>
     private void BreakKingOrQueen()
     {
         if (isKing)
@@ -391,13 +368,9 @@ public class Piece : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    ///<summary>
-
-
-    ////// 破壊効果を発動する
-
-
-    ///</summary>
+    /// <summary>
+    /// 调用摧毁效果
+    /// </summary>
     public void BreakEffect()
     {
         pieceMaterial = transform.GetChild(0).gameObject.GetComponent<Renderer>().materials;
@@ -427,13 +400,9 @@ public class Piece : MonoBehaviour
         yield break;
     }
 
-    ///<summary>
-
-
-    ////// 死亡しているかどうかを確認します、trueはすでに死亡していることを示します。
-
-
-    ///</summary>
+    /// <summary>
+    /// 检查是否死亡,true代表已经死亡
+    /// </summary>
     /// <returns></returns>
     public bool CheckisDead()
     {

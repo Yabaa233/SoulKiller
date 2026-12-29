@@ -36,7 +36,7 @@ Material:
     - _Absorb: 1
     - _AbsorbHardness: 0.5
     - _AbsorbMaskSmoothness: 1
-    - _AbsorbRadius: 0
+    - _AbsorbRadius: 0.5
     - _AbsorbRotateScale: 20
     - _MidDownInterval: 0.3
     - _NormalScale: 0.836

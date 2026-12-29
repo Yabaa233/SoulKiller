@@ -5,16 +5,16 @@ using UnityEngine.UI;
 using System;
 
 
-//統一されたステータスバー
+//统一的状态栏
 public class StateBar : IDisposable
 {
-    //状態インスタンスを作成し取得する
+    //创建并且获得状态实例
     private GameObject statePanel;
-    //statepanelを保有するオブジェクト
+    //持有statepanel的物体
     private GameObject panelKeeper;
-    //座標オフセット
+    //坐标偏移
     private Vector3 bias;
-    //ヘルスバー画像関連
+    //血条图片相关
     private Image hpImage;
     private Image hpEffect;
     private bool disposedValue;
@@ -22,7 +22,7 @@ public class StateBar : IDisposable
 
     public StateBar(GameObject _statePanel,GameObject _panelKeeper)
     {
-        //対応するインスタンスを取得しました
+        //获取到对应的实例
         statePanel = _statePanel;
         panelKeeper = _panelKeeper;
 
@@ -30,19 +30,15 @@ public class StateBar : IDisposable
         hpEffect = statePanel.transform.Find("HpEffect").GetComponent<Image>();
     }
 
-    ///<summary>
-
-
-    ////// 更新方法
-
-
-    ///</summary>
+    /// <summary>
+    /// 更新方法
+    /// </summary>
     public void UpdateState(float currentHealth,float maxHealth)
     {
         statePanel.transform.localPosition = PanelManager.Instance.WorldPointToUILocalPoint(panelKeeper.transform.position + bias);
 
-        //ヘルスバーの更新
-        hpImage.fillAmount = currentHealth / maxHealth;//ヘルスバーのパーセンテージを設定する
+        //血条更新
+        hpImage.fillAmount = currentHealth / maxHealth;//设置血条的百分比
         if (hpEffect.fillAmount > hpImage.fillAmount)
         {
             hpEffect.fillAmount -= 0.001f;
@@ -54,9 +50,9 @@ public class StateBar : IDisposable
     }
 
     /// <summary>
-    /// オフセットを設定する
+    /// 设置偏移
     /// </summary>
-    /// <param name="_bias">Vector3オフセット</param>
+    /// <param name="_bias">Vector3偏移量</param>
     public void SetPositionBias(Vector3 _bias)
     {
         bias = _bias;
@@ -64,7 +60,7 @@ public class StateBar : IDisposable
 
 
     /// <summary>
-    /// スケールサイズを設定する
+    /// 设置Scale大小
     /// </summary>
     /// <param name="_scale">Vector3Scale</param>
     public void SetlocalScale(Vector3 _scale)
@@ -72,21 +68,17 @@ public class StateBar : IDisposable
         statePanel.GetComponent<RectTransform>().localScale = _scale;
     }
 
-    ///<summary>
-
-
-    ////// 現在のパネルを破壊する
-
-
-    ///</summary>
+    /// <summary>
+    /// 销毁当前面板
+    /// </summary>
     public void DestroyThis()
     {
-        // Debug.Log("It is not being executed.");
+        // Debug.Log("没有执行");
         GameObject.Destroy(statePanel);
     }
 
     /// <summary>
-    /// パネルホルダーに戻る
+    /// 返回面板持有者
     /// </summary>
     /// <returns></returns>
     public GameObject GetBuffKeeper()
@@ -95,7 +87,7 @@ public class StateBar : IDisposable
     }
 
     /// <summary>
-    /// ステータスパネルを戻す
+    /// 返回状态面板
     /// </summary>
     /// <returns></returns>
     public GameObject GetStatePanel()

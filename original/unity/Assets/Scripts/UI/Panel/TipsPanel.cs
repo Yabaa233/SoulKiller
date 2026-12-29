@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using DG.Tweening;
 
 /// <summary>
-/// ãƒ’ãƒ³ãƒˆãƒ‘ãƒãƒ«ã€ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒ’ãƒ³ãƒˆã®è¡¨ç¤º
+/// ÌáÊ¾Ãæ°å£¬Õ¹Ê¾Í¼ÎÄÌáÊ¾
 /// xushi
 /// </summary>
 public class TipsPanel : BasePanel
@@ -14,32 +14,32 @@ public class TipsPanel : BasePanel
 
     public TipsPanel() : base(new UIType(path)) { }
 
-    //ãƒ’ãƒ³ãƒˆã‚¿ã‚¤ãƒˆãƒ«
+    //ÌáÊ¾±êÌâ
     Text title;
 
-    //ç¾åœ¨ã®ãƒšãƒ¼ã‚¸ç•ªå·
+    //µ±Ç°Ò³Âë
     Text curPage;
     int curPageNum;
-    //ã™ã¹ã¦ã®ãƒšãƒ¼ã‚¸ç•ªå·
+    //ËùÓĞÒ³Âë
     Text totalPage;
     int totalPageNum;
-    //å·¦ã«ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã™ã‚‹ãƒœã‚¿ãƒ³
+    //Ïò×ó¹ö¶¯°´Å¥
     Button turnLeft;
-    //å³ã«ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã™ã‚‹ãƒœã‚¿ãƒ³
+    //ÏòÓÒ¹ö¶¯°´Å¥
     Button turnRight;
 
-    //æˆ»ã‚‹ãƒœã‚¿ãƒ³
+    //·µ»Ø°´Å¥
     Button backButton;
-    //ãƒšãƒ¼ã‚¸ãƒªã‚¹ãƒˆ
+    //Ò³ÃæÁĞ±í
     GameObject tipsItemList;
 
-    //ç¾åœ¨ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
+    //µ±Ç°¶¯»­
     Animator animator;
 
-    //ç¾åœ¨ã®ãƒ‡ãƒ¼ã‚¿
+    //µ±Ç°Êı¾İ
     TipsPanelSO tipsPanelSO;
 
-    //ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®ä½ç½®
+    //ContentÎ»ÖÃ×é
     //List<int> contentPositionList;
 
     public override void OnShow(params object[] para)
@@ -58,15 +58,15 @@ public class TipsPanel : BasePanel
         //animator = UITool.GetOrAddComponent<Animator>();
         PanelManager.Instance.KeyBoardUpdateAction += PanelSwitch;
 
-        //ç›£è¦–
+        //¼àÌı
         backButton.onClick.AddListener(Close);
         turnLeft.onClick.AddListener(TurnLeft);
         turnRight.onClick.AddListener(TurnRight);
 
-        //åˆæœŸåŒ–
+        //³õÊ¼»¯
         if (para.Length != 0)
         {
-            //ã‚¿ã‚¤ãƒˆãƒ«ã¨ãƒšãƒ¼ã‚¸ç•ªå·ã®åˆæœŸåŒ–
+            //³õÊ¼»¯±êÌâÓëÒ³Âë
             tipsPanelSO = (TipsPanelSO)para[0];
             title.text = tipsPanelSO.name;
             RefreshPages(1, tipsPanelSO.tipsPanelItems.Count);
@@ -76,7 +76,7 @@ public class TipsPanel : BasePanel
 
         //contentPositionList = new List<int>();
         int i = 0;
-        //ãƒšãƒ¼ã‚¸ãƒªã‚¹ãƒˆã®åˆæœŸåŒ–
+        //³õÊ¼»¯Ò³ÃæÁĞ±í
         foreach (var item in tipsPanelSO.tipsPanelItems)
         {
             i += 920;
@@ -98,7 +98,7 @@ public class TipsPanel : BasePanel
         PanelManager.Instance.KeyBoardUpdateAction -= PanelSwitch;
     }
 
-    //ã‚­ãƒ¼æ¤œå‡ºæ–¹æ³•
+    //°´¼ü¼ì²â·½·¨
     public void PanelSwitch(KeyCode keyCode)
     {
         if (keyCode == KeyCode.Q)
@@ -107,7 +107,7 @@ public class TipsPanel : BasePanel
             TurnRight();
     }
 
-    //ãƒšãƒ¼ã‚¸ã‚’æ›´æ–°ã™ã‚‹
+    //Ë¢ĞÂÒ³Âë
     public void RefreshPages(int curP,int totalP)
     {
         curPageNum = curP;
@@ -115,7 +115,7 @@ public class TipsPanel : BasePanel
         curPage.text = curP.ToString();
         totalPage.text = totalP.ToString();
     }
-    //å·¦ã«ãƒšãƒ¼ã‚¸ã‚’ã‚ãã‚‹ï¼ˆãƒšãƒ¼ã‚¸ã‚ãã‚Šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿï¼‰
+    //Ïò×ó·­Ò³(²¥·Å·­Ò³¶¯»­
     public void TurnLeft()
     {
         if (curPageNum != 1)
@@ -126,7 +126,7 @@ public class TipsPanel : BasePanel
             RefreshPages(curPageNum, totalPageNum);
         }
     }
-    //å³ã«ãƒšãƒ¼ã‚¸ã‚’ã‚ãã‚‹ï¼ˆãƒšãƒ¼ã‚¸ã‚ãã‚Šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿï¼‰
+    //ÏòÓÒ·­Ò³(²¥·Å·­Ò³¶¯»­
     public void TurnRight()
     {
         if (curPageNum != totalPageNum)
@@ -156,7 +156,7 @@ public class TipsPanel : BasePanel
     //    }
         
     //}
-    ////Contentã®ä½ç½®ã‚’å¤‰æ›´ã™ã‚‹
+    ////¸Ä±äContentµÄÎ»ÖÃ
     //public void PositionChange(float x,float y,bool isLeft)
     //{
     //    if(isLeft)

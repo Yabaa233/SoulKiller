@@ -5,11 +5,11 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
 /// <summary>
-/// UIの管理ツール、特定の子オブジェクトのコンポーネントを取得
+/// UI的管理工具，获取某个子对象的组件
 /// </summary>
 public class UITool 
 {
-    //現在のアクティビティパネル
+    //当前的活动面板
     GameObject activePanel;
 
     public UITool(GameObject panel)
@@ -17,20 +17,16 @@ public class UITool
         activePanel = panel;
     }
 
-    //現在のUIオブジェクトを返す
+    //返回当前UI对象
     public GameObject GetUI()
     {
         return activePanel;
     }
 
-    ///<summary>
-
-
-    ////// 現在のアクティビティパネルにコンポーネントを取得または追加します
-
-
-    ///</summary>
-    /// <typeparam name="T">コンポーネントタイプ</typeparam>
+    /// <summary>
+    /// 给当前的活动面板获取或添加一个组件
+    /// </summary>
+    /// <typeparam name="T">组件类型</typeparam>
     /// <returns></returns>
     public T GetOrAddComponent<T>() where T : Component
     {
@@ -40,14 +36,10 @@ public class UITool
         return activePanel.GetComponent<T>();
     }
 
-    ///<summary>
-
-
-    ////// 名前でサブオブジェクトを検索する
-
-
-    ///</summary>
-    /// <param name="name">子オブジェクト名</param>
+    /// <summary>
+    /// 根据名称查找一个子对象
+    /// </summary>
+    /// <param name="name">子对象名称</param>
     /// <returns></returns>
     public GameObject FindChildGameObject(string name)
     {
@@ -61,19 +53,15 @@ public class UITool
             }
         }
 
-        Debug.LogWarning($"{activePanel.name}内には{name}という名前のサブオブジェクトが見つかりません");
+        Debug.LogWarning($"{activePanel.name}里找不到名为{name}的子对象");
         return null;
     }
 
-    ///<summary>
-
-
-    ////// 名前に基づいて子オブジェクトのコンポーネントを取得します。
-
-
-    ///</summary>
-    /// <typeparam name="T">コンポーネントタイプ</typeparam>
-    /// <param name="name">子オブジェクトの名前</param>
+    /// <summary>
+    /// 根据名称获取一个子对象的组件
+    /// </summary>
+    /// <typeparam name="T">组件类型</typeparam>
+    /// <param name="name">子对象的名称</param>
     /// <returns></returns>
     public T GetOrAddComponentInChildren<T>(string name) where T : Component
     {
@@ -91,11 +79,11 @@ public class UITool
     public  delegate void MyMehod(BaseEventData pd);
 
     /// <summary>
-    /// eventTriggerのリスナーメソッドをバインドする
+    /// 绑定eventTrigger监听方法
     /// </summary>
-    /// <param name="obj">オブジェクト</param>
-    /// <param name="eventTriggerType">トリガータイプ</param>
-    /// <param name="myMehod">メソッドを呼び出す</param>
+    /// <param name="obj">物体</param>
+    /// <param name="eventTriggerType">触发类型</param>
+    /// <param name="myMehod">调用方法</param>
     public void addTriggersListener(EventTriggerType eventTriggerType, MyMehod myMehod,GameObject obj=null)
     {
         if (obj == null)
@@ -108,24 +96,24 @@ public class UITool
         trigger = obj.GetComponent<EventTrigger>();
 
         
-        //リスナーを追加する
+        //添加监听
         if (trigger.triggers.Count == 0)
         {
-            //エントリーコンテナを初期化する
+            //初始化entry容器
             trigger.triggers = new List<EventTrigger.Entry>();
         }
-        //デリゲートのインスタンス化
+        //实例化委托
         UnityAction<BaseEventData> callBack = new UnityAction<BaseEventData>(myMehod);
-        //エントリーオブジェクトのインスタンス化
+        //实例化entry对象
         EventTrigger.Entry entry = new EventTrigger.Entry();
-        //指定イベントトリガータイプ
+        //指定事件触发类型
         entry.eventID = eventTriggerType;
-        //リスナーを追加する
+        //添加监听
         entry.callback.AddListener(callBack) ;
 
         trigger.triggers.Add(entry);
 
-        //ドラッグアンドドロップのブロックを追加する
+        //添加拖拽屏蔽
         if(obj.GetComponent<ScrollTool>()==null)
             obj.AddComponent<ScrollTool>();
     }

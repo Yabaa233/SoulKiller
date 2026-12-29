@@ -10,56 +10,56 @@ public class RollingWindow : BasePanel
     static readonly string path = "UI/Panel/RollingWindow";
     public RollingWindow() : base(new UIType(path)) { }
 
-    //選択肢プレファブ体
+    //选项预制体
     private GameObject optionPrefab;
-    //オプショングループの親オブジェクト
+    //选项组的父对象
     private GameObject optionGroup;
-    //オプショングループ
+    //选项组
     private Transform[] options;
-    //選択肢の総数
+    //选项总数
     [Range(0,20)]
     private int optionNUm;
-    //選択肢の総数の半分
+    //选项总数的一半
     private float halfNum;
-    //選択肢と選択肢の位置
+    //选项和选项位置
     private Dictionary<Transform,Vector3> OptionP = new Dictionary<Transform, Vector3>();
-    //階層順序を調整する辞書
+    //调整层级顺序的字典
     private Dictionary<Transform,int> OptionS = new Dictionary<Transform, int>();
-    //回転中心
+    //旋转中心
     private Vector3 center = Vector3.zero;
-    //回転半径
+    //旋转半径
     private float R = 50f;
-    //回転速度
+    //旋转速度
     [Range(1f,100f)]
     private float speed;
-    //y軸のオフセット量、すべての要素が見えるようにします。
+    //y轴的偏移量，让每一个元素都能被看到
     private float yOffet;
     //最小透明度
     [Range(0,1)]
     public float minAlpha;
 
-    //選択項目のズームレベル
+    //选中项的缩放程度
     [Range(1,5)]
     public float firstS;
     [Range(0,1)]
-    public float minS;//最小スケール度
+    public float minS;//最小缩放程度
     [Range(0,1)]
-    public float tempS;//回転過程におけるスケーリングの程度
+    public float tempS;//旋转过程中的缩放程度
     [Range(0,0.5f)]
-    public float smoothSTime;//ズームのスムーズな時間
+    public float smoothSTime;//缩放的平滑时间
 
-    Coroutine currentPIE;//現在移動中のコルーチン
-    Coroutine[] SIE2;//すべてのスケーリングコルーチン
+    Coroutine currentPIE;//当前正在移动的协程
+    Coroutine[] SIE2;//所有的缩放协程
 
-    //枠線の色部分
-    Image[] border;//選択肢の枠線
-    [ColorUsage(true,false)]//最初のパラメータはAlphaチャンネルを表示するかどうか、二番目のパラメータはHDRを有効にするかどうかです。
-    public Color originColor;//初期の枠線の色
+    //边框颜色部分
+    Image[] border;//选项边框
+    [ColorUsage(true,false)]//第一个参数为是否显示Alpha通道，第二个参数为是否开启HDR
+    public Color originColor;//初始边框颜色
     [ColorUsage(true,false)]
-    public Color firstColor;//選択した枠線の色
+    public Color firstColor;//选中边框的颜色
 
-    private Button leftButton;//左ボタン
-    private Button rightButton;//右ボタン
+    private Button leftButton;//左按钮
+    private Button rightButton;//右按钮
 
     public override void OnInit()
     {
@@ -68,26 +68,26 @@ public class RollingWindow : BasePanel
     }
 
 
-    //関数部分の書き換え
+    //重写函数部分
     public override void OnShow(params object[] para)
     {
-        ////コンポーネントのバインディング
+        ////组件绑定
         //optionGroup = skin.transform.Find("Option").gameObject;
         //optionPrefab = optionGroup.transform.Find("Item").gameObject;
         //leftButton = skin.transform.Find("LeftButton").gameObject.GetComponent<Button>();
         //rightButton = skin.transform.Find("RightButton").gameObject.GetComponent<Button>();
 
-        //コンポーネントのバインディング
+        //组件绑定
         optionGroup = UITool.FindChildGameObject("Option");
         optionPrefab = UITool.FindChildGameObject("Item");
         leftButton = UITool.GetOrAddComponentInChildren<Button>("LeftButton");
         rightButton = UITool.GetOrAddComponentInChildren<Button>("RightButton");
 
-        //リスナーを追加する
+        //添加监听
         leftButton.onClick.AddListener(TurnLeft);
         rightButton.onClick.AddListener(TurnRight);
 
-        //データの初期化
+        //数据初始化
         optionNUm = 4;
         yOffet = 40;
         speed = 8;
@@ -99,19 +99,19 @@ public class RollingWindow : BasePanel
         originColor = Color.white;
         firstColor = Color.black;
 
-        //各種の配列を初期化する
+        //初始化各种数组
         SIE2 = new Coroutine[optionNUm];
         options = new Transform[optionNUm];
         border = new Image[optionNUm];
 
-        //生成ロジック
+        //生成逻辑
         Generate();
     }
     
     public void Generate()
     {
-        Debug.Log("サイクリックUIが生成されました");
-        for(int i=0;i<optionNUm - 1;i++)//-1は、最初のものがすでに生成され、プレファブテンプレートとして使用するためです。
+        Debug.Log("生成了循环UI");
+        for(int i=0;i<optionNUm - 1;i++)//-1是因为第一个已经生成了，用来当作预制体模板
         {
             GameObject go = GameObject.Instantiate(optionPrefab,Vector3.zero,Quaternion.identity,optionGroup.transform);
             go.name = i.ToString();
@@ -126,11 +126,11 @@ public class RollingWindow : BasePanel
             SetBorderColor(i,originColor);
         }
 
-        InitPos();//初期位置
-        InitSibling();//位置を整列する
-        SetAlpha();//要素の透明度を設定する
-        SetFristColor();//要素の色を設定する
-        // MonoHelper.Instance.StartCoroutine(SetScale());//スケールを設定する、現在はこの機能は不要
+        InitPos();//初始化位置
+        InitSibling();//对位置进行排列
+        SetAlpha();//设置元素透明度
+        SetFristColor();//设置元素颜色
+        // MonoHelper.Instance.StartCoroutine(SetScale());//设置缩放比例大小，暂时不需要这个功能
     }
 
     public void InitPos()
@@ -139,13 +139,13 @@ public class RollingWindow : BasePanel
 
         for(int i=0;i<optionNUm;i++)
         {
-            //対応する角度を設定する
+            //设置对应的角度
             angle = (360.0f/(float)optionNUm)* i *Mathf.Deg2Rad;
 
             float x = Mathf.Sin(angle) * R;
             float z = -Mathf.Cos(angle) * R;
 
-            //対応するオフセットを設定する
+            //设置对应的偏移量
             float y = 0;
             if(i!=0)
             {
@@ -156,7 +156,7 @@ public class RollingWindow : BasePanel
                 }
             }
 
-            //位置と辞書の初期化
+            //初始化位置和字典
             Vector3 temp = options[i].localPosition = new Vector3(0f,y,z);
             OptionP.Add(options[i],temp);
         }
@@ -164,10 +164,10 @@ public class RollingWindow : BasePanel
 
     public void InitSibling()
     {
-        //順序を設定する
+        //设置顺序
         for(int i=0;i<optionNUm;i++)
         {
-            //まだ半分も経っていません
+            //没有过半
             if( i <= halfNum)
             {
                 //偶数
@@ -181,19 +181,19 @@ public class RollingWindow : BasePanel
                     options[i].SetSiblingIndex((int)((optionNUm-1)/2) - i);
                 }
             }
-            else//半分以上
+            else//过半
             {
                 options[i].SetSiblingIndex(options[optionNUm - i].GetSiblingIndex());
             }
         }
-        //辞書に追加する
+        //添加到字典
         for(int i = 0;i<optionNUm;i++)
         {
             OptionS.Add(options[i],options[i].GetSiblingIndex());
         }
     }
 
-    //現在の選択肢のインデックスを取得する
+    //获取当前选项Index
     public int GetFirst()
     {
         for(int i = 0;i<optionNUm;i++)
@@ -203,13 +203,13 @@ public class RollingWindow : BasePanel
                 return i;
             }
         }
-        //見つからない識別子
+        //没有找到的标识
         return 233;
     }
 
     public void TurnLeft()
     {
-        Debug.Log("ボタンイベントをクリックしました");
+        Debug.Log("点击了按钮事件");
         MonoHelper.Instance.StartCoroutine(MoveLeft());
     }
 
@@ -228,10 +228,10 @@ public class RollingWindow : BasePanel
             tf.localPosition = Vector3.MoveTowards(tf.localPosition,target,tempspeed *Time.deltaTime);
             yield return null;
         }
-        //辞書の位置を更新する
+        //更新字典里的位置
         OptionP[tf] = target;
 
-        //透明度を設定する
+        //设置透明度
         SetAlpha();
 
         yield return null;
@@ -239,13 +239,13 @@ public class RollingWindow : BasePanel
 
     IEnumerator MoveLeft()
     {
-        //コルーチンの競合を避ける
+        //避免协程冲突
         if(currentPIE !=null)
         {
             yield return currentPIE;
         }
 
-        //一時的にズーム機能をオフにします。
+        //暂时不开启缩放功能
         // for(int i = 0;i<optionNUm;i++)
         // {
         //     if(SIE2[i] != null)
@@ -254,7 +254,7 @@ public class RollingWindow : BasePanel
         //     }
         // }
         
-        //属性領域をリセット
+        //重置属性区域
         int first = GetFirst();
         SetBorderColor(first,originColor);
         // ReSetScale();
@@ -288,7 +288,7 @@ public class RollingWindow : BasePanel
         
         // MonoHelper.Instance.StartCoroutine(SetScale());
 
-        SetFristColor();//要素の色を設定する
+        SetFristColor();//设置元素颜色
 
 
         yield return null; 
@@ -302,7 +302,7 @@ public class RollingWindow : BasePanel
             yield return currentPIE;
         }
 
-        //一時的にズーム機能をオフにします。
+        //暂时不开启缩放功能
         // for(int i = 0;i<optionNUm;i++)
         // {
         //     if(SIE2[i] != null)
@@ -312,22 +312,22 @@ public class RollingWindow : BasePanel
         // }
 
 
-        //属性領域をリセット
+        //重置属性区域
         int first = GetFirst();
         SetBorderColor(first,originColor);
         // ReSetScale();
         
-        //情報の保存：最後
+        //存储信息：最后
         Vector3 p = OptionP[options[optionNUm - 1]];
         int s = OptionS[options[optionNUm - 1]];
         Vector3 targetP;
 
-        //最後のものからループを開始します
+        //从最后一个开始循环
         for(int i = optionNUm - 1;i>=0;i--)
         {
             if(i ==0 )
             {
-                //目標の移動位置を確定する
+                //确定目标的移动位置
                 targetP = p;
                 OptionS[options[i]] = s;
             }
@@ -343,19 +343,19 @@ public class RollingWindow : BasePanel
 
         // MonoHelper.Instance.StartCoroutine(SetScale());
 
-        SetFristColor();//要素の色を設定する
+        SetFristColor();//设置元素颜色
 
 
         yield return null;
     }
 
-    private void SetAlpha()//Z値に基づいて透明度を動的に生成する
+    private void SetAlpha()//根据Z值动态生成透明度
     {
-        //Z値を計算する7つのポイント、つまり現在の選択肢、透明度が最大です。
+        //计算Z值的七点，即当前选项，透明度最大
         float startz = center.z - R;
         foreach(var option in OptionP)
         {
-            //透明度を計算する
+            //计算透明度
             float val = 1 - Mathf.Abs(option.Value.z - startz) / (2*R)*(1-minAlpha);
 
             Image[] img = option.Key.GetComponentsInChildren<Image>();
@@ -373,7 +373,7 @@ public class RollingWindow : BasePanel
 
         for(int i =0;i<optionNUm;i++)
         {
-            //現在のオプションの拡大率は個別に設定されています。
+            //当前选项的放大率是单独设置的
             if(i == first)
             {
                 SIE2[i] = MonoHelper.Instance.StartCoroutine(ChangeScale(options[i],firstS));
@@ -397,11 +397,11 @@ public class RollingWindow : BasePanel
         }
     }
 
-    // ズーム処理のコルーチン
+    // 缩放处理的协程
     IEnumerator ChangeScale(Transform tf,float targetS)
     {
         float temp = 0;
-        while(Mathf.Abs(tf.localScale.x - targetS) > 0.001)//同じスケールに到達できない可能性があるため、ここでは主にある範囲より小さいことが重要です。
+        while(Mathf.Abs(tf.localScale.x - targetS) > 0.001)//由于有可能永远都无法达到相同的缩放程度，所以这里主要是小于某个范围就行
         {
             float s = Mathf.SmoothDamp(tf.localScale.x,targetS,ref temp,smoothSTime);
             tf.localScale = Vector3.one * s;
@@ -411,11 +411,11 @@ public class RollingWindow : BasePanel
     }
 
 
-    //全体を中央に表示させ、上下の空間の差が大きすぎるのを避けてください。
+    //让整体居中显示，避免上下空间差距过大
     IEnumerator AlignCenter()
     {
-        //拡大縮小が完了したことを確認してください。
-        //一時的にズーム機能をオフにします。
+        //确保缩放已经完成了
+        //暂时不开启缩放功能
         // for(int i = 0;i<optionNUm;i++)
         // {
         //     if(SIE2[i] != null)
@@ -425,13 +425,13 @@ public class RollingWindow : BasePanel
         // }
 
         float a = options[0].GetComponent<RectTransform>().rect.height * options[0].localScale.x / 2f;
-        //偶数であれば
+        //如果为偶数的话
         if(optionNUm % 2 == 0)
         {
             float b = options[(int)halfNum].GetComponent<RectTransform>().rect.height * options[(int)halfNum].localScale.x / 2f;
             optionGroup.transform.localPosition = new Vector3(0,(-halfNum * yOffet + a - b)/2f,0);
         }
-        //奇数であるなら
+        //如果是奇数
         else
         {
             int temp = (optionNUm - 1) /2;
@@ -442,14 +442,14 @@ public class RollingWindow : BasePanel
         yield return null;
     }
 
-    private void SetBorderColor(int i,Color c)//色の設定方法
+    private void SetBorderColor(int i,Color c)//设置颜色的方法
     {
         border[i].color = c; 
     }
 
-    private void SetFristColor()//最初の色を設定する
+    private void SetFristColor()//设置第一个颜色
     {
-        //枠線の色を設定する
+        //设置边框颜色
         int first = GetFirst();
         SetBorderColor(first,firstColor);
     }

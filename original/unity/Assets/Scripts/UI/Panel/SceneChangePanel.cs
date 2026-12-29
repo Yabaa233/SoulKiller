@@ -23,7 +23,7 @@ public class SceneChangePanel : BasePanel
     public override void OnInit()
     {
         base.OnInit();
-        ifNeedUpdate = true;//更新するためのUpdateメソッドが必要です。
+        ifNeedUpdate = true;//需要Update方法来更新
     }
 
     public override void OnShow(params object[] para)
@@ -48,7 +48,7 @@ public class SceneChangePanel : BasePanel
     public override void Update()
     {
         base.Update();
-        if(asyncPercent>89f)//値を渡す最大値は90です。
+        if(asyncPercent>89f)//因为传值最大就是90
         {
             asyncPercent = 100f;
         }
@@ -63,7 +63,7 @@ public class SceneChangePanel : BasePanel
             currentPercent = asyncPercent;
         }
 
-        loadText.text = "読み込み中..." + currentPercent.ToString() + "%";
+        loadText.text = "加载中..." + currentPercent.ToString() + "%";
 
         if(currentPercent >= 99f)
         {
@@ -83,13 +83,9 @@ public class SceneChangePanel : BasePanel
         
     }
 
-    ///<summary>
-
-
-    ////// 目標パーセンテージを設定する
-
-
-    ///</summary>
+    /// <summary>
+    /// 设置目标百分比
+    /// </summary>
     /// <param name="asyncPercent"></param>
     public void SetPercent(float _asyncPercent)
     {
@@ -98,7 +94,7 @@ public class SceneChangePanel : BasePanel
 
 
     /// <summary>
-    /// ジャンプできるかどうかを返します。
+    /// 返回是否可以跳转了
     /// </summary>
     /// <returns></returns>
     public bool IFCanJump()

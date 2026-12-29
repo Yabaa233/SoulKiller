@@ -6,74 +6,74 @@ using BehaviorDesigner.Runtime;
 [System.Serializable]
 public class BossCD
 {
-    [Header("通常攻撃CD")]
+    [Header("普通攻击CD")]
     public CDClass canNormalAttack = new CDClass();
-    [Header("スキル攻撃のクールダウン")]
+    [Header("技能攻击CD")]
     public CDClass canSkillAttack = new CDClass();
-    [Header("銃スキル1攻撃CD")]
+    [Header("枪技能1攻击CD")]
     public CDClass canGunAttack1 = new CDClass();
-    [Header("銃スキル2攻撃CD")]
+    [Header("枪技能2攻击CD")]
     public CDClass canGunAttack2 = new CDClass();
-    [Header("杖スキル攻撃のCD")]
+    [Header("杖技能攻击CD")]
     public CDClass canStaffAttack = new CDClass();
-    [Header("召喚スキル攻撃のCD")]
+    [Header("召唤技能攻击CD")]
     public CDClass canSummonAttack = new CDClass();
-    [Header("ステップCD")]
+    [Header("冲刺CD")]
     public CDClass canDodge = new CDClass();
-    [Header("フラッシュCD")]
+    [Header("闪现CD")]
     public CDClass canFlash = new CDClass();
-    [Header("リバースフラッシュCD")]
+    [Header("反向闪现CD")]
     public CDClass canBackFlash = new CDClass();
-    [Header("ヘルスリジェネレーションCD")]
+    [Header("回血CD")]
     public CDClass canRestoreHealth = new CDClass();
-    [Header("バックシールドCD")]
+    [Header("回盾CD")]
     public CDClass canRestoreShield = new CDClass();
     [Header("狂暴CD")]
     public CDClass canRage = new CDClass();
 
     public void InitCD()
     {
-        GameManager.Instance.CDList.Add(canNormalAttack);   //通常攻撃
+        GameManager.Instance.CDList.Add(canNormalAttack);   //普攻
         canNormalAttack.curTime = 0;
         canNormalAttack.flag = false;
 
-        GameManager.Instance.CDList.Add(canSkillAttack);    //近接連続攻撃
+        GameManager.Instance.CDList.Add(canSkillAttack);    //近战连击
         canSkillAttack.curTime = 0;
         canSkillAttack.flag = false;
 
-        GameManager.Instance.CDList.Add(canGunAttack1);     //射撃1
+        GameManager.Instance.CDList.Add(canGunAttack1);     //射击1
         canGunAttack1.curTime = 0;
         canGunAttack1.flag = false;
 
-        GameManager.Instance.CDList.Add(canGunAttack2);     //シューティング2
+        GameManager.Instance.CDList.Add(canGunAttack2);     //射击2
         canGunAttack2.curTime = 0;
         canGunAttack2.flag = false;
 
-        GameManager.Instance.CDList.Add(canStaffAttack);    //ステッキ
+        GameManager.Instance.CDList.Add(canStaffAttack);    //法杖
         canStaffAttack.curTime = 0;
         canStaffAttack.flag = false;
 
-        GameManager.Instance.CDList.Add(canSummonAttack);   //召喚
+        GameManager.Instance.CDList.Add(canSummonAttack);   //召唤
         canSummonAttack.curTime = 0;
         canSummonAttack.flag = false;
 
-        GameManager.Instance.CDList.Add(canDodge);          //ステップ
+        GameManager.Instance.CDList.Add(canDodge);          //冲刺
         canDodge.curTime = 0;
         canDodge.flag = false;
 
-        GameManager.Instance.CDList.Add(canFlash);          //フラッシュ
+        GameManager.Instance.CDList.Add(canFlash);          //闪现
         canFlash.curTime = 0;
         canFlash.flag = false;
 
-        GameManager.Instance.CDList.Add(canBackFlash);      //リバースフラッシュ
+        GameManager.Instance.CDList.Add(canBackFlash);      //反向闪现
         canBackFlash.curTime = 0;
         canBackFlash.flag = false;
 
-        GameManager.Instance.CDList.Add(canRestoreHealth);  //回復
+        GameManager.Instance.CDList.Add(canRestoreHealth);  //回血
         canRestoreHealth.curTime = 0;
         canRestoreHealth.flag = false;
 
-        GameManager.Instance.CDList.Add(canRestoreShield);  //バックシールド
+        GameManager.Instance.CDList.Add(canRestoreShield);  //回盾
         canRestoreShield.curTime = 0;
         canRestoreShield.flag = false;
 
@@ -84,27 +84,27 @@ public class BossCD
     public void ClearnCD()
     {
         if (GameManager.Instance == null) return;
-        GameManager.Instance.CDList.Remove(canNormalAttack);   //通常攻撃
+        GameManager.Instance.CDList.Remove(canNormalAttack);   //普攻
 
-        GameManager.Instance.CDList.Remove(canSkillAttack);    //近接連続攻撃
+        GameManager.Instance.CDList.Remove(canSkillAttack);    //近战连击
 
-        GameManager.Instance.CDList.Remove(canGunAttack1);     //射撃1
+        GameManager.Instance.CDList.Remove(canGunAttack1);     //射击1
 
-        GameManager.Instance.CDList.Remove(canGunAttack2);     //シューティング2
+        GameManager.Instance.CDList.Remove(canGunAttack2);     //射击2
 
-        GameManager.Instance.CDList.Remove(canStaffAttack);    //ステッキ
+        GameManager.Instance.CDList.Remove(canStaffAttack);    //法杖
 
-        GameManager.Instance.CDList.Remove(canSummonAttack);   //召喚
+        GameManager.Instance.CDList.Remove(canSummonAttack);   //召唤 
 
-        GameManager.Instance.CDList.Remove(canDodge);          //ステップ
+        GameManager.Instance.CDList.Remove(canDodge);          //冲刺
 
-        GameManager.Instance.CDList.Remove(canFlash);          //フラッシュ
+        GameManager.Instance.CDList.Remove(canFlash);          //闪现
 
-        GameManager.Instance.CDList.Remove(canBackFlash);      //リバースフラッシュ
+        GameManager.Instance.CDList.Remove(canBackFlash);      //反向闪现
 
-        GameManager.Instance.CDList.Remove(canRestoreHealth);  //回復
+        GameManager.Instance.CDList.Remove(canRestoreHealth);  //回血
 
-        GameManager.Instance.CDList.Remove(canRestoreShield);  //バックシールド
+        GameManager.Instance.CDList.Remove(canRestoreShield);  //回盾
 
         GameManager.Instance.CDList.Remove(canRage);  //狂暴
     }
@@ -123,64 +123,64 @@ public enum E_BossAttackMode
 public class BossControl : MonoBehaviour
 {
     [Header("BossCD")] public BossCD bossCD;
-    [Header("ボスのバフマネージャー")] public CharacterBuffManager characterBuffManager = new CharacterBuffManager();
-    [Header("ボス属性テンプレート")] public CharacterData_SO tempCharaterData;
-    [Header("ボス属性")] public CharacterData bossData;
-    [Header("ボスの基本的な移動速度")] public float baseSpeed;
-    [Header("ボスが被弾した回数")] public float bossHurtCount;
-    [Header("ボスが一回の衝撃で揺れる時間")] public float bossHurtTime;
-    [Header("ボスが受けるダメージと反比例する係数")] public float bossHurtPer;
-    [Header("打撃時の振動とダメージの比率曲線")] public AnimationCurve hurtEffCurve;
+    [Header("Boss的Buff管理器")] public CharacterBuffManager characterBuffManager = new CharacterBuffManager();
+    [Header("Boss属性模板")] public CharacterData_SO tempCharaterData;
+    [Header("Boss属性")] public CharacterData bossData;
+    [Header("Boss基础移动速度")] public float baseSpeed;
+    [Header("Boss受击震动次数")] public float bossHurtCount;
+    [Header("Boss受击震动单次时间")] public float bossHurtTime;
+    [Header("Boss受击与伤害值关联反比例系数")] public float bossHurtPer;
+    [Header("受击时震动与伤害的比例曲线")] public AnimationCurve hurtEffCurve;
 
-    [Header("ボス攻撃モード")] public E_BossAttackMode bossAttackMode = E_BossAttackMode.init;
-    [Header("ボス浮遊砲")] public AutoGunControl autoGunControl;
-    [Header("ボスの体型モデル")] public Transform bossBody;
-    [Header("現在のComboNode")] public ComboNode comboNode;
-    [Header("目標のプレイヤー")] public GameObject targetPlayer;
-    [Header("ボスのバフ状態")] public int swordBuffLevel, gunBuffLevel, staffBuffLevel;
-    [Header("ボスの素材")] public Material mtr;
-    [Header("フィールドサイズは、逆転フラッシュの距離を制御するために使用されます。")] public float roomSize;
+    [Header("Boss攻击模式")] public E_BossAttackMode bossAttackMode = E_BossAttackMode.init;
+    [Header("Boss浮游炮")] public AutoGunControl autoGunControl;
+    [Header("Boss身体模型")] public Transform bossBody;
+    [Header("当前ComboNode")] public ComboNode comboNode;
+    [Header("目标Player")] public GameObject targetPlayer;
+    [Header("Boss的Buff情况")] public int swordBuffLevel, gunBuffLevel, staffBuffLevel;
+    [Header("Boss的材质")] public Material mtr;
+    [Header("场地尺寸 用于控制反向闪现的距离")] public float roomSize;
 
-    [Header("さまざまな状態")]
-    [Tooltip("あなたは死んだのですか？")] public bool isDead;
-    [Tooltip("あなたは打撃を受けることができますか？")] public bool canGetHit;
-    [Tooltip("邪魔してもいいですか？")] public bool canInter;
-    [Tooltip("中断されましたか？")] public bool interTrigger;
-    [Tooltip("あなたは激怒していますか？")] public bool isRageing;
-    [Tooltip("あなたは打たれていますか？")] public bool isHurting;
-    [Tooltip("血液をロックしましたか？")] public bool lockHealth = false;
-    [Tooltip("現在の段階")] public int stage;
+    [Header("各种状态")]
+    [Tooltip("是否死亡")] public bool isDead;
+    [Tooltip("是否可受击")] public bool canGetHit;
+    [Tooltip("是否可以打断")] public bool canInter;
+    [Tooltip("是否被打断了")] public bool interTrigger;
+    [Tooltip("是否处于狂暴")] public bool isRageing;
+    [Tooltip("是否正在受击")] public bool isHurting;
+    [Tooltip("是否锁血")] public bool lockHealth = false;
+    [Tooltip("当前阶段")] public int stage;
 
-    [Header("設定の内容")]
-    [Tooltip("フィールド上に召喚物は存在していますか？")] public bool hasFlower;
-    [Tooltip("フィールド上の召喚されたもの")] public GameObject bossFlower;
-    [Tooltip("攻撃特効の出現位置補正")] public Vector3 effectAtkPos = new Vector3(0.0f, 3.0f, 1.0f);
-    [Tooltip("HP回復スキルの毎秒のHP回復量")] public float HealthReplyVolume = 10;
-    [Tooltip("シールド回復スキルは、毎秒シールドを回復します。")] public float ShieldReplyVolume = 5;
-    [Tooltip("狂暴持続時間")] public float rageTime;
-    [Tooltip("レーザーフラワーのプレファブ")] public GameObject bossFlowerPrefab;
-    private Transform bossEffectParent; //ボスの詠唱、フェーズの変更、トレイルエフェクトのマウントノード
-    private GameObject bossDashTrailEff;   //ボスのダッシュ残像エフェクト
-    private GameObject bossSingingEff;      //ボスの詠唱特効
-    private GameObject bossStageChangeEff; //ボスのフェーズ変更特殊効果
-    private GameObject bossAngryStateEff;  //ボスの暴走状態が続く特殊効果
-    private GameObject bossWeakStateEff;    //ボスの弱体化効果
-    private GameObject bossDeadStateEff;    //ボスの死亡エフェクト
-    private float curRageTime; //すでに暴走時間が経過しています。
-    private Transform roomCenter;   //シーンセンター
-    private Transform flowerTransform;   //花の生まれた場所
-    private BehaviorTree behaviorTree;  //アクションツリープラグイン
-    public BehaviorTree BehaviorTree { get { return behaviorTree; } }   //使用して外部から取得するために
-    private Animator animator;  //アニメーションステートマシン
-    private Rigidbody rb;   //剛体
-    private Collider weaponTrigger; //武器の衝突体
-    private Transform attackRangeHint; //攻撃範囲のヒント
-    private Transform orientationObject; //あなたの足元が光の輪に向かっています
-    //一時変数、重複作成を防ぐ
-    private Vector3 dir;    //ボスの移動方向
-    private Vector3 attackDir;  //ボスの今回の攻撃方向
-    private float NextStageHealth;  //次の段階のヒットポイント値
-    private int canUseBuffCount = 2;    //使用可能なバフの数は、指定されたHP量に応じて増加します。
+    [Header("设置的内容")]
+    [Tooltip("场上是否存在召唤物")] public bool hasFlower;
+    [Tooltip("场上的召唤物")] public GameObject bossFlower;
+    [Tooltip("攻击特效出现位置补偿")] public Vector3 effectAtkPos = new Vector3(0.0f, 3.0f, 1.0f);
+    [Tooltip("回血技能每秒回血量")] public float HealthReplyVolume = 10;
+    [Tooltip("回盾技能每秒回盾量")] public float ShieldReplyVolume = 5;
+    [Tooltip("狂暴持续时间")] public float rageTime;
+    [Tooltip("激光花预制")] public GameObject bossFlowerPrefab;
+    private Transform bossEffectParent; //Boss吟唱、转阶段、拖尾特效的挂载节点
+    private GameObject bossDashTrailEff;   //boss冲刺拖尾特效
+    private GameObject bossSingingEff;      //boss吟唱特效
+    private GameObject bossStageChangeEff; //boss转阶段特效
+    private GameObject bossAngryStateEff;  //boss狂暴持续特效
+    private GameObject bossWeakStateEff;    //boss虚弱特效
+    private GameObject bossDeadStateEff;    //boss死亡特效
+    private float curRageTime; //已狂暴时间
+    private Transform roomCenter;   //场景中心
+    private Transform flowerTransform;   //花的出生点
+    private BehaviorTree behaviorTree;  //行为树插件
+    public BehaviorTree BehaviorTree { get { return behaviorTree; } }   //对外获取用
+    private Animator animator;  //动画状态机
+    private Rigidbody rb;   //刚体
+    private Collider weaponTrigger; //武器碰撞体
+    private Transform attackRangeHint; //攻击范围提示
+    private Transform orientationObject; //脚底的朝向光圈
+    //临时变量，防止重复创建
+    private Vector3 dir;    //Boss移动方向
+    private Vector3 attackDir;  //Boss此次攻击的方向
+    private float NextStageHealth;  //下一阶段血量值
+    private int canUseBuffCount = 2;    //可以使用的Buff数量，在指定血量管数时提升
 
     private void Awake()
     {
@@ -209,26 +209,26 @@ public class BossControl : MonoBehaviour
 
     void Start()
     {
-        //登録
+        //注册
         GameManager.Instance.currentBoss = this;
         GameManager.Instance.BossDie += BossState_Die;
-        //バフを初期化する
+        //初始化Buff
         characterBuffManager.Init(E_ChararcterType.boss);
         // characterBuffManager.AddBuff(new ShieldBuff(E_ChararcterType.boss, 4), this.gameObject);
         // characterBuffManager.AddBuff(new HpUp(E_ChararcterType.boss, 4), this.gameObject);
-        //フロート砲の初期化
+        //初始化浮游炮
         autoGunControl.AutoGunInit();
-        //武器タイプの初期化
+        //初始化武器类型
         ChangeWeaponType(E_BossAttackMode.normal);
-        //コライダーを閉じる
+        //关闭碰撞体
         weaponTrigger.enabled = false;
-        //いくつかの数値を初期化します
+        //初始化一些数值
         BossValueInit();
-        //CDを登録する
+        //注册CD
         bossCD.InitCD();
-        //アクションツリーの初期化
+        //初始化行为树
         BehaviorTreeInit();
-        //BossInfoのUI表示を通知します
+        //通知UI显示BossInfo
         PanelManager.Instance.SetBossUIVisble(true);
     }
 
@@ -261,30 +261,26 @@ public class BossControl : MonoBehaviour
         {
             Destroy(bossFlower);
         }
-        PanelManager.Instance.SetBossUIVisble(false);//UIを閉じる通知
+        PanelManager.Instance.SetBossUIVisble(false);//通知UI关闭
     }
 
     /// <summary>
-    /// いくつかの数値を初期化します
+    /// 初始化一些数值
     /// </summary>
     public void BossValueInit()
     {
-        canGetHit = true;   //打撃を受けることを許可する
-        canInter = false;   //邪魔しないでください
-        interTrigger = false;   //邪魔されないでください
-        isRageing = false;  //暴走していない
-        hasFlower = false;  //花がありません
+        canGetHit = true;   //允许受击
+        canInter = false;   //不允许打断
+        interTrigger = false;   //不被打断
+        isRageing = false;  //不处于狂暴
+        hasFlower = false;  //没有花
         NextStageHealth = bossData.maxHealth * 0.8f;
         mtr.SetFloat("_dissolve", 0);
     }
 
-    ///<summary>
-
-
-    ////// アクションツリーの初期化
-
-
-    ///</summary>
+    /// <summary>
+    /// 初始化行为树
+    /// </summary>
     public void BehaviorTreeInit()
     {
         targetPlayer = GameManager.Instance.currentPlayer.gameObject;
@@ -296,17 +292,17 @@ public class BossControl : MonoBehaviour
 
     #region Animator相关控制
     /// <summary>
-    /// アニメーションステートマシンのBool変数を設定する
+    /// 设置动画状态机中的Bool变量
     /// </summary>
-    /// <param name="name"> 名前 </param>
-    /// <param name="value"> 値 </param>
+    /// <param name="name"> 名称 </param>
+    /// <param name="value"> 值 </param>
     public void SetAnimatorBool(string name, bool value)
     {
         animator.SetBool(name, value);
     }
 
     /// <summary>
-    /// アニメーションステートマシン内のbool変数の値を取得する
+    /// 获取动画状态机中的bool变量值
     /// </summary>
     /// <param name="name"></param>
     /// <returns></returns>
@@ -316,28 +312,28 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// アニメーションステートマシンのTrigger変数を設定します
+    /// 设置动画状态机中的Trigger变量
     /// </summary>
-    /// <param name="name"> 名前 </param>
+    /// <param name="name"> 名称 </param>
     public void SetAnimatorTrigger(string name)
     {
         animator.SetTrigger(name);
     }
 
     /// <summary>
-    /// アニメーションステートマシンでトリガー変数をリセットします。
+    /// 重置动画状态机中的Trigger变量
     /// </summary>
-    /// <param name="name"> 名前 </param>
+    /// <param name="name"> 名称 </param>
     public void ResetAnimatorTrigger(string name)
     {
         animator.ResetTrigger(name);
     }
 
     /// <summary>
-    /// アニメーションステートマシンのInt変数を設定する
+    /// 设置动画状态机中的Int变量
     /// </summary>
-    /// <param name="name"> 名前 </param>
-    /// <param name="value"> 値 </param>
+    /// <param name="name"> 名称 </param>
+    /// <param name="value"> 值 </param>
     public void SetAnimatorInt(string name, int value)
     {
         animator.SetInteger(name, value);
@@ -351,11 +347,11 @@ public class BossControl : MonoBehaviour
 
     #region 控制相关
     /// <summary>
-    /// プレイヤーに移動します
+    /// 移动到Player
     /// </summary>
-    /// <param name="stoppingDistance"> 停止距離 </param>
-    /// <param name="moveSpeed"> 移動速度 </param>
-    /// プレイヤーに近づいたかどうか
+    /// <param name="stoppingDistance"> 停止距离 </param>
+    /// <param name="moveSpeed"> 移动速度 </param>
+    /// <returns>是否已接近Player</returns>
     public bool MoveToPlayer(float stoppingDistance, float moveSpeed)
     {
         dir = targetPlayer.transform.position - transform.position;
@@ -365,23 +361,19 @@ public class BossControl : MonoBehaviour
             rb.velocity = dir * moveSpeed * baseSpeed;
             RotateToTarget(Vector3.Dot(transform.right, dir) > 0 ? -1 : 1);
             animator.SetFloat("speed", rb.velocity.magnitude);
-            return false;  //追い続けても追いつけない、スキルによって中断されることが可能です。
+            return false;  //没追到一直追，可以被技能中断
         }
         else
         {
             animator.SetFloat("speed", rb.velocity.magnitude);
-            return true;  //最後まで追い求める
+            return true;  //追到结束
         }
     }
 
-    ///<summary>
-
-
-    ////// 方向を変える
-
-
-    ///</summary>
-    /// <param name="scaleX"> X方向のスケーリング 左右の向きを制御 </param>
+    /// <summary>
+    /// 改变朝向
+    /// </summary>
+    /// <param name="scaleX"> x方向缩放 控制左右朝向 </param>
     public void RotateToTarget(int scaleX)
     {
         Vector3 targetScale = bossBody.localScale;
@@ -390,24 +382,20 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// ボスが動きを停止しました
+    /// Boss停止移动
     /// </summary>
-    /// <param name="power"> 移動減衰率 </param>
+    /// <param name="power"> 移动衰减倍率 </param>
     public void StopMove(float power)
     {
         rb.velocity /= power;
         animator.SetFloat("speed", rb.velocity.magnitude);
     }
 
-    ///<summary>
-
-
-    ////// 攻撃タイプを変更する
-    /// 変換浮遊砲表示
-
-
-    ///</summary>
-    /// <param name="target"> 浮遊砲攻撃モード </param>
+    /// <summary>
+    /// 变换攻击类型
+    /// 变换浮游炮显示
+    /// </summary>
+    /// <param name="target"> 浮游炮攻击模式 </param>
     public void ChangeWeaponType(E_BossAttackMode targetMode)
     {
         if (bossAttackMode == targetMode) return;
@@ -415,13 +403,9 @@ public class BossControl : MonoBehaviour
         autoGunControl.ChangeMode(targetMode);
     }
 
-    ///<summary>
-
-
-    ////// アパーチャの向きを調整する
-
-
-    ///</summary>
+    /// <summary>
+    /// 调整光圈朝向
+    /// </summary>
     public void OrientationObjectLookAt()
     {
         Vector3 targetPoint = targetPlayer.transform.position;
@@ -430,22 +414,18 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// プレイヤーに突進する
+    /// 向玩家冲刺
     /// </summary>
     public void DodgeToPlayer_Start()
     {
         canGetHit = false;
-        bossDashTrailEff.SetActive(true);   //スプリントフィニッシュが始まりました
+        bossDashTrailEff.SetActive(true);   //冲刺拖尾开启
         animator.SetTrigger("dodge");
     }
 
-    ///<summary>
-
-
-    ////// 指定された方向に向かって持続的にスプリントします
-
-
-    ///</summary>
+    /// <summary>
+    /// 持续向指定方向冲刺
+    /// </summary>
     public void DodgeToPlayer(float dodgePower)
     {
         rb.velocity = attackDir.normalized * dodgePower * baseSpeed;
@@ -453,16 +433,16 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// スプリントが終了しました
+    /// 冲刺结束
     /// </summary>
     public void DodgeOver()
     {
-        bossDashTrailEff.SetActive(false);  //スプリントの終了を迫る
+        bossDashTrailEff.SetActive(false);  //冲刺拖尾关闭
         canGetHit = true;
     }
 
     /// <summary>
-    /// プレイヤーにフラッシュする
+    /// 向玩家闪现
     /// </summary>
     public void FlashToPlayer_Start()
     {
@@ -472,7 +452,7 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// コルーチンのフラッシュ
+    /// 闪现协程
     /// </summary>
     IEnumerator FlashToPlayer()
     {
@@ -498,7 +478,7 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// フィールドにフラッシュ
+    /// 向场中闪现
     /// </summary>
     public void FlashBackToPlayer_Start()
     {
@@ -508,7 +488,7 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// コルーチンをフィールドにフラッシュします
+    /// 向场中闪现协程
     /// </summary>
     IEnumerator FlashToRoomCenter()
     {
@@ -543,41 +523,41 @@ public class BossControl : MonoBehaviour
 
     #region 战斗相关
     /// <summary>
-    /// ボスが銃撃状態に入ります。
+    /// Boss进入枪攻击状态
     /// </summary>
     /// <param name="type"></param>
     public void BossAttack_Gun(int type)
     {
         autoGunControl.GunAttack(type);
-        bossSingingEff.SetActive(true); //詠唱特効
+        bossSingingEff.SetActive(true); //吟唱特效
     }
 
     /// <summary>
-    /// プレイヤーはガンアタックの状態を終了します。
+    /// 玩家退出枪攻击状态
     /// </summary>
     public void BossAttack_Gun_End()
     {
-        bossSingingEff.SetActive(false); //詠唱特効
+        bossSingingEff.SetActive(false); //吟唱特效
     }
     /// <summary>
-    /// ボスが杖攻撃モードに入ります。
+    /// Boss进入杖攻击状态
     /// </summary>
     public void BossAttack_Staff()
     {
         autoGunControl.StaffAttack();
-        bossSingingEff.SetActive(true); //詠唱特効
+        bossSingingEff.SetActive(true); //吟唱特效
     }
 
     /// <summary>
-    /// プレイヤーは杖攻撃の状態を終了します。
+    /// 玩家退出杖攻击状态
     /// </summary>
     public void BossAttack_Staff_End()
     {
-        bossSingingEff.SetActive(false); //詠唱特効
+        bossSingingEff.SetActive(false); //吟唱特效
     }
 
     /// <summary>
-    /// プレイヤーキャラクターの座標を更新する
+    /// 更新玩家角色坐标
     /// </summary>
     public void UpdatePlayerPosition()
     {
@@ -585,13 +565,9 @@ public class BossControl : MonoBehaviour
         RotateToTarget(Vector3.Dot(transform.right, attackDir) > 0 ? -1 : 1);
     }
 
-    ///<summary>
-
-
-    ////// 武器の衝突体のサイズと位置を設定する
-
-
-    ///</summary>
+    /// <summary>
+    /// 设置武器碰撞体大小、位置
+    /// </summary>
     public void SetWeaponTrigger()
     {
         Vector3 temp = attackDir;
@@ -604,8 +580,8 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// トリガーを起動する
-    /// 特殊効果を開始します
+    /// 开启触发器
+    /// 开启特效
     /// </summary>
     public void OpenTrigger()
     {
@@ -615,7 +591,7 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// ボスの攻撃範囲のヒントを設定する
+    /// 设置Boss攻击提示范围
     /// </summary>
     public void SetAttackRangeHint()
     {
@@ -633,7 +609,7 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// ボスエフェクトを作成する
+    /// 创建Boss特效
     /// </summary>
     public void CreateEffect()
     {
@@ -645,17 +621,17 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// トリガーを閉じる
+    /// 关闭触发器
     /// </summary>
     public void CloseTrigger()
     {
         weaponTrigger.enabled = false;
         attackRangeHint.gameObject.SetActive(false);
-        // Debug.Log("クローズ");
+        // Debug.Log("关闭");
     }
 
     /// <summary>
-    /// ボスの攻撃衝突ロジック
+    /// Boss攻击碰撞逻辑
     /// </summary>
     /// <param name="other"></param>
     private void OnTriggerEnter(Collider other)
@@ -668,7 +644,7 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// ボスがダメージを受けた時のヒットショックエフェクト
+    /// Boss受伤时的受击震动效果
     /// </summary>
     /// <param name="damage"></param>
     /// <returns></returns>
@@ -704,7 +680,7 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// ボスがダメージを受ける特殊効果を表示する
+    /// 显示Boss受击特效
     /// </summary>
     private void ShowBossGetHitEffect()
     {
@@ -714,25 +690,21 @@ public class BossControl : MonoBehaviour
         EffectManager.Instance.LetRecycleEffect("Enemy_Attacked", enemyGetHit, 1.5f);
     }
 
-    ///<summary>
-
-
-    ////// ダメージロジック 変換フェーズロジック
-
-
-    ///</summary>
+    /// <summary>
+    /// 受伤逻辑 转阶段逻辑
+    /// </summary>
     public void Damaged(float damage, bool isCritical = false)
     {
         if (isDead) return;
         ShowBossGetHitEffect();
-        PanelManager.Instance.GenerateDamageNum(damage, transform, isCritical);//ダメージ数値を生成する
+        PanelManager.Instance.GenerateDamageNum(damage, transform, isCritical);//产生伤害数字 
         if (!isHurting)
         {
             StartCoroutine(IE_BossHurt(damage));
         }
         if (bossData.currentHealth < NextStageHealth)
         {
-            stage++;   //フェーズチェンジ
+            stage++;   //换阶段
             NextStageHealth = (4 - stage) * 0.2f * bossData.maxHealth;
         }
 
@@ -744,124 +716,92 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// アニメーションの再生を呼び出す準備をしています
+    /// 准备召唤 播放动画
     /// </summary>
     public void Summon_Start()
     {
         animator.SetTrigger("beforeSkill");
-        bossSingingEff.SetActive(true); //詠唱特効
+        bossSingingEff.SetActive(true); //吟唱特效
         FMODUnity.RuntimeManager.PlayOneShot("event:/BOSS/beforeSkill");
     }
 
-    ///<summary>
-
-
-    ////// 召喚開始 大きな花を生成
-
-
-    ///</summary>
+    /// <summary>
+    /// 召唤开始 生成大花
+    /// </summary>
     public void Summon_Ready()
     {
         bossFlower = Instantiate(bossFlowerPrefab, flowerTransform.position, bossFlowerPrefab.transform.rotation);
         bossFlower.SetActive(true);
-        bossSingingEff.SetActive(false); //詠唱特効
+        bossSingingEff.SetActive(false); //吟唱特效
     }
 
-    ///<summary>
-
-
-    ////// 本当のフェーズシフトが始まります
-
-
-    ///</summary>
+    /// <summary>
+    /// 真正的转阶段开始
+    /// </summary>
     public void StageChangeReal_Start()
     {
         canInter = false;
         interTrigger = false;
         canGetHit = false;
         animator.SetTrigger("beforeSkill");
-        bossStageChangeEff.SetActive(true); //詠唱特効
+        bossStageChangeEff.SetActive(true); //吟唱特效
     }
 
-    ///<summary>
-
-
-    ////// 本当のフェーズチェンジが終了しました
-
-
-    ///</summary>
+    /// <summary>
+    /// 真正的转阶段结束
+    /// </summary>
     public void StageChangeReal_End()
     {
         canGetHit = true;
-        bossStageChangeEff.SetActive(false); //詠唱特効
+        bossStageChangeEff.SetActive(false); //吟唱特效
     }
 
-    ///<summary>
-
-
-    ////// 準備が整ったら、アニメーションを再生します
-
-
-    ///</summary>
+    /// <summary>
+    /// 准备狂暴 播放动画
+    /// </summary>
     public void Rage_Start()
     {
         animator.SetTrigger("beforeSkill");
-        bossSingingEff.SetActive(true); //詠唱特効
+        bossSingingEff.SetActive(true); //吟唱特效
     }
 
-    ///<summary>
-
-
-    ////// 狂暴が始まり、クリティカル率が上昇します。
-
-
-    ///</summary>
+    /// <summary>
+    /// 狂暴开始 增加暴击率
+    /// </summary>
     public void Rage_Ready()
     {
         isRageing = true;
-        bossAngryStateEff.SetActive(true);  //暴走を開始する
+        bossAngryStateEff.SetActive(true);  //开始狂暴
         bossData.currentCritical += 0.6f;
-        bossSingingEff.SetActive(false); //詠唱特効
+        bossSingingEff.SetActive(false); //吟唱特效
     }
 
-    ///<summary>
-
-
-    ////// 狂暴終了　クリティカル率回復
-
-
-    ///</summary>
+    /// <summary>
+    /// 狂暴结束 恢复暴击率
+    /// </summary>
     public void Rage_End()
     {
         isRageing = false;
-        bossAngryStateEff.SetActive(false);  //暴走を開始する
+        bossAngryStateEff.SetActive(false);  //开始狂暴
         curRageTime = 0;
         bossData.currentCritical -= 0.6f;
         bossCD.canRage.flag = false;
-        // Debug.Log("大暴走終了");
+        // Debug.Log("狂暴结束");
     }
 
-    ///<summary>
-
-
-    ////// 回復の準備ができており、中断も可能です。
-
-
-    ///</summary>
+    /// <summary>
+    /// 回血准备 可以打断
+    /// </summary>
     public void RestoreHealth_Start()
     {
         canInter = true;
         animator.SetTrigger("beforeSkill");
-        bossSingingEff.SetActive(true); //詠唱特効
+        bossSingingEff.SetActive(true); //吟唱特效
     }
 
-    ///<summary>
-
-
-    ////// 復元が開始されました。これは中断できません。
-
-
-    ///</summary>
+    /// <summary>
+    /// 回血开始 不可以打断
+    /// </summary>
     public void RestoreHealth_Ready()
     {
         canInter = false;
@@ -869,21 +809,21 @@ public class BossControl : MonoBehaviour
         bossCD.canRestoreHealth.curTime = 0;
         bossData.currentHealth += Time.deltaTime * HealthReplyVolume;
         bossData.currentHealth = Mathf.Min(bossData.currentHealth, bossData.maxHealth);
-        bossSingingEff.SetActive(false); //詠唱特効
+        bossSingingEff.SetActive(false); //吟唱特效
     }
 
     /// <summary>
-    /// シールドリターンの準備ができており、中断可能です。
+    /// 回盾准备 可以打断
     /// </summary>
     public void RestoreShield_Start()
     {
         canInter = true;
         animator.SetTrigger("beforeSkill");
-        bossSingingEff.SetActive(true); //詠唱特効
+        bossSingingEff.SetActive(true); //吟唱特效
     }
 
     /// <summary>
-    /// シールドの開始、中断不可
+    /// 回盾开始 不可以打断
     /// </summary>
     public void RestoreShield_Ready()
     {
@@ -895,36 +835,30 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// シールド終了、無敵キャンセル
+    /// 回盾结束 取消无敌
     /// </summary>
     public void RestoreShield_End()
     {
         canGetHit = true;
-        bossSingingEff.SetActive(false); //詠唱特効
+        bossSingingEff.SetActive(false); //吟唱特效
     }
 
-    ///<summary>
-
-
-    ////// 中断可能状態をリセットします
-
-
-    ///</summary>
+    /// <summary>
+    /// 重置可打断状态
+    /// </summary>
     public void ResetCanInter()
     {
         canInter = false;
         interTrigger = false;
         animator.SetBool("attacking", false);
-        bossSingingEff.SetActive(false); //詠唱特効
+        bossSingingEff.SetActive(false); //吟唱特效
     }
     #endregion
 
     #region 状态相关
-    ///<summary>
-
-    ////// 真のフェーズトランジションロジック
-
-    ///</summary>
+    /// <summary>
+    /// 真正的转阶段逻辑
+    /// </summary>
     public void BossStageChange()
     {
         canUseBuffCount++;
@@ -932,7 +866,7 @@ public class BossControl : MonoBehaviour
     }
 
     /// <summary>
-    /// フェーズの切り替えを開始し、浮遊砲を停止します。
+    /// 切换阶段开始，停止浮游炮
     /// </summary>
     public void ChangeStage_Start()
     {
@@ -940,34 +874,34 @@ public class BossControl : MonoBehaviour
         {
             bossWeakStateEff.SetActive(true);
             animator.SetTrigger("stageChange");
-            CloseTrigger(); //武器のコリジョンボディを閉じる
+            CloseTrigger(); //关闭武器碰撞体
             bossDashTrailEff.SetActive(false);
             bossSingingEff.SetActive(false);
             bossStageChangeEff.SetActive(false);
-            bossData.currentDefend = +6; //私の怪我が軽減する
+            bossData.currentDefend = +6; //受伤减轻
             autoGunControl.my_StopAllCoroutines();
             animator.SetBool("attacking", false);
         }
     }
 
     /// <summary>
-    /// フェーズの切り替えが終了し、浮遊砲を回復し、Buffを更新します。
+    /// 切换阶段结束，恢复浮游炮，更新Buff
     /// </summary>
     public void ChangeStage_End()
     {
         CloseTrigger();
         bossWeakStateEff.SetActive(false);
-        bossData.currentDefend = 0; //怪我の軽減と回復
+        bossData.currentDefend = 0; //受伤减轻恢复
         autoGunControl.ResetStates();
     }
 
     /// <summary>
-    /// ボスの死亡ロジック
+    /// Boss死亡逻辑
     /// </summary>
     public void BossState_Die()
     {
         animator.SetTrigger("die");
-        GameManager.Instance.currentPlayer.lockHealth = true;   //ボスが死亡し、プレイヤーのHPが固定されました。
+        GameManager.Instance.currentPlayer.lockHealth = true;   //Boss死亡 玩家锁血
         CloseTrigger();
         bossDashTrailEff.SetActive(false);
         bossSingingEff.SetActive(false);

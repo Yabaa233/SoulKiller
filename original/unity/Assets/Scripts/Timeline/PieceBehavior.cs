@@ -4,32 +4,32 @@ using UnityEngine;
 using UnityEngine.Playables;
 public class PieceBehavior : PlayableBehaviour
 {
-    private PlayableDirector playableDirector;//Timelineオブジェクト上のディレクターコンポーネントを取得します。
+    private PlayableDirector playableDirector;//获取Timeline对象上的导演组件
 
 
-    //チェスピースの軌道スライスに必要な属性
-    [Header("操作が必要なチェスの駒")] public GameObject gameObject;
+    //棋子轨道切片需要的属性
+    [Header("需要操作的棋子")] public GameObject gameObject;
 
     private Material pieceMaterial;
-    public bool isRetryPlay;//逆再生ですか？
+    public bool isRetryPlay;//是否是反播
     private bool isClipPlayed;
     private float startFloat;
     private float endFloat;
 
     public override void OnPlayableCreate(Playable playable)
     {
-       playableDirector = playable.GetGraph().GetResolver() as PlayableDirector;//解析後に型変換を行う必要があり、それは粒子システムをマウント可能なスクリプトに変えることに少し似ています。
+       playableDirector = playable.GetGraph().GetResolver() as PlayableDirector;//需要解析之后进行类型转换，有点类似让粒子系统可以变成一个可挂载的脚本
     }
 
-    //MonoBehaviorのUpdateメソッドのように、各フレームで呼び出されます。
+    //类似MonoBehavior中的Update方法，每一帧都会进行调用
     public override void ProcessFrame(Playable playable, FrameData info, object playerData)
     {
-        if(isClipPlayed == false && info.weight > 0) //現在のフラグメントがまだ再生されていない場合、初期化が必要であることを示します。TOは他の場所で初期化を行うことが可能だと感じています。
+        if(isClipPlayed == false && info.weight > 0) //如果当前片段还没有播放，说明需要初始化  TO总感觉可以放到其他地方做初始化
         {
             pieceMaterial = gameObject.GetComponent<Renderer>().material;
             if(pieceMaterial == null)
             {
-                Debug.Log("何もない");
+                Debug.Log("没有东西");
             }
             startFloat = 0;
             endFloat = 60;
@@ -43,7 +43,7 @@ public class PieceBehavior : PlayableBehaviour
         float x = (float)playable.GetDuration();
         if(x < 0.001f)
         {
-            Debug.LogWarning("これほど小さい数を除算することはできません。");
+            Debug.LogWarning("不能除这么小的数");
             x = 1;
         }
         float percent = (float)playable.GetTime()/x;

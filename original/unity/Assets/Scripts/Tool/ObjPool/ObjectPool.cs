@@ -3,44 +3,40 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//池内オブジェクトの初期化情報
+//池中对象初始化信息
 [System.Serializable]
 public struct PoolObjectItem
 {
-    [Header("プールインデックス")]
+    [Header("池子索引")]
     public string key;
-    [Header("プレファブ体")]
+    [Header("预制体")]
     public GameObject prefab;
-    [Header("最大サイズ")]
+    [Header("最大尺寸")]
     public int maxSize;
-    [Header("プレファブの親オブジェクトを管理する")]
+    [Header("管理预制体的父物体")]
     public Transform parent;
 }
-//池内のオブジェクトストレージ情報
+//池中对象存储信息
 
 public class ObjectPool : singleton<ObjectPool>
 {
     #region 对象池信息
-    //オブジェクトプールは、さまざまなタイプのオブジェクトを格納でき、名前でインデックスを作成します。対応するタイプのキューがあれば操作できますが、なければ一時的に作成する必要があります。
+    //对象池，可以存放多种类型物体，根据name进行索引，如果有对应类型的队列则可以操作，没有则需要临时创建
     private Dictionary<string, List<GameObject>> pool = new Dictionary<string, List<GameObject>>();
-    //オブジェクトプールのサイズ、各プールのサイズを保存します。
+    //对象池大小，存储每一个池子的大小
     private Dictionary<string, int> poolSize = new Dictionary<string, int>();
-    //オブジェクトプールの親クラス、各プールの親クラスの位置を保存します。
+    //对象池父类，存储每一个池子的父类位置
     private Dictionary<string, Transform> poolParent = new Dictionary<string, Transform>();
-    //オブジェクトプールのプレハブ、各プールのプレハブを保存し、プールの動的な拡張に使用します。
+    //对象池预制体，存储每一个池子的预制体，用于动态扩充池子
     private Dictionary<string, GameObject> poolPrefab = new Dictionary<string, GameObject>();
     #endregion
 
-    [Header("ここに池に必要な物体を追加してください。")]
-    [SerializeField] public List<PoolObjectItem> poolObjectItems = new List<PoolObjectItem>();    //インスペクターでプールを作成するためのオブジェクト情報を追加します。
+    [Header("在此处添加池中需要的物体")]
+    [SerializeField] public List<PoolObjectItem> poolObjectItems = new List<PoolObjectItem>();    //添加对象的信息，用于Inspector中创建池子
 
-    ///<summary>
-
-
-    ////// 初期化し、既存の情報に基づいてオブジェクトプールを作成します。
-
-
-    ///</summary>
+    /// <summary>
+    /// 初始化，根据已有信息创建对象池
+    /// </summary>
     protected override void Awake()
     {
         base.Awake();
@@ -48,12 +44,12 @@ public class ObjectPool : singleton<ObjectPool>
         {
             CreateNewPool(item);
         }
-        poolObjectItems.Clear();    //使用後のクリアでスペースを節約します
+        poolObjectItems.Clear();    //用完清除，节约空间
         DontDestroyOnLoad(this.gameObject);
     }
 
     /// <summary>
-    /// すべてのプールを削除します
+    /// 删除所有池子
     /// </summary>
     override protected void OnDestroy()
     {
@@ -62,7 +58,7 @@ public class ObjectPool : singleton<ObjectPool>
     }
 
     /// <summary>
-    /// すべてのプールを削除します
+    /// 删除全部池子
     /// </summary>
     public void DestroyPool()
     {
@@ -80,8 +76,8 @@ public class ObjectPool : singleton<ObjectPool>
         }
     }
 
-    //関数：CreateNewPool(PoolObjectItem item)【新しいプールを作成する】
-    //パラメータ：item【新しいプールを作成するために必要な情報の構造体】
+    //函数：CreateNewPool(PoolObjectItem item)【创建新池子】
+    //参数：item【创建新池子需要的信息结构体】
     public void CreateNewPool(PoolObjectItem item)
     {
         poolSize.Add(item.key, item.maxSize);
@@ -100,19 +96,19 @@ public class ObjectPool : singleton<ObjectPool>
     }
 
 
-    //関数：void RecycleObj(string poolKey, GameObject obj)【単一オブジェクトのリサイクル】
-    //パラメータ：poolKey【プール内のインデックス。見つからない場合は新しいプールを作成します】
-    //パラメータ：obj【回収対象物体】
+    //函数：void RecycleObj(string poolKey, GameObject obj)【回收单个物体】
+    //参数：poolKey【在池中的索引，没有查找到则创建新池子】
+    //参数：obj【待回收物体】
     public void RecycleObj(string poolKey, GameObject obj)
     {
         var parent = poolParent[poolKey];
-        obj.transform.SetParent(parent);    //特定の親オブジェクトにマウントする
+        obj.transform.SetParent(parent);    //挂载到特定父物体
         obj.transform.position = parent.transform.position;
         obj.SetActive(false);
 
         if (pool.ContainsKey(poolKey))
         {
-            //最大サイズ内のみがプールに回収されます。
+            //只有在最大尺寸内才会回收进池子
             if (pool[poolKey].Count < poolSize[poolKey])
             {
                 pool[poolKey].Add(obj);
@@ -120,22 +116,22 @@ public class ObjectPool : singleton<ObjectPool>
         }
         else
         {
-            //新しいオブジェクトプール情報を作成する
+            //创建新对象池信息
             PoolObjectItem newPoolItem = new PoolObjectItem();
-            //新しいオブジェクトプールのデフォルト親オブジェクトを作成します
+            //创建新对象池默认父物体
             Transform newParent = new GameObject(poolKey + "Parent").transform;
             newParent.SetParent(transform);
             newPoolItem.key = poolKey;
-            newPoolItem.maxSize = 50;   //デフォルトのサイズは50で、変更可能です。
+            newPoolItem.maxSize = 50;   //默认大小为50，可改
             newPoolItem.prefab = obj;
             newPoolItem.parent = newParent;
             CreateNewPool(newPoolItem);
         }
     }
 
-    //関数：void RecycleAllChildren(Transform parent, string poolKey)【すべてのオブジェクトをリサイクル】
-    //パラメータ：parent【その下の子オブジェクトを回収する必要がある親オブジェクト】
-    //パラメータ：poolKey【プール内のインデックス。見つからない場合は新しいプールを作成します】
+    //函数：void RecycleAllChildren(Transform parent, string poolKey)【回收全部物体】
+    //参数：parent【需要回收其下子物体的父物体】
+    //参数：poolKey【在池中的索引，没有查找到则创建新池子】
     public void RecycleAllChildren(Transform parent, string poolKey)
     {
         for (; parent.childCount > 0;)
@@ -146,12 +142,12 @@ public class ObjectPool : singleton<ObjectPool>
     }
 
     /// <summary>
-    /// オブジェクトプールからオブジェクトを取得する
+    /// 从对象池中获取物体
     /// </summary>
-    /// <param name="poolKey">プール内のインデックス、見つからない場合は警告</param>
-    /// <param name="create">オブジェクトプールが空の場合、新しいオブジェクトを作成する必要があるかどうか</param>
-    /// <param name="active">初期化時に表示するかどうか</param>
-    /// <returns> プールから取り出されたオブジェクトの参照を返します </returns>
+    /// <param name="poolKey">在池中的索引，没有查找到则警告</param>
+    /// <param name="create">如果对象池为空，是否需要创建新物体</param>
+    /// <param name="active">初始化时是否显示</param>
+    /// <returns> 返回从池中取出的物体引用 </returns>
     public GameObject GetObject(string poolKey, bool create = false, bool active = false)
     {
         GameObject result = null;
@@ -170,32 +166,32 @@ public class ObjectPool : singleton<ObjectPool>
                 {
                     result = Instantiate(poolPrefab[poolKey], poolParent[poolKey]);
                     RecycleObj(poolKey, result);
-                    GetObject(poolKey, create, active); //再度呼び出す必要があり、オブジェクトがキューから出ることを保証します。
-                    Debug.LogWarning("オブジェクトプールがいっぱいで、新しいオブジェクトを作成する必要があります！");
+                    GetObject(poolKey, create, active); //需要再次调用，保证物体能出队列
+                    Debug.LogWarning("没有对象池已满，需要创建新物体！");
                     return result;
                 }
                 else
                 {
-                    Debug.LogWarning("オブジェクトプールが満杯で、新しいオブジェクトはこれ以上作成されません！");
+                    Debug.LogWarning("没有对象池已满，并且不再创建新物体！");
                     return result;
                 }
             }
         }
         else
         {
-            Debug.LogWarning("このオブジェクトプール情報はありません");
+            Debug.LogWarning("没有此对象池信息");
             return result;
         }
     }
 
     /// <summary>
-    /// オブジェクトプールからオブジェクトを取得する
+    /// 从对象池中获取物体
     /// </summary>
-    /// <param name="poolKey">プール内のインデックス、見つからない場合は警告</param>
-    /// <param name="parent">親オブジェクトにマウントしたい</param>
-    /// <param name="create">オブジェクトプールが空の場合、新しいオブジェクトを作成する必要があるかどうか</param>
-    /// <param name="active">初期化時に表示するかどうか</param>
-    /// <returns> プールから取り出されたオブジェクトの参照を返します </returns>
+    /// <param name="poolKey">在池中的索引，没有查找到则警告</param>
+    /// <param name="parent">希望挂载到的父物体</param>
+    /// <param name="create">如果对象池为空，是否需要创建新物体</param>
+    /// <param name="active">初始化时是否显示</param>
+    /// <returns> 返回从池中取出的物体引用 </returns>
     public GameObject GetObject(string poolKey, Transform parent, bool create = false, bool active = false)
     {
         GameObject result = null;
@@ -204,7 +200,7 @@ public class ObjectPool : singleton<ObjectPool>
             if (pool[poolKey].Count > 0)
             {
                 result = pool[poolKey][0];
-                result.transform.parent = parent;   ///親オブジェクトをマウントします
+                result.transform.parent = parent;   ///挂载父物体
                 result.SetActive(active);
                 pool[poolKey].Remove(result);
                 return result;
@@ -215,20 +211,20 @@ public class ObjectPool : singleton<ObjectPool>
                 {
                     result = Instantiate(poolPrefab[poolKey], poolParent[poolKey]);
                     RecycleObj(poolKey, result);
-                    GetObject(poolKey, parent, create, active); //再度呼び出す必要があり、オブジェクトがキューから出ることを保証します。
-                    Debug.LogWarning("オブジェクトプールがいっぱいで、新しいオブジェクトが作成されました！");
+                    GetObject(poolKey, parent, create, active); //需要再次调用，保证物体能出队列
+                    Debug.LogWarning("没有对象池已满，创建了新物体！");
                     return result;
                 }
                 else
                 {
-                    Debug.LogWarning("オブジェクトプールが満杯で、新しいオブジェクトはこれ以上作成されません！");
+                    Debug.LogWarning("没有对象池已满，并且不再创建新物体！");
                     return result;
                 }
             }
         }
         else
         {
-            Debug.LogWarning("このオブジェクトプール情報はありません");
+            Debug.LogWarning("没有此对象池信息");
             return result;
         }
     }

@@ -2,25 +2,23 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-///<summary>
-
-////// ç¢ºèªãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—
+/// <summary>
+/// È·ÈÏµ¯´°
 /// xushi
-
-///</summary>
+/// </summary>
 public class EnsurePanel : BasePanel
 {
     static readonly string path = "UI/Panel/EnsurePanel";
 
     public EnsurePanel() : base(new UIType(path)) { }
 
-    //ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚¿ã‚¤ãƒˆãƒ«
+    //µ¯´°±êÌâ
     Text title;
-    //ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚³ãƒ³ãƒ†ãƒ³ãƒ„
+    //µ¯´°ÄÚÈİ
     Text describe;
-    //ç¢ºèªãƒœã‚¿ãƒ³
+    //È·ÈÏ°´Å¥
     Button ok;
-    //ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³
+    //È¡Ïû°´Å¥
     Button cancel;
 
     public override void OnShow(params object[] para)
@@ -31,17 +29,17 @@ public class EnsurePanel : BasePanel
         ok = UITool.GetOrAddComponentInChildren<Button>("Btn_Ok");
         cancel = UITool.GetOrAddComponentInChildren<Button>("Btn_Cancel");
 
-        //ç›£è¦–
+        //¼àÌı
         ok.onClick.AddListener(Ensure);
         cancel.onClick.AddListener(Cancel);
     }
 
-    //ç¢ºèªãƒœã‚¿ãƒ³
+    //È·ÈÏ°´Å¥
     public void Ensure()
     {
 
     }
-    //ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³
+    //È¡Ïû°´Å¥
     public void Cancel()
     {
         Close();

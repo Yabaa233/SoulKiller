@@ -2,11 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-///<summary>
-
-////// 剣の敵の状態
-
-///</summary>
 public class SwordEnemyState : IState
 {
     public void OnEnter()
@@ -30,13 +25,6 @@ public class SwordEnemyState : IState
     }
 }
 
-///<summary>
-
-
-////// 状態の初期化
-
-
-///</summary>
 public class SwordEnemy_IdleState : IState
 {
     private SwordEnemyFSM manager;
@@ -50,7 +38,7 @@ public class SwordEnemy_IdleState : IState
 
     public void OnEnter()
     {
-        // Debug.Log("スタンバイモードに入りました");
+        // Debug.Log("进入了待机状态");
         parameter.agent.enabled = false;
     }
 
@@ -75,21 +63,14 @@ public class SwordEnemy_IdleState : IState
         {
             manager.TranstionState(E_EnemyStateType.Hit);
         }
-        // Debug.Log("スタンバイ状態にあります");
+        // Debug.Log("处于待机状态");
         if(parameter.ableAttact&&manager.AttackCD.flag)
         {
-            manager.TranstionState(E_EnemyStateType.Chase);//警戒距離に達したら追撃を開始します。
+            manager.TranstionState(E_EnemyStateType.Chase);//到了警戒距离开始追击
         }
     }
 }
 
-///<summary>
-
-
-////// 状態の更新
-
-
-///</summary>
 public class SwordEnemy_ChaseState : IState
 {
     private SwordEnemyFSM manager;
@@ -102,7 +83,7 @@ public class SwordEnemy_ChaseState : IState
 
     public void OnEnter()
     {
-        // Debug.Log("追跡状態に入ります");
+        // Debug.Log("进入追踪状态");
         parameter.agent.enabled = true;
         parameter.agent.updatePosition = false;
         parameter.animator.Play("Chase");
@@ -156,9 +137,6 @@ public class SwordEnemy_ChaseState : IState
     }
 }
 
-/// <summary>
-/// ステータスの終了
-/// </summary>
 public class SwordEnemy_StorageState :IState
 {
     private SwordEnemyFSM manager;
@@ -197,7 +175,7 @@ public class SwordEnemy_StorageState :IState
             manager.TranstionState(E_EnemyStateType.Dead);
             return;
         }
-        // if(parameter.getHit)//一時的に中断不可とする
+        // if(parameter.getHit)//暂定为不可被打断
         // {
         //     manager.TranstionState(E_EnemyStateType.Hit);
         //     return;
@@ -211,9 +189,6 @@ public class SwordEnemy_StorageState :IState
     }
 }
 
-/// <summary>
-/// ステータスの終了
-/// </summary>
 public class SwordEnemy_AttackState : IState
 {
     private SwordEnemyFSM manager;
@@ -227,7 +202,7 @@ public class SwordEnemy_AttackState : IState
 
     public void OnEnter()
     {
-        parameter.agent.enabled = false;//攻撃状態下でパスファインディングをオフにします
+        parameter.agent.enabled = false;//攻击状态下关闭寻路
         manager.FaceToTarget();
         manager.RotateToTarget();
         parameter.animator.Play("TribleAttack");
@@ -240,7 +215,7 @@ public class SwordEnemy_AttackState : IState
 
     public void OnExit()
     {
-        parameter.agent.enabled = true;//攻撃状態下でパスファインディングをオフにします
+        parameter.agent.enabled = true;//攻击状态下关闭寻路
     }
 
     public void OnLateUpDade()
@@ -266,15 +241,12 @@ public class SwordEnemy_AttackState : IState
     }
 }
 
-/// <summary>
-/// ステータスの終了
-/// </summary>
 public class SwordEnemy_GetHitState : IState
 {
     private SwordEnemyFSM manager;
     private SwordEnemyParameter parameter;
     private float nextStateTime;
-    private float timeBtwState = 0.3f;//少なくとも打撃を受けた状態に留まる
+    private float timeBtwState = 0.3f;//至少在受击状态停留
     public SwordEnemy_GetHitState(SwordEnemyFSM _manager)
     {
         this.manager = _manager;
@@ -283,7 +255,7 @@ public class SwordEnemy_GetHitState : IState
 
     public void OnEnter()
     {
-        //攻撃を受ける方法
+        //TODO受到攻击的方法
         nextStateTime = Time.time;
         parameter.agent.enabled = false;
         parameter.animator.Play("GetHit");
@@ -320,9 +292,6 @@ public class SwordEnemy_GetHitState : IState
     }
 }
 
-/// <summary>
-/// ステータスの終了
-/// </summary>
 public class SwordEnemy_DeadState : IState
 {
     private SwordEnemyFSM manager;

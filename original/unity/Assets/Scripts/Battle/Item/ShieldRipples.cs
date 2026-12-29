@@ -23,7 +23,7 @@ public class ShieldRipples : MonoBehaviour
     public bool ableAoe = false;
     public bool ableBoom = false;
 
-    public bool isTrue = true;//有効
+    public bool isTrue = true;//有效
     public E_ChararcterType chararcterType;
 
     private float timer;
@@ -59,13 +59,13 @@ public class ShieldRipples : MonoBehaviour
         if(chararcterType == E_ChararcterType.player)
         {
             disableTag = "PlayerWeapon";
-            //爆発シールドダメージ
+            //炸盾伤害
             if(isBoom && collider.tag == "EmyBody" && ableBoom)
             {
                 calcuDamagewithType(collider);
             }
 
-            //定期的なダメージ
+            //周期性伤害
             if(chararcterType == E_ChararcterType.player && isAoe)
             {
                 FMODUnity.RuntimeManager.PlayOneShot("event:/Player/shierdBO");
@@ -82,7 +82,7 @@ public class ShieldRipples : MonoBehaviour
             disableTag = "EmyWeapon";
         }
 
-        //攻撃をブロックするタグ
+        //屏蔽攻击的tag
         if(collider.tag == disableTag || collider.tag == "Ground")
         {
             return;
@@ -122,31 +122,27 @@ public class ShieldRipples : MonoBehaviour
     }
 
 /// <summary>
-/// シールド破壊によるダメージ
+/// 盾破碎造成伤害
 /// </summary>
     public void ShieldDamage()
     {
-        //判断領域の切り替え
+        //切换判定区域
         sphereCollider.enabled = false;
         AoeCollider.enabled = false;
         boxCollider.enabled = true;
         isBoom = true;
     }
 
-///<summary>
-
-
-////// 現在のシールドを破壊する
-
-
-///</summary>
+/// <summary>
+/// 销毁当前盾牌
+/// </summary>
     public void DestroyShield()
     {
         StartCoroutine(EffectPlay());
     }
 
 /// <summary>
-/// アクティブ化の設定
+/// 设置激活
 /// </summary>
     public void SetShieldVisble(bool state)
     {

@@ -5,20 +5,20 @@ using UnityEngine.Playables;
 
 public class TimelineManager : singleton<TimelineManager>
 {
-    //タイムラインで制御する必要があるオブジェクト
-    [Header("タイムラインで開いた扉")] public RoomTrigger door;
+    //需要通过Timeline控制的物体
+    [Header("通过Timeline打开的大门")] public RoomTrigger door;
     public PlayableDirector currentPlayableDirector;
     public List<PlayableDirector> playableDirectors;
-    public int index = 0;//自動再生制御
+    public int index = 0;//自动播放控制
 
-    protected new void Awake() {//すべてのPlayableDirectorがここに登録されます。
+    protected new void Awake() {//所有的PlayableDirector都往这里注册
        base.Awake();
        Transform mainTimeLine =  GameObject.Find("MainTimeLine").transform;
        PlayableDirector[] playableArrs = mainTimeLine.GetComponentsInChildren<PlayableDirector>();
        playableDirectors = new List<PlayableDirector>(playableArrs);
        if(playableDirectors.Count == 0)
        {
-            Debug.LogWarning("タイムラインディレクタークラスを取得できません");
+            Debug.LogWarning("没有timeline导演类可以获取");
        }
        else
        {
@@ -28,14 +28,14 @@ public class TimelineManager : singleton<TimelineManager>
     }
 
     /// <summary>
-    /// タイムラインをジャンプさせる
+    /// 将Timeline跳转至
     /// </summary>
-    /// <param name="index">インデックス</param>
+    /// <param name="index">索引</param>
     public void changePlayableTO(int index)
     {
         if(index >= playableDirectors.Count)
         {
-            Debug.LogWarning("インデックスが配列の範囲を超えています");
+            Debug.LogWarning("索引超出数组限制");
             return;
         }
         if(currentPlayableDirector != playableDirectors[index])
@@ -52,13 +52,9 @@ public class TimelineManager : singleton<TimelineManager>
         }
     }
 
-    ///<summary>
-
-
-    ////// 現在のタイムラインを再生し、再生が終了したら自動的に次に切り替わります。
-
-
-    ///</summary>
+    /// <summary>
+    /// 播放当前的TimeLine，并且播放结束后会自动切换到下一个
+    /// </summary>
     public void PlayCurrentPlayableDirector()
     {
         if(index >= playableDirectors.Count)
@@ -68,45 +64,31 @@ public class TimelineManager : singleton<TimelineManager>
         
         changePlayableTO(index);
         currentPlayableDirector.Play();
-        ///今、それを一時停止させるつもりはありません。
+        ///现在并不会让它暂停
         /// 
         index ++ ;
     }
 
-    ///<summary>
-
-
-    ////// 現在のTimeLIneを一時停止します
-
-
-    ///</summary>
+    /// <summary>
+    /// 暂停当前的TimeLIne
+    /// </summary>
     public void PauseCurrentPlayableDirector()
     {
         currentPlayableDirector.Pause();
     }
 
-    ///<summary>
-
-
-    ////// 現在のタイムラインの再生を続けます
-
-
-    ///</summary>
+    /// <summary>
+    /// 继续播放当前的Timeline
+    /// </summary>
     public void ResumeCurrentPlayableDirector()
     {
         currentPlayableDirector.Resume();
     }
 
 
-    ///<summary>
-
-
-
-    ////// 現在のタイムラインの再生を停止します
-
-
-
-    ///</summary>
+    /// <summary>
+    /// 停止当前timeline的播放
+    /// </summary>
     public void StopCurrentPlayableDirector()
     {
         currentPlayableDirector.Stop();

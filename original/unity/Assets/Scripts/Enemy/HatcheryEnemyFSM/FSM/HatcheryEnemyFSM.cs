@@ -4,18 +4,18 @@ using System.Collections.Generic;
 using UnityEngine;
 public enum E_HatcheryStateType
 {
-    Idle,//スタンバイ
-    Production,//生産
-    Hit,//被害を受ける
-    Dead,//死亡
+    Idle,//��ֹ
+    Production,//����
+    Hit,//�ܻ�
+    Dead,//����
 }
 public class HatcheryEnemeyCD
 {
-    [Header("登録")]
+    [Header("�������")]
     public CDClass canProduction=new CDClass();
     public void CDInit()
     {
-        GameManager.Instance.CDList.Add(canProduction);   //登録
+        GameManager.Instance.CDList.Add(canProduction);   //�չ�
         canProduction.flag = false;
     }
 }
@@ -23,14 +23,14 @@ public class HatcheryEnemeyCD
 public class HatcheryEnemyParameter
 {
     public HatcheryEmyStateData_SO enemyStateData;
-    public Animator animator;//アニメーター
-    public GameObject _mainCamera;//カメラ
-    public CharacterData enemyData;//敵のデータ
-    public Transform body;//本体の位置
-    public float intervalTime;//インターバル時間
+    public Animator animator;//����������
+    public GameObject _mainCamera;//���
+    public CharacterData enemyData;//��������
+    public Transform body;//����λ��
+    public float intervalTime;//�������ʱ��
     public bool getHit;
     public bool isDead;
-    public Transform sonBorn;//子の生成位置
+    public Transform sonBorn;//С�ֳ�����
     public int nowSonCount=0;
 }
 public class HatcheryEnemyFSM : BaseEnemyFSM
@@ -43,15 +43,15 @@ public class HatcheryEnemyFSM : BaseEnemyFSM
     {
         hatcheryEnemyCD.maxCDTime = parameter.intervalTime;
         GameManager.Instance.CDList.Add(hatcheryEnemyCD);
-
+        /*hatcheryEnemyCD.flag = true;*/
         parameter.sonBorn = transform.GetChild(0);
         states.Add(E_EnemyStateType.Idle, new HatcheryEnemy_IdleState(this));
         states.Add(E_EnemyStateType.Attack, new HatcheryEnemy_ProductionState(this));
         states.Add(E_EnemyStateType.Hit, new HatcheryEnemy_HitState(this));
         states.Add(E_EnemyStateType.Dead, new HatcheryEnemy_DeadState(this));
-        TranstionState(E_EnemyStateType.Idle);//初期状態をIdleに設定します
+        TranstionState(E_EnemyStateType.Idle);//��ʼ��״̬ΪIdle
     }
-    private void Update()//状態の更新と状態遷移の実行
+    private void Update()//ִ��״̬����״̬��������
     {
         FaceToCamera();
         currentState.OnUpDate();

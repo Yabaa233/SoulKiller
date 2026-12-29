@@ -3,36 +3,34 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-///<summary>
-
-////// 小さなバフアイコンを表示する
-
-///</summary>
+/// <summary>
+/// ��ʾСbuffͼ��
+/// </summary>
 public class Btn_SelectColumnBuff : BasePanel
 {
     static readonly string path = "UI/Item/Btn_SelectColumnBuff";
 
     public Btn_SelectColumnBuff() : base(new UIType(path)) { }
 
-    //バフ画像
+    //buffͼƬ
     Image image;
-    //現在のバフタイプ名
+    //��ǰbuff������
     //E_BuffKind buffKind;
-    //現在のバフ情報
+    //��ǰbuff��Ϣ
     BuffItemData itemData;
-    //バフのレベル
+    //buff�ĵȼ�
     int buffLevel;
-    //バフのレベル表示
+    //buff�ĵȼ���ʾ
     GameObject buffLevelList;
-    //バフのレベルリスト
+    //buff�ĵȼ��б�
     GameObject buffLevelListContent;
 
-    //紹介パネルを開くためのコルーチンをホバーします
+    //��ͣ�򿪽�������Э��
     Coroutine openBuffInfo;
-    //ホバーで紹介パネルを開くダークプレス
+    //��ͣ�򿪽�������ѹ��
     GameObject leftFocusGO;
 
-    //敵かどうか
+    //�Ƿ��ǵ���
     bool isEnemy = false;
 
     Material material;
@@ -52,7 +50,7 @@ public class Btn_SelectColumnBuff : BasePanel
 
         material = Object.Instantiate(material);
 
-        //ハイライト表示するかどうかを渡します
+        //�����Ƿ������ʾ
         if (para.Length != 0)
         {
             if (para.Length == 1)
@@ -90,7 +88,7 @@ public class Btn_SelectColumnBuff : BasePanel
         }
     }
 
-    //現在のバフのアップグレードをロードします
+    //���ص�ǰbuff������
     public void InitBuffLevelIcon()
     {
         if (isEnemy)
@@ -138,13 +136,13 @@ public class Btn_SelectColumnBuff : BasePanel
         OpenLevelUp();
     }
 
-    //現在のバフのアップグレードを表示します
+    //��ʾ��ǰbuff������
     public void OpenLevelUp()
     {
         buffLevelList.SetActive(true);
         buffLevelList.transform.SetParent(UITool.GetUI().transform.parent.parent.parent);
     }
-    //現在のバフのアップグレードを閉じる
+    //�رյ�ǰbuff������
     public void CloseLevelUp()
     {
         leftFocusGO.SetActive(false);

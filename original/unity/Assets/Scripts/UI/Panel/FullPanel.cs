@@ -35,11 +35,11 @@ public class FullPanel : BasePanel
         gameTime = UITool.GetOrAddComponentInChildren<Text>("GameTime");
         returnButton = UITool.GetOrAddComponentInChildren<Button>("ReturnButton");
 
-        //イベントリスナーを追加する
+        //添加事件监听
         returnButton.onClick.AddListener(Skip);
         move = true;
         
-        //Doteenを再生します
+        //播放Doteen
         //fullText.DOText(fullText.text.ToString(),2f);
     }
 
@@ -62,7 +62,7 @@ public class FullPanel : BasePanel
 
 
     /// <summary>
-    /// メインシーンに戻る方法を呼び出すことを忘れないでください。
+    /// 跳转回主场景的方法,记得调用
     /// </summary>
     public void Skip()
     {

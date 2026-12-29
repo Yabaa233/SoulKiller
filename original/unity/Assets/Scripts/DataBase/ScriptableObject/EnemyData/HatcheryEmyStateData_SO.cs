@@ -4,8 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "ScriptableObject/Battle/HatcheryEmyStateData")]
 public class HatcheryEmyStateData_SO : ScriptableObject
 {
-    [Header("ãƒ¢ãƒ³ã‚¹ã‚¿ãƒ¼ã®ãƒ—ãƒ¬ãƒãƒ–ã‚’ç”Ÿæˆã™ã‚‹")]
+    [Header("Éú³ÉĞ¡¹ÖÎïµÄprefab")]
     public GameObject sonPrefab;
-    [Header("ãƒ¢ãƒ³ã‚¹ã‚¿ãƒ¼ç”Ÿæˆã®ä¸Šé™")]
+    [Header("Éú³ÉĞ¡¹ÖÎïµÄÉÏÏŞ")]
     public int sonMaxCount;
 }

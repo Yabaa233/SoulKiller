@@ -5,7 +5,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 /// <summary>
-/// キャラクターのバフ表示パネルで、バフのアップグレード状況を表示します。
+/// �ڽ�ɫbuffչʾ��壬��ʾbuff���������
 /// xushi
 /// </summary>
 public class Btn_LevelColumn : BasePanel
@@ -14,12 +14,12 @@ public class Btn_LevelColumn : BasePanel
 
     public Btn_LevelColumn() : base(new UIType(path)) { }
 
-    //バフ画像
+    //buffͼƬ
     Image img;
-    //バフの説明
+    //buff����
     Text info;
 
-    //現在のバフレベル情報
+    //��ǰbuff�ȼ���Ϣ
     BuffLevelData levelData;
 
 
@@ -29,7 +29,7 @@ public class Btn_LevelColumn : BasePanel
         img = UITool.GetOrAddComponentInChildren<Image>("Image");
         info = UITool.GetOrAddComponentInChildren<Text>("Text");
 
-        //親UIの表示コンポーネントを伝達します
+        //���ݸ�ui����ʾ���
 
         levelData = (BuffLevelData)para[0];
 

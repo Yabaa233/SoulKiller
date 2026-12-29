@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [System.Serializable]
-public enum E_BuffKind //あなたはどの種類のバフに属していますか？
+public enum E_BuffKind //属于哪一种Buff
 {
     HpUp = 4,
     Damage = 2,
@@ -16,37 +16,37 @@ public enum E_BuffKind //あなたはどの種類のバフに属しています�
 public interface I_BuffBase
 {
     /// <summary>
-    /// エンティティを追加する際のロジック
+    /// 添加到实体的时候的逻辑
     /// </summary>
     public void OnAdd(GameObject _buffKeeper);
         
     /// <summary>
-    /// それぞれのエンティティフレームに従って更新します。
+    /// 跟随实体每一帧进行更新
     /// </summary>
-    public void OnUpdate(float deltaTime);//時間変数が必要です
-
-    ///<summary>
-    ////// エンティティが削除されるとき
-    ///</summary>
+    public void OnUpdate(float deltaTime);//需要时间变量
+    /// <summary>
+    /// 当从实体移除时
+    /// </summary>
     public void OnRemove();
     /// <summary>
-    /// あなたはどの種類のバフを得ましたか？
+    /// 得到是哪种Buff
     /// </summary>
     /// <returns></returns>
     public E_BuffKind GetBuffType();
     /// <summary>
-    /// バフを得た所有者
+    /// 得到Buff的持有者
     /// </summary>
     /// <returns></returns>
     public GameObject GetBuffKeeper();
-    ///<summary>
-    ////// 現在の役割タイプを取得する
-    ///</summary>
+    /// <summary>
+    /// 得到当前角色类型
+    /// </summary>
     /// <returns></returns>
     public E_ChararcterType GetChararcterType();
-    ///<summary>
-    ////// 現在のBuffのレベルを取得する
-    ///</summary>
+    /// <summary>
+    /// 得到当前Buff的等级
+    /// </summary>
     /// <returns></returns>
     public int GetLevel();
+
 }

@@ -6,11 +6,11 @@ using UnityEngine.AI;
 public class DashEnemyControl : BaseEnemyControl
 {
     
-    [Header("敵のステートマシン関連")]
+    [Header("敌人状态机相关")]
 
     public DashEnemyFSM enemyFSM;
 
-    [Header("敵の攻撃状態SOテンプレート")]
+    [Header("敌人攻击状态SO模板")]
     public DashEmyStateData_SO tempEnemyStateData; 
     public DashEmyStateData_SO TempEnemyStateData 
     {
@@ -31,7 +31,7 @@ public class DashEnemyControl : BaseEnemyControl
 
     private void EnemyInit(string tagStr)
     {
-        //コンポーネントの取得
+        //组件获取
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
         enemyFSM = transform.GetComponent<DashEnemyFSM>();
@@ -45,20 +45,20 @@ public class DashEnemyControl : BaseEnemyControl
         baseEnemyFSM  = enemyFSM;
 
 
-        //自身の属性を設定する
+        //设置自身属性
         transform.tag = tagStr;
 
-        //関連状態の初期化を行います
+        //初始化一些相关状态
         characterBuffManager = new CharacterBuffManager();
         enemyData = new CharacterData(Instantiate(tempCharaterData));
         characterBuffManager.Init(E_ChararcterType.enemy);
         baseEnemyFSM = enemyFSM;
-        enemyData.currentComboAttack = 1;//攻撃倍率を設定する
+        enemyData.currentComboAttack = 1;//设置攻击倍率
         moveSpeed = tempEnemyStateData.moveSpeed;
-        agent.speed = tempEnemyStateData.moveSpeed;//移動速度を設定します
+        agent.speed = tempEnemyStateData.moveSpeed;//设置移动速度
 
 
-        //データ同期を行う
+        //做数据同步
         enemyFSM.parameter.enemyData = enemyData;
         enemyFSM.parameter.enemyStateData = tempEnemyStateData;
         enemyFSM.parameter.animator = animator;
@@ -72,7 +72,7 @@ public class DashEnemyControl : BaseEnemyControl
 
     protected new void Update(){
         base.Update();
-        //各管理クラスのUpdateメソッド
+        //各个管理类的Update方法
         characterBuffManager.OnUpdate(Time.deltaTime);
         if(enemyFSM.parameter.ableAttact)
         {
@@ -100,13 +100,9 @@ public class DashEnemyControl : BaseEnemyControl
         enemyFSM.parameter.isDead = true;
     }
 
-    ///<summary>
-
-
-    ////// 追跡目標を設定する
-
-
-    ///</summary>
+    /// <summary>
+/// 设置追踪目标
+/// </summary>
 /// <param name="transform"></param>
     public override void SetTarget(Transform transform)
     {

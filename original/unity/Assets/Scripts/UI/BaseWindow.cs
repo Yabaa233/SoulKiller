@@ -3,93 +3,93 @@
 // using UnityEngine;
 // using UnityEngine.UI;
 
-//一時的に使用しない
+//暂时不使用
 // public class BaseWindow
 // {
-//     //ウィンドウ本体
+//     //窗体本体
 //     protected Transform transform;
-//     //リソース名
+//     //资源名称
 //     protected string resName;
-//     //常駐していますか
+//     //是否常驻
 //     protected bool resident;
-//     //見えますか
+//     //是否可见
 //     protected bool visble = false;
-//     //ウィンドウタイプ
+//     //窗体类型
 //     protected WindowType selfType;
-//     //シーンタイプ
+//     //场景类型
 //     protected ScenesType scenesType;
 
-//     //UIコントロール 主にボタンのフィードバックイベント
-//     //ボタンリスト
+//     //UI控件 主要是按钮的反馈事件
+//     //按钮列表
 //     protected Button[] buttonList;
 
 
-//     サブクラスに提供されるインターフェース：
-//     //初期化
+//     //////////给子类提供的接口：
+//     //初始化
 //     protected virtual void Awake()
 //     {
-//         //bool型がtrueであると、隠されたオブジェクトも検索されます
+//         //bool类型为true表示隐藏的物体也会去查找
 //         buttonList = transform.GetComponentsInChildren<Button>(true);
 //         RegisterUIEvent(); 
 //     }
 
-//     //UIイベント登録
+//     //UI事件注册
 //     protected virtual void RegisterUIEvent()
 //     {
         
 //     }
 
-//     //ゲームイベント（ネットワークイベントやゲームロジックイベントなど）のリスナーを追加する
+//     //添加监听游戏事件（比如网络事件和游戏逻辑事件）
 //     protected virtual void OnAddListener()
 //     {
         
 //     }
 
-//     //ゲームイベントを削除
+//     //移除游戏事件
 //     protected virtual void OnRemoveListener()
 //     {
 
 //     }
 
-//     //毎回開く
+//     //每次打开
 //     protected virtual void OnEnable()
 //     {
 
 //     }
 
-//     //毎回閉じる
+//     //每次关闭
 //     protected virtual void OnDisable()
 //     {
 
 //     }
 
-//     //各フレームの更新
+//     //每一帧的更新
 //     public virtual void Update(float deltaTime)
 //     {
 
 //     }
 
-//     //--------------WindowManagerに対するインターフェース------------------
-//     //ウィンドウを開く
+//     //--------------针对WindowManager的接口------------------
+//     //打开窗口
 //     public void Open()
 //     {
-//         //現在のオブジェクトが空の場合、初期化メソッドを呼び出します。
+//         //如果当前物体为空，则去调用初始化方法
 //         if(transform == null)
 //         {
 //             if(Create())
 //             {
-//                 Awake(); //初期化
+//                 Awake();//初始化
 //             }
 //         }
 
-//         //アクティブでない状態（Createメソッドで明示的に隠されている）の場合
+//         //如果处于没有激活的状态（在Create方法中其实被显式隐藏了）
 //         if(transform.gameObject.activeSelf == false)
 //         {
 //             UIRoot.SetParent(transform,true,selfType == WindowType.TipsWindow);
 //             transform.gameObject.SetActive(true);
 //             visble = true;
-//             OnEnable();//アクティブ化時にトリガーするべきイベントを呼び出す
-//             OnAddListener();//アクティブ化時にリスナーが監視すべきイベントを追加します
+//             OnEnable();//调用激活时应该触发的事件
+//             OnAddListener();//添加激活时应该监听的事件
 //         }
 //     }
 
@@ -97,12 +97,12 @@
 //     {
 //         if(transform.gameObject.activeSelf == true)
 //         {
-//             OnRemoveListener();//まず、ゲームイベントのリスナーを削除します
-//             OnDisable();//非表示クローズイベントを呼び出す
+//             OnRemoveListener();//首先移除游戏事件监听
+//             OnDisable();//调用隐藏关闭事件
 
-//             if(isDestroy == false)//強制的に閉じるかどうかを判断する（例えば、ゲームを再読み込みする時には全てをアンインストールする必要があるかもしれません）
+//             if(isDestroy == false)//判断是否是强制关闭（比如重新加载游戏的时候可能要全部卸载）
 //             {
-//                 if(resident)//パネルが常駐メモリかどうかを判断し、頻繁に呼び出されるパネルを常駐メモリにすることでコストを削減できます。
+//                 if(resident)//判断是不是常驻内存的面板，如果是频繁调用的面板让它常驻内存可以降低开销
 //                 {
 //                     transform.gameObject.SetActive(false);
 //                     UIRoot.SetParent(transform,false,false);
@@ -119,11 +119,11 @@
 //                 transform = null;
 //             }
 //         }
-//         //見えない状態
+//         //不可见的状态 
 //         visble = false;
 //     }
 
-//     //プリロード方法は、パネルを簡単に初期化するだけで十分です。
+//     //预加载方法只需要简单的初始化面板即可
 //     public void PreLoad()
 //     {
 //         if(transform == null)
@@ -135,33 +135,33 @@
 //         }
 //     }
 
-//     public ScenesType GetScenesType()//シーンタイプを取得する
+//     public ScenesType GetScenesType()//得到属于场景
 //     {
 //         return scenesType;
 //     }
 
-//     public WindowType GetWindowType()//ウィンドウタイプを取得する
+//     public WindowType GetWindowType()//得到窗体类型
 //     {
 //         return selfType;
 //     }
 
-//     public Transform GetRoot()//ウィンドウ本体を取得
+//     public Transform GetRoot()//得到窗体本体
 //     {
 //         return transform;
 //     }
 
-//     public bool IsVisible()//ウィンドウが可視かどうかを取得します
+//     public bool IsVisible()//得到窗体是否可见
 //     {
 //         return visble;
 //     }
 
-//     public bool isResident() //フォームがメモリに常駐するかどうか
+//     public bool isResident()//窗体是否要常驻内存
 //     {
 //         return resident;
 //     }
 
-//     //-----------------内部呼び出しのインターフェース--------------------
-//     //パネル作成のインターフェース
+//     //-----------------内部调用的接口--------------------
+//     //创建面板的接口
 //     private bool Create()
 //     {
 //         if(string.IsNullOrEmpty(resName))
@@ -171,16 +171,16 @@
 
 //         if(transform == null)
 //         {
-//             //パネルを作成する
+//             //创建出面板
 //             GameObject obj = Resources.Load<GameObject>(resName);
 //             if(obj == null)
 //             {
-//                 Debug.LogError($"UIプレハブ{selfType}が見つかりませんでした");
+//                 Debug.LogError($"没有找到UI预制体{selfType}");
 //                 return false;
 //             }
 //             transform = GameObject.Instantiate(obj).transform;
 
-//             transform.gameObject.SetActive(false);//パネルを先に非表示にし、その後でOnEnableメソッドを呼び出すことができます。これは非常に便利です。
+//             transform.gameObject.SetActive(false);//先将面板隐藏，这样在之后打开就可以调用OnEnable方法，比较方便
 
 //             UIRoot.SetParent(transform,false,selfType == WindowType.TipsWindow);
 //             return true;
@@ -192,16 +192,16 @@
 // }
 
 
-// //ウィンドウのタイプ
+// //窗口的类型
 // public enum WindowType
 // {
 //     MainWindow,
-//     TipsWindow,//ヒントウィンドウ
-//     TestWindow, //テスト用のウィンドウ
-//     ローリングウィンドウ
+//     TipsWindow,//提示窗口
+//     TestWindow,//用于测试的窗口
+//     RollingWindow,//旋转窗口
 // }
 
-// //どのシーンに属しているか、シーンタイプに基づいて行われるプリロード機能を提供します
+// //属于哪个场景,提供根据场景类型进行的预加载功能
 // public enum ScenesType
 // {
 //     Main,

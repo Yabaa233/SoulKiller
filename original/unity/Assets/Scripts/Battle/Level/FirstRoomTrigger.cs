@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FirstRoomTrigger : RoomTrigger
 {
-    public Transform bossResurrectionPoint;    //ボスの出現地点
+    public Transform bossResurrectionPoint;    //Boss出生点
     private void Awake()
     {
         enemys = transform.Find("Enemys");
@@ -13,13 +13,6 @@ public class FirstRoomTrigger : RoomTrigger
         enemyCount = enemys.childCount;
     }
 
-    ///<summary>
-
-
-    ////// 最初の部屋のトリガー
-
-
-    ///</summary>
     override protected void OnTriggerEnter(Collider other)
     {
         if (!lorded && other.tag == "Player")
@@ -32,7 +25,7 @@ public class FirstRoomTrigger : RoomTrigger
     }
 
     /// <summary>
-    /// トリガーの初期化
+    /// 玩家离开初始房间 清空玩家Buff
     /// </summary>
     /// <param name="other"></param>
     protected void OnTriggerExit(Collider other)
@@ -40,8 +33,8 @@ public class FirstRoomTrigger : RoomTrigger
         if (other.tag == "Player")
         {
             (PanelManager.Instance.GetPanel("BattleMainPanel") as BattleMainPanel).FadeChange(false);
-            // Debug.Log("The player has left.");
-            //まず、Buffをレベル1に回復してください。
+            // Debug.Log("玩家离开");
+            //先恢复Buff为1级
             BuffDataManager.Instance.playerBuffList.Clear();
             BuffDataManager.Instance.playerBuffList.Add(new SwordBuff(E_ChararcterType.player, 1));
             BuffDataManager.Instance.playerBuffList.Add(new GunBuff(E_ChararcterType.player, 1));
@@ -55,26 +48,23 @@ public class FirstRoomTrigger : RoomTrigger
             other.gameObject.GetComponent<PlayerControl>().lockHealth = false;
             GameManager.Instance.currentPlayer.characterData.currentHealth = GameManager.Instance.currentPlayer.characterData.maxHealth;
 
-            //現在のBuffを記録する
+            //记录当前Buff
             BuffDataManager.Instance.RecordBuffList();
 
-            //Buff選択パネルを呼び出す
-            PanelManager.Instance.Open(new SelectPanel(), null, "Abandon");
+            //调用Buff选择面板
+            PanelManager.Instance.Open(new SelectPanel(), null, "舍弃");
             GetComponent<Collider>().enabled = false;
         }
     }
 
-    /// <summary>
-    /// トリガーの更新
-    /// </summary>
     override public void EnemyDie()
     {
         enemyCount--;
-        // Debug.Log("The monster has died.");
+        // Debug.Log("小怪死亡");
         if (!cleared && enemyCount == 0)
         {
             cleared = true;
-            // Debug.Log("The monsters have already been cleared, and the boss is being prepared to spawn.");
+            // Debug.Log("小怪已清除，准备生成Boss");
             GameObject newBoss = Instantiate(RoomManager.Instance.bossPrefab, bossResurrectionPoint.position,
                 RoomManager.Instance.bossPrefab.transform.rotation, enemys);
             BossControl bossControl = newBoss.GetComponent<BossControl>();
@@ -92,8 +82,4 @@ public class FirstRoomTrigger : RoomTrigger
             TimelineManager.Instance.PlayCurrentPlayableDirector();
         }
     }
-
-    /// <summary>
-    /// トリガーの終了
-    /// </summary>
 }

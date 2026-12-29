@@ -4,22 +4,20 @@ using UnityEngine;
 
 
 [CreateAssetMenu(menuName = "ScriptableObject/Battle/EzEmyStateData")]
-///<summary>
-
-////// 第一種類の敵の攻撃状態を記述するファイル
-
-///</summary>
+/// <summary>
+/// 第一类敌人的攻击状态描述文件
+/// </summary>
 [System.Serializable]
 public class EzEmyStateData_SO : ScriptableObject
 {
-   [Header("攻撃距離")]
+   [Header("攻击距离")]
    public float attackDistance;
-   [Header("攻撃速度")]
+   [Header("攻击速度")]
    public float attackSpeed;
-   [Header("基本移動速度")]
+   [Header("基础移动速度")]
    public float moveSpeed;
-   [Header("衝突の強度")]
+   [Header("冲撞力度")]
    public float dashPower;
-    [Header("衝突音効")]
+    [Header("冲撞音效")]
     public FMODUnity.EventReference dashEffect;
 }

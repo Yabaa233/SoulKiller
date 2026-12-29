@@ -9,7 +9,7 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: baoshi_changzi_kepohuai
   m_Shader: {fileID: 4800000, guid: 5bb97bdb60b439848ac6eb6693a8377e, type: 3}
-  m_ShaderKeywords: _ABSORB_OFF _ADD_LIGHT_ON
+  m_ShaderKeywords: _ABSORB_OFF _ADD_LIGHT_OFF
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -84,7 +84,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
-    - _ADD_LIGHT: 0
+    - _ADD_LIGHT: 1
     - _Absorb: 1
     - _AbsorbHardness: 0.5
     - _AbsorbMaskSmoothness: 1

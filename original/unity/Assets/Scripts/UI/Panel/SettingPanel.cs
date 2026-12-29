@@ -3,46 +3,44 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-///<summary>
-
-////// è¨­å®šã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
+/// <summary>
+/// ÉèÖÃ½çÃæ
 /// xushi
-
-///</summary>
+/// </summary>
 public class SettingPanel : BasePanel
 {
     static readonly string path = "UI/Panel/Setting";
 
     public SettingPanel() : base(new UIType(path)) { }
 
-    //ãƒˆãƒƒãƒ—ã‚¿ãƒ–
-    //ç”»é¢åˆ¶å¾¡ éŸ³å£°
+    //¶¥²¿Ò³Ç©
+    //»­Ãæ ¿ØÖÆ ÉùÒô
     GameObject video,control,sound;
-    //å·¦ã«ç§»å‹• å³ã«ç§»å‹•
+    //×óÒÆ ÓÒÒÆ
     Button moveLeft,moveRight;
 
-    //ãƒ‘ãƒãƒ«ï¼šç”»é¢ã€åˆ¶å¾¡ã€éŸ³å£°
+    //Ãæ°å:»­Ãæ£¬¿ØÖÆ£¬ÉùÒô
     GameObject videoPanel, controlPanel, soundPanel;
 
-    //ãƒ¡ã‚¤ãƒ³ãƒœãƒªãƒ¥ãƒ¼ãƒ 
+    //Ö÷ÒôÁ¿
     Slider mainSound;
-    //ãƒ¡ã‚¤ãƒ³ãƒœãƒªãƒ¥ãƒ¼ãƒ ãƒŸãƒ¥ãƒ¼ãƒˆ
+    //Ö÷ÒôÁ¿¾²Òô
     Toggle mainSoundM;
-    //ã‚µã‚¦ãƒ³ãƒ‰ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®éŸ³é‡
+    //ÒôĞ§ÒôÁ¿
     Slider effect;
-    //ã‚µã‚¦ãƒ³ãƒ‰ãƒŸãƒ¥ãƒ¼ãƒˆ
+    //ÒôĞ§¾²Òô
     Toggle effectM;
-    //éŸ³æ¥½ã®éŸ³é‡
+    //ÒôÀÖÒôÁ¿
     Slider music;
-    //éŸ³æ¥½ã‚’ãƒŸãƒ¥ãƒ¼ãƒˆã«ã™ã‚‹
+    //ÒôÀÖ¾²Òô
     Toggle musicM;
-    //ãƒªã‚»ãƒƒãƒˆãƒœã‚¿ãƒ³ // æˆ»ã‚‹ãƒœã‚¿ãƒ³
+    //ÖØÖÃ°´Å¥ //·µ»Ø°´Å¥
     Button reset, quit;
 
     List<GameObject> panelList;
 
     Area_MainBuff area_MainBuff;
-    //è£…é£¾ç·š
+    //×°ÊÎÏß
     GameObject line;
 
     public override void OnInit()
@@ -76,13 +74,13 @@ public class SettingPanel : BasePanel
 
         line = UITool.FindChildGameObject("Image_LIne");
 
-        //åˆæœŸåŒ–
+        //³õÊ¼»¯
         panelList = new List<GameObject>();
         panelList.Add(videoPanel);
         panelList.Add(controlPanel);
         panelList.Add(soundPanel);
 
-        //åˆæœŸã®é–‹ãã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
+        //³õÊ¼´ò¿ª½çÃæ
         if (para.Length == 1)
         {
             if ((int)para[0] == 1)
@@ -96,7 +94,7 @@ public class SettingPanel : BasePanel
         }
 
 
-        //ç›£è¦–
+        //¼àÌı
         video.GetComponent<Button>().onClick.AddListener(openVideo);
         sound.GetComponent<Button>().onClick.AddListener(openSound);
         control.GetComponent<Button>().onClick.AddListener(openControl);
@@ -144,7 +142,7 @@ public class SettingPanel : BasePanel
         
     }
 
-    //ESCã§ãƒ‘ãƒãƒ«ã‚’é–‰ã˜ã‚‹
+    //ESC¹Ø±ÕÃæ°å
     public void EscClose(KeyCode keyCode)
     {
         if (keyCode == KeyCode.Escape)
@@ -153,7 +151,7 @@ public class SettingPanel : BasePanel
         }
     }
 
-    ////ã‚¨ãƒªã‚¢ãŒã‚­ãƒ¼å…¥åŠ›ã‚’å†åº¦ãƒªãƒƒã‚¹ãƒ³ã—ã¾ã™
+    ////areaÖØĞÂ¼àÌı°´¼ü
     //IEnumerator ReListen()
     //{
     //    float firstTime = Time.realtimeSinceStartup;
@@ -164,11 +162,11 @@ public class SettingPanel : BasePanel
     //    PanelManager.Instance.KeyBoardUpdateAction += area_MainBuff.OpenBuffInfo;
     //}
 
-    //ãƒˆãƒƒãƒ—ãƒãƒ¼ã‚¿ãƒ–ã§ãƒ‘ãƒãƒ«ã‚’åˆ‡ã‚Šæ›¿ãˆã¾ã™
+    //¶¥À¸Ò³Ç©ÇĞ»»Ãæ°å
     public void openControl()
     {
         line.SetActive(true);
-        //ãã®å¾Œã€ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ‡ã‚Šæ›¿ãˆã«å¤‰æ›´ã—ã¾ã™ã€‚
+        //ºóĞø¸ÄÎª¶¯»­ÇĞ»»
         videoPanel.SetActive(false);
         soundPanel.SetActive(false);
         controlPanel.SetActive(true);
@@ -183,7 +181,7 @@ public class SettingPanel : BasePanel
     public void openVideo()
     {
         line.SetActive(true);
-        //ãã®å¾Œã€ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ‡ã‚Šæ›¿ãˆã«å¤‰æ›´ã—ã¾ã™ã€‚
+        //ºóĞø¸ÄÎª¶¯»­ÇĞ»»
         videoPanel.SetActive(true);
         soundPanel.SetActive(false);
         controlPanel.SetActive(false);
@@ -198,7 +196,7 @@ public class SettingPanel : BasePanel
     public void openSound()
     {
         line.SetActive(true);
-        //ãã®å¾Œã€ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ‡ã‚Šæ›¿ãˆã«å¤‰æ›´ã—ã¾ã™ã€‚
+        //ºóĞø¸ÄÎª¶¯»­ÇĞ»»
         videoPanel.SetActive(false);
         soundPanel.SetActive(true);
         controlPanel.SetActive(false);
@@ -210,7 +208,7 @@ public class SettingPanel : BasePanel
         video.GetComponent<Image>().color = new Color(1, 1, 1, 1f);
         sound.GetComponent<Image>().color = new Color(1, 1, 1, 0.2f);
     }
-    //å·¦å³ã§ç”»é¢ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹
+    //×óÓÒÇĞ»»½çÃæ
     public void MoveLeft()
     {
         //Debug.Log("left");
@@ -283,7 +281,7 @@ public class SettingPanel : BasePanel
         //line.SetActive(false);
         //FMODUnity.RuntimeManager.PlayOneShot("event:/UI/panelOpen");
     }
-    //ã‚­ãƒ¼æ¤œå‡ºæ–¹æ³•
+    //°´¼ü¼ì²â·½·¨
     public void PanelSwitch(KeyCode keyCode)
     {
         if (keyCode == KeyCode.Q)
@@ -292,9 +290,9 @@ public class SettingPanel : BasePanel
             MoveLeft();
     }
 
-    //ãƒœãƒªãƒ¥ãƒ¼ãƒ ã‚’èª¿æ•´ã™ã‚‹
+    //µ÷ÕûÒôÁ¿
 
-    //ãƒŸãƒ¥ãƒ¼ãƒˆ
-    //æˆ»ã‚‹
+    //¾²Òô
+    //·µ»Ø
 
 }

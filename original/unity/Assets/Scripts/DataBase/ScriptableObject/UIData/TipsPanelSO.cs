@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 /// <summary>
-/// UIè¡¨ç¤ºç”¨ã«è¡¨ç¤ºã™ã‚‹ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆãƒ‘ãƒãƒ«æƒ…å ±ã‚’ä¿å­˜ã—ã¾ã™ã€‚
+/// ´¢´æÒªÕ¹Ê¾µÄÌáÊ¾Ãæ°åĞÅÏ¢£¬ÓÃÓÚuiÏÔÊ¾
 /// xushi
 /// </summary>
 
@@ -15,11 +15,11 @@ public class TipsPanelSO : ScriptableObject
 [System.Serializable]
 public class TipsPanelItem 
 {
-    //ãƒ’ãƒ³ãƒˆã®åå‰
+    //ÌáÊ¾µÄÃû³Æ
     //public string tipsName;
-    //è¡¨ç¤ºã•ã‚Œã‚‹ç”»åƒ
+    //ÏÔÊ¾µÄÍ¼Æ¬
     public Sprite sprite;
-    //è¡¨ç¤ºã•ã‚Œã‚‹ãƒ†ã‚­ã‚¹ãƒˆ
+    //ÏÔÊ¾µÄÎÄ×Ö
     [TextArea]
     public string  text;
 }

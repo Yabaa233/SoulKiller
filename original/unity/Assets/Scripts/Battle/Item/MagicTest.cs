@@ -4,31 +4,23 @@ using UnityEngine;
 
 public class MagicTest : MonoBehaviour
 {
-    ///<summary>
-
-    ////// 魔法のテスト
-
-    ///</summary>
-    ///<summary>
-
-    ////// Speed
-    /// シャッタースピード
-    /// 目的：目的
-
-    ///</summary>
-    [Header("Speed")]
+    /// <summary>
+    /// speed �ٶ�
+    /// shotter:������
+    /// target:Ŀ��
+    /// </summary>
+    [Header("速度")]
     public float speed;
-    [Header("Launcher")]
+    [Header("发射者")]
     public GameObject shotter;
-    [Header("Falling speed")]
+    [Header("下落速度")]
     public float downVelocity = 0.2f;
     private Vector3 startPos, lastTargetPos, beforePos;
     private float beginTime;
-    //発射
+    //����
     private Rigidbody myRigidbody;
     private Transform target;
-    /*
-Vector3 GetMiddlePosition(Vector3 startPos,Vector3 lastTargetPos)
+    /*    Vector3 GetMiddlePosition(Vector3 startPos,Vector3 lastTargetPos)
         {
             Vector3 m = Vector3.Lerp(startPos, lastTargetPos, 0.2f),pos=startPos-lastTargetPos;
             Vector3 usePos = pos;
@@ -56,11 +48,11 @@ Vector3 GetMiddlePosition(Vector3 startPos,Vector3 lastTargetPos)
     private void OnEnable()
     {
         Init();
- //進行中
+        //��ǰ�ƶ�
         myRigidbody.velocity = transform.forward * speed;
         beginTime = Time.time;
 
- // //特殊効果リソースの接続
+        // //特效资源接入
         if(muzzlePrefab != null)
         {
             var muzzleVFX = Instantiate (muzzlePrefab, transform.position, Quaternion.identity);
@@ -83,8 +75,7 @@ Vector3 GetMiddlePosition(Vector3 startPos,Vector3 lastTargetPos)
                 }
                 Vector3 bezierPos = Untils.Bezier(percent, startPos, midPos, lastTargetPos);
                 bezierPos[1] = y;
-                transform.position = bezierPos;
-*/
+                transform.position = bezierPos;*/
         if(target!=null)
         {
             Vector3 dir = lastTargetPos - transform.position;
@@ -115,7 +106,7 @@ Vector3 GetMiddlePosition(Vector3 startPos,Vector3 lastTargetPos)
     
     private void OnCollisionEnter(Collision other)
     {
-        //特殊効果処理
+        //特效处理
         if(trails.Count > 0)
         {
             for (int i = 0; i < trails.Count; i++)
@@ -164,7 +155,7 @@ Vector3 GetMiddlePosition(Vector3 startPos,Vector3 lastTargetPos)
                     GameManager.Instance.EnemyAttack(shotter.GetComponent<BaseEnemyControl>());
                 }
             }
-            else if (other.gameObject.layer == 12)//盾に当たっても一度ダメージを与える必要があります。
+            else if (other.gameObject.layer == 12)//打到盾上也要造成一次伤害
             {
                 if (shotter != null)
                 {

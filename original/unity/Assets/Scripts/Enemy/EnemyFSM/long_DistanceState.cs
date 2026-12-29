@@ -5,17 +5,9 @@ using UnityEngine.AI;
 
 
 
-///<summary>
-
-
-
-
-////// 長距離の敵の状態
-
-
-
-
-///</summary>
+/// <summary>
+/// 所有远程角色的状态
+/// </summary>
 public class long_DistanceState : IState
 {
     public void OnEnter()
@@ -52,14 +44,14 @@ public class longEnemy_IdleState : IState
     }
     public void OnEnter()
     {
-        // Debug.Log("スタンバイモードに入りました");
+        // Debug.Log("进入了待机状态");
         parameter.agent.enabled = false;
         parameter.animator.Play("Idle");
     }
 
     public void OnUpDate()
     {
-        // Debug.Log("敵は待機状態にいます。");
+        // Debug.Log("敌人处于待机状态");
         if(parameter.isDead == true)
         {
             manager.TranstionState(E_EnemyStateType.Dead);
@@ -67,7 +59,7 @@ public class longEnemy_IdleState : IState
         }
         if(parameter.getHit)
         {
-            manager.TranstionState(E_EnemyStateType.Hit);//攻撃を受けて状態を切り替えます
+            manager.TranstionState(E_EnemyStateType.Hit);//受到攻击切换状态
         }
         if(parameter.ableAttact)
         {
@@ -77,7 +69,7 @@ public class longEnemy_IdleState : IState
             }
             else
             {
-                manager.TranstionState(E_EnemyStateType.Chase);//警戒距離に達したら追跡を開始します。
+                manager.TranstionState(E_EnemyStateType.Chase);//到了警戒距离开启追击
             }
         }
     }
@@ -106,7 +98,7 @@ public class longEnemy_ChaseState : IState
 
     public void OnEnter()
     {
-        // Debug.Log("追跡状態に入りました");
+        // Debug.Log("进入了追踪状态");
         parameter.agent.enabled = true;
         parameter.animator.Play("Chase");
     }
@@ -130,7 +122,7 @@ public class longEnemy_ChaseState : IState
         }
         if(parameter.getHit)
         {
-            manager.TranstionState(E_EnemyStateType.Hit);//攻撃を受け、攻撃受け状態に切り替えます。
+            manager.TranstionState(E_EnemyStateType.Hit);//受到攻击，切换到受到攻击状态
             return;
         }
         parameter.agent.speed = parameter.moveSpeed;
@@ -140,7 +132,7 @@ public class longEnemy_ChaseState : IState
         }
         if(Vector3.Distance(parameter.target.position,parameter.enemyPos.position) < parameter.enemyStateData.attackDistance)
         {
-            // Debug.Log("攻撃状態に入ります");
+            // Debug.Log("进入攻击状态");
             manager.TranstionState(E_EnemyStateType.Shot);
 
         }
@@ -156,24 +148,24 @@ public class longEnemy_ShootState :IState
 {
     private long_DistanceFSM manager;
     private longEnemyParameter parameter;
-    private float nextAttackTime;//次の攻撃イベントを一時保存します
-    private float timeBtwAttck;//攻撃速度によって決定される間隔
-    private bool isAttack;//攻撃しますか？
+    private float nextAttackTime;//暂存下次攻击事件
+    private float timeBtwAttck;//根据攻速决定的间隔
+    private bool isAttack;//是否要攻击
 
     public longEnemy_ShootState(long_DistanceFSM _manager)
     {
         this.manager = _manager;
         this.parameter = _manager.parameter;
 
-        //コンストラクタ内で値を割り当てることはできません。なぜなら、インスペクタパネルの内容はコンストラクタの時に割り当てられるからです。
+        //不能在构造函数里面赋值，因为inspector面板的东西是在构造函数时赋值的
     }
 
     public void OnEnter()
     {
-        // Debug.Log("攻撃状態に入りました");
-        parameter.agent.enabled = false;//攻撃状態に入る前に、パスファインドコンポーネントをオフにしてください。
+        // Debug.Log("进入了攻击状态");
+        parameter.agent.enabled = false;//进入攻击状态先关闭寻路组件
         isAttack = true;
-        //いくつかの属性の割り当て
+        //一些属性的赋值
         timeBtwAttck = parameter.enemyStateData.attackSpeed;
         //FmodManager.Instance.PlaySoundOnce(parameter.enemyStateData.attackSound);
         FMODUnity.RuntimeManager.PlayOneShot(parameter.enemyStateData.attackSound);
@@ -204,7 +196,7 @@ public class longEnemy_ShootState :IState
         manager.FaceToTarget();
         if(Time.time > nextAttackTime && isAttack)
         {
-            // Debug.Log("一度攻撃する");
+            // Debug.Log("攻击一次");
             parameter.animator.Play("Attack");
             manager.Shot(parameter.enemyType);
             nextAttackTime = Time.time + timeBtwAttck;
@@ -250,7 +242,7 @@ public class longEnemy_GetHitState :IState
     private longEnemyParameter parameter;
 
     private float nextStateTime;
-    private float timeBtwState = 0.5f;//少なくとも打撃を受けた状態に留まる
+    private float timeBtwState = 0.5f;//至少在受击状态停留
     public longEnemy_GetHitState(long_DistanceFSM _manager)
     {
         this.manager = _manager;
@@ -259,7 +251,7 @@ public class longEnemy_GetHitState :IState
 
     public void OnEnter()
     {
-        //攻撃を受ける方法
+        //TODO受到攻击的方法
         nextStateTime = Time.time;
         parameter.agent.enabled = false;
         parameter.animator.Play("GetHit");
@@ -348,13 +340,13 @@ public class longEnemy_DeadState :IState
 }
 
 
-/////////追加の状態
+/////////额外状态
 public class longEnemy_StorageState : IState
 {
     private long_DistanceFSM manager;
     private longEnemyParameter parameter;
-    private float jumpTime = 2f;//時間を超える
-    private float nextStateTime;//次の状態の時間を大まかに計算する
+    private float jumpTime = 2f;//跳跃时间
+    private float nextStateTime;//粗略计算下一个状态的时间
     public longEnemy_StorageState(long_DistanceFSM _manager)
     {
         this.manager = _manager;
@@ -397,15 +389,15 @@ public class longEnemy_JumpState : IState
 {
     private long_DistanceFSM manager;
     private longEnemyParameter parameter;
-    //次のジャンプポイント
+    //下一个跳跃点
     private Vector3 nextPoint;
     private Vector3 sourcePoint;//原始点
-    private float jumpTime = 0.5f;//時間を超える
-    private float nextStateTime;//次の状態の時間を大まかに計算する
-    private float distance;//移動距離を一時保存する
-    private float speed;//一時保存ジャンプ速度
-    private float StartTime;//開始時間
-    private Vector3 faceVector;//2点間の単位ベクトル
+    private float jumpTime = 0.5f;//跳跃时间
+    private float nextStateTime;//粗略计算下一个状态的时间
+    private float distance;//暂存移动距离
+    private float speed;//暂存跳跃速度
+    private float StartTime;//开始时间
+    private Vector3 faceVector;//两点之间的单位向量
     public longEnemy_JumpState(long_DistanceFSM _manager)
     {
         this.manager = _manager;
@@ -414,26 +406,26 @@ public class longEnemy_JumpState : IState
 
     public void OnEnter()
     {
-        //オリジナルのデータを保存する
+        //保存原始数据
         sourcePoint = parameter.enemyPos.position;
         nextStateTime = Time.time + jumpTime;
-        //次のランダムポイント領域をサンプリングします
+        //对下一个随机点区域进行采样
         float range = 20f;
         Vector3 randomPoint;
         if(RandomPoint(parameter.target.position,range,out randomPoint))
         {
             nextPoint = randomPoint;
-            // Debug.Log("サンプリングが成功しました");
+            // Debug.Log("采样成功");
         }
         else
         {
             nextPoint = parameter.enemyPos.localPosition;
-            // Debug.Log("サンプリングに失敗しました");
+            // Debug.Log("采样失败");
         }
-        // Debug.Log( "サンプリング：次のポイントは" + nextPoint + "  プレイヤーポイント：" + parameter.target.position);
+        // Debug.Log( "采样 ：下一个点位为" + nextPoint + "  玩家点位:" + parameter.target.position);
         nextPoint = parameter.enemyPos.parent.TransformPoint(nextPoint);
-        distance = Vector3.Distance(sourcePoint,nextPoint);//距離を計算する
-        speed = distance / jumpTime;//計算速度
+        distance = Vector3.Distance(sourcePoint,nextPoint);//计算距离
+        speed = distance / jumpTime;//计算速度
         faceVector = Vector3.Normalize(nextPoint - sourcePoint);
         // Debug.Log(nextPoint + "   sourcepoint" + sourcePoint);
         StartTime = Time.time;
@@ -505,10 +497,10 @@ public class longEnemy_MoveAfterState : IState
     private Vector3 backPos;
     private Vector3 backVector;
     private Vector3 sourcePos;
-    private float moveDistance = 5f;//移動距離
+    private float moveDistance = 5f;//走位距离
     private float startTime;
-    private float distance;//移動距離を一時保存する
-    private float moveTime = 1f;//ポジショニングタイム
+    private float distance;//暂存移动距离
+    private float moveTime = 1f;//走位时间
     private float speed;
     private float nextStateTime;
     public longEnemy_MoveAfterState(long_DistanceFSM _manager)

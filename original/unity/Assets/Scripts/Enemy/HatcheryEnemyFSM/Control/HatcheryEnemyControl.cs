@@ -6,9 +6,9 @@ using UnityEngine.AI;
 
 public class HatcheryEnemyControl : BaseEnemyControl
 {
-    [Header("敵のステートマシン関連")]
+    [Header("敌人状态机相关")]
     public HatcheryEnemyFSM enemyFSM;
-    [Header("敵の攻撃状態SOテンプレート")]
+    [Header("敌人攻击状态SO模板")]
     public HatcheryEmyStateData_SO tempEnemyStateData;
     public HatcheryEmyStateData_SO TempEnemyStateData
     {
@@ -23,12 +23,12 @@ public class HatcheryEnemyControl : BaseEnemyControl
     }
 
     protected new void Start() {
-        // "すでに実行中"のデバッグログ
+        // Debug.Log("已经运行");
         base.Start();
     }
     void EnemyInit(string strTag)
     {
-        //コンポーネントの取得
+        //组件获取
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
         enemyFSM = transform.GetComponent<HatcheryEnemyFSM>();
@@ -36,30 +36,30 @@ public class HatcheryEnemyControl : BaseEnemyControl
         enemyBody = transform.Find("body");
         baseEnemyFSM = enemyFSM;
         agent = GetComponent<NavMeshAgent>();
-
-        //自身の属性を設定する
-        enemyData.currentComboAttack = 1;//攻撃倍率を設定する
+        /*print("组件初始化");*/
+        //设置自身属性
+        enemyData.currentComboAttack = 1;//设置攻击倍率
         transform.tag = strTag;
         enemyData = new CharacterData(Instantiate(tempCharaterData));
         room = transform.parent.parent.parent.GetComponent<FirstRoomTrigger>();
-        //関連状態の初期化
+        //初始化一些相关状态
         characterBuffManager = new CharacterBuffManager();
         enemyData = new CharacterData(Instantiate(tempCharaterData));
         characterBuffManager.Init(E_ChararcterType.enemy);
-
-        //データの同期
+        /*print("自身属性初始化");*/
+        //做数据同步
         enemyFSM.parameter.enemyData = enemyData;
         enemyFSM.parameter.enemyStateData = tempEnemyStateData;
         enemyFSM.parameter.animator = animator;
         enemyFSM.parameter._mainCamera = _mainCamera;
         enemyFSM.parameter.body = enemyBody;
     }
-    protected new void Update()//更新管理
+    protected new void Update()//Update管理
     {
         base.Update();
         characterBuffManager.OnUpdate(Time.deltaTime);
     }
-    public override void Damaged(float damage,bool isCritical = false)//ダメージマークを受けました
+    public override void Damaged(float damage,bool isCritical = false)//受击标记
     {
         base.Damaged(damage,isCritical);
         enemyFSM.parameter.getHit = true;

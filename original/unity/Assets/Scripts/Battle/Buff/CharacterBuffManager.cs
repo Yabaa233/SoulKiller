@@ -13,20 +13,20 @@ public enum E_ChararcterType
 [System.Serializable]
 public class CharacterBuffManager
 {
-    [Header("Current character type")]
+    [Header("当前角色类型")]
     public E_ChararcterType type;
     [SerializeField]
-    [Tooltip("The Buff list currently held by the character.")] public List<I_BuffBase> characterKeepBuffList = new List<I_BuffBase>();
+    [Tooltip("当前角色持有的BUff列表")] public List<I_BuffBase> characterKeepBuffList = new List<I_BuffBase>();
     [SerializeField]
-    [Tooltip("An array of text and corresponding indices")] public Dictionary<E_BuffKind, I_BuffBase> indexDictionary = new Dictionary<E_BuffKind, I_BuffBase>();
-    //実際には、最初からこの方法を使ってすべてのバフを保存するんだ！
+    [Tooltip("字符和对应索引的数组")] public Dictionary<E_BuffKind, I_BuffBase> indexDictionary = new Dictionary<E_BuffKind, I_BuffBase>();
+    //其实一开始就改用下方这种方式去做所有的Buff存储！
     // [SerializeField]
-    // [Tooltip("Storage location for persistent Buff")]public Dictionary<E_BuffKind,List<I_BuffBase>> timeBuffDictionary = new Dictionary<E_BuffKind, List<I_BuffBase>>();
+    // [Tooltip("持续性的Buff存储位置")]public Dictionary<E_BuffKind,List<I_BuffBase>> timeBuffDictionary = new Dictionary<E_BuffKind, List<I_BuffBase>>();
 
-    //実体のあるバフが存在する場所
-    [Header("Shield Entity")] public ShieldRipples shieldRipples;
+    //一些有实体的Buff应该在的位置
+    [Header("护盾实体")] public ShieldRipples shieldRipples;
     /// <summary>
-    /// バフマネージャーからすべてのバフタイプを取得し、バフリストを初期化します。
+    /// 从BuffManager中获取所有Buff类型，并初始化Buff列表
     /// </summary>
     public void Init(E_ChararcterType _type)
     {
@@ -36,57 +36,57 @@ public class CharacterBuffManager
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="buff">追加するバフ</param>
-    /// <param name="gameObject">オブジェクト</param>
+    /// <param name="buff">要添加的Buff</param>
+    /// <param name="gameObject">对象</param>
     public void AddBuff(I_BuffBase buff, GameObject gameObject,bool isKeppBuff = false)
     {
-        if(isKeppBuff)//もし継続的なバフなら
+        if(isKeppBuff)//如果是持续性的Buff
         {
             if (!indexDictionary.ContainsKey(buff.GetBuffType()))
             {
-                buff.OnAdd(gameObject);//一時的な追加方法
+                buff.OnAdd(gameObject);//一次性添加方法
                 characterKeepBuffList.Add(buff);
                 indexDictionary.Add(buff.GetBuffType(), buff);
             }
             else
             {
-                buff.OnAdd(gameObject);//一時的な追加方法
+                buff.OnAdd(gameObject);//一次性添加方法
             }
         }
-        else//もし継続的でなければ
+        else//如果不是持续性的
         {
             if (indexDictionary.ContainsKey(buff.GetBuffType()))
             {
-                Debug.LogWarning("Failed to append, trying to add an already existing Buff.");
+                Debug.LogWarning("添加失败,你正在尝试添加已有的Buff");
                 return;
             }
-            buff.OnAdd(gameObject);//一時的な追加方法
+            buff.OnAdd(gameObject);//一次性添加方法
             characterKeepBuffList.Add(buff);
             indexDictionary.Add(buff.GetBuffType(), buff);
         }
     }
 
     /// <summary>
-    /// バフを削除する方法、具体的にはどのバフか知っているとき
+    /// 移除Buff的办法,知道具体是哪个Buff的时候
     /// </summary>
-    /// <param name="buff">バフインスタンス</param>
+    /// <param name="buff">Buff实例</param>
     public void RemoveBuff(I_BuffBase buff)
     {
-        // Debug.Log("Call REMOVE1.");
+        // Debug.Log("调用REMOVE1");
         buff.OnRemove();
         characterKeepBuffList.Remove(buff);
         indexDictionary.Remove(buff.GetBuffType());
     }
     /// <summary>
-    /// バフを削除する方法、バフのタイプだけを知っている場合
+    /// 移除Buff的办法，只知道Buff类型的时候
     /// </summary>
-    /// <param name="buffKind">バフタイプ</param>
+    /// <param name="buffKind">buff类型</param>
     public void RemoveBuff(E_BuffKind buffKind)
     {
-        // Debug.Log("Call rEMOVE2.");
+        // Debug.Log("调用rEMOVE2");
         if (!indexDictionary.ContainsKey(buffKind))
         {
-            Debug.LogWarning("Cannot delete because there is no corresponding buff.");
+            Debug.LogWarning("没有对应的Buff,无法删除");
             return;
         }
         I_BuffBase buff = indexDictionary[buffKind];
@@ -95,14 +95,10 @@ public class CharacterBuffManager
         indexDictionary.Remove(buffKind);
     }
 
-    ///<summary>
-
-
-    ////// 現在のキャラクターが特定のバフを持っているかどうかを確認します。
-
-
-    ///</summary>
-    /// <param name="buffKind">バフタイプの列挙</param>
+    /// <summary>
+    /// 查找当前角色是否有某种Buff
+    /// </summary>
+    /// <param name="buffKind">Buff类型的枚举</param>
     /// <returns></returns>
     public bool FindBuff(E_BuffKind buffKind)
     {
@@ -117,46 +113,46 @@ public class CharacterBuffManager
     }
 
     /// <summary>
-    /// リフレクションを使用して、対応するBuffを対応するレベルにアップグレードします。
+    /// 通过反射将对应Buff提升至对应等级
     /// </summary>
-    /// <param name="buffKind">バフの種類</param>
-    /// <param name="level">レベル</param>
-    /// <param name="gameObject">バフを持つオブジェクト</param>
+    /// <param name="buffKind">Buff类型</param>
+    /// <param name="level">等级</param>
+    /// <param name="gameObject">持有Buff的对象</param>
     public void BuffLevelTo(E_BuffKind buffKind, int level, GameObject gameObject)
     {
         if (!indexDictionary.ContainsKey(buffKind))
         {
-            Debug.LogWarning("There is no corresponding Buff, unable to upgrade.");
+            Debug.LogWarning("没有对应的Buff,无法进行升级");
             return;
         }
-        //いくつかの変数を取得する
+        //得到一些变量
         I_BuffBase buff = indexDictionary[buffKind];
         GameObject buffKeeper = buff.GetBuffKeeper();
         E_ChararcterType chararcterType = buff.GetChararcterType();
-        //一度削除を実行する
+        //执行一次移除
         buff.OnRemove();
         characterKeepBuffList.Remove(buff);
         indexDictionary.Remove(buffKind);
 
-        //リフレクションを通じてBuffを再構築します
+        //通过反射重新构建一次Buff
         Assembly assembly = Assembly.GetExecutingAssembly();
         Type t = buff.GetType();
         object[] o = {chararcterType, level};
         I_BuffBase obj = assembly.CreateInstance(t.ToString(), true, BindingFlags.Default, null, o, null, null) as I_BuffBase;
         AddBuff(obj, gameObject);
         BuffDataManager.Instance.playerBuffList = new List<I_BuffBase>(characterKeepBuffList);
-        gameObject.GetComponent<PlayerControl>().PlayerBuffRebuild(BuffDataManager.Instance.playerBuffList);//データを同期する必要があります。
-        // Debug.Log("Buffがアップグレードされました");
+        gameObject.GetComponent<PlayerControl>().PlayerBuffRebuild(BuffDataManager.Instance.playerBuffList);//需要同步一下数据
+        // Debug.Log("Buff已经升级");
     }
 
     /// <summary>
-    /// Buffリストを再構築し、値を割り当てます
+    /// 重建Buff列表并且赋值
     /// </summary>
-    /// <param name="newBuffList">新しいBuffリスト</param>
-    /// <param name="gameObject">どのオブジェクトに追加するか</param>
+    /// <param name="newBuffList">新Buff列表</param>
+    /// <param name="gameObject">要加给哪个物体</param>
     public void BuffReBuild(List<I_BuffBase> newBuffList, GameObject gameObject)
     {
-        // Debug.Log("Call Rebuild");
+        // Debug.Log("调用Rebuild");
         foreach (var buff in characterKeepBuffList)
         {
             buff.OnRemove();
@@ -170,17 +166,17 @@ public class CharacterBuffManager
             buff.OnAdd(gameObject);
             characterKeepBuffList.Add(buff);
             indexDictionary.Add(buff.GetBuffType(), buff);
-            //構造体に詰めて渡す
+            //塞进结构体里面传递
             S_BuffKindAndLevel s = new S_BuffKindAndLevel();
             s.buffKind = buff.GetBuffType();
             s.level = buff.GetLevel();
             currentBuffDic.Add(s);
         }
 
-        //同期シングルトンクラス内のデータを同期することで、他の場所で個別に同期する必要がなくなります。
+        //同步单例类里面的数据，这样就不用在其它地方单独同步
         if (newBuffList.Count == 0)
         {
-            Debug.LogWarning("The number of new Buffs is 0, please confirm.");
+            Debug.LogWarning("新的Buff个数为0,请确认");
             // BuffDataManager.Instance.playerCurrentBuff.Clear();
             // BuffDataManager.Instance.enemyCurrentBuff.Clear();
         }
@@ -191,21 +187,21 @@ public class CharacterBuffManager
             {
                 BuffDataManager.Instance.playerCurrentBuff.Clear();
                 BuffDataManager.Instance.playerCurrentBuff = currentBuffDic;
-                //同期シングルトンクラスのデータストレージ
+                //同步单例类的数据存储
                 BuffDataManager.Instance.playerBuffList = new List<I_BuffBase>(characterKeepBuffList);
             }
             else if (chararcterType == E_ChararcterType.enemy)
             {
                 BuffDataManager.Instance.enemyCurrentBuff.Clear();
                 BuffDataManager.Instance.enemyCurrentBuff = currentBuffDic;
-                //同期シングルトンクラスのデータストレージ
+                //同步单例类的数据存储
                 BuffDataManager.Instance.enemyBuffList = new List<I_BuffBase>(characterKeepBuffList);
             }
         }
         
     }
     /// <summary>
-    /// すべてのバフを削除します
+    /// 移除所有的Buff
     /// </summary>
     public void RemoveAllBuff()
     {
@@ -217,11 +213,11 @@ public class CharacterBuffManager
         indexDictionary.Clear();
     }
     /// <summary>
-    /// プレイヤー/敵/Bossおよびデータクラスのデータ交換を同期します
+    /// 同步玩家/敌人/Boss和数据类的数据交互
     /// </summary>
     public void RefreshData()
     {
-        // Debug.Log("Call Refresh");
+        // Debug.Log("调用Refresh");
         List<S_BuffKindAndLevel> currentBuffDic = new List<S_BuffKindAndLevel>();
         foreach (var buff in characterKeepBuffList)
         {
@@ -232,7 +228,7 @@ public class CharacterBuffManager
         }
         if (currentBuffDic.Count == 0)
         {
-            Debug.LogWarning("The number of new Buffs is 0, please confirm.");
+            Debug.LogWarning("新的Buff个数为0,请确认");
             // BuffDataManager.Instance.playerCurrentBuff.Clear();
             // BuffDataManager.Instance.enemyCurrentBuff.Clear();
         }
@@ -243,98 +239,90 @@ public class CharacterBuffManager
             {
                 BuffDataManager.Instance.playerCurrentBuff.Clear();
                 BuffDataManager.Instance.playerCurrentBuff = currentBuffDic;
-                //同期シングルトンクラスのデータストレージ
+                //同步单例类的数据存储
                 BuffDataManager.Instance.playerBuffList = new List<I_BuffBase>(characterKeepBuffList);
             }
             else if (chararcterType == E_ChararcterType.enemy)
             {
                 BuffDataManager.Instance.enemyCurrentBuff.Clear();
                 BuffDataManager.Instance.enemyCurrentBuff = currentBuffDic;
-                //同期シングルトンクラスのデータストレージ
+                //同步单例类的数据存储
                 BuffDataManager.Instance.enemyBuffList = new List<I_BuffBase>(characterKeepBuffList);
             }
         }
 
     }
-    ///<summary>
-
-    ////// 対応するUpdateイベントを配布します
-
-    ///</summary>
+    /// <summary>
+    /// 分发对应的Update事件
+    /// </summary>
     public void OnUpdate(float deltaTime)
     {
         List<I_BuffBase> characterKeepBuffListFuzhu = new List<I_BuffBase>(characterKeepBuffList);
         foreach (var buff in characterKeepBuffListFuzhu)
         {
-            buff.OnUpdate(deltaTime);//ここでは、各Buffのメソッドを対応するように呼び出します。
+            buff.OnUpdate(deltaTime);//在这里对应调用每一个Buff的方法
         }
     }
 
     /// <summary>
-    /// すべてのデバフをクリアし、現在はHP減少のバフのみとなっているため、個別に修正することが可能です。
+    /// 清空所有减益状态，现在只有掉血Buff所以可以单独修改
     /// </summary>
     public void ClearDebuff()
     {
-        //血を失うバフが削除されました
+        //掉血Buff移除
         RemoveBuff(E_BuffKind.HpItemBuff);
     }
 
 
-    /// 一部の特別なバフの実装
+    /// /////////一些特殊Buff的实现部分
 
 
-    ///<summary>
-
-
-
-    ////// 吸血によって回復するライフポイント
-
-
-
-    ///</summary>
-    /// <param name="damage">この攻撃のダメージ値</param>
+    /// <summary>
+    /// 吸血返还的生命值
+    /// </summary>
+    /// <param name="damage">当次攻击的伤害值</param>
     public void ReturnHP(float damage)
     {
         if (!indexDictionary.ContainsKey(E_BuffKind.HpUp))
         {
-            // Debug.LogWarning("HpBuff cannot be found, unable to drain health.");
+            // Debug.LogWarning("没有找到HpBuff,无法吸血");
             return;
         }
-        //強制的な変換が安全でない場合、GetLevelを通じて現在のスキルレベルが吸血開始レベル以上であるかどうかを判断することができます。
+        //如果强制转换不安全的话，可以通过GetLevel判断当前技能等级是否>=吸血开启等级
         HpUp buff = indexDictionary[E_BuffKind.HpUp] as HpUp;
         buff.ReturnHp(damage);
     }
 
     /// <summary>
-    /// プレイヤーがスプリントすべき回数を得る
+    /// 得到玩家冲刺应当有的次数
     /// </summary>
     public int GetDogeTimes()
     {
         if (!indexDictionary.ContainsKey(E_BuffKind.SpeedBuff))
         {
-            return 1;//そのバフがなければ、ダッシュは一度だけしかできません。
+            return 1;//如果没有该Buff的话就只能冲刺一次
         }
         SpeedBuff buff = indexDictionary[E_BuffKind.SpeedBuff] as SpeedBuff;
         return buff.GetDogeTimes();
     }
 
     /// <summary>
-    /// シールドの有無を判断するインターフェースで、trueはシールドが存在することを示し、falseはシールドが存在しないことを示します。
+    /// 判定是否有护盾的接口,true代表有护盾，false代表没有护盾
     /// </summary>
-    /// <param name="characterData">攻撃者のデータ</param>
-    /// <param name="damage">この攻撃のダメージ</param>
+    /// <param name="characterData">攻击方的数据</param>
+    /// <param name="damage">该次攻击伤害</param>
     /// <returns></returns>
     public bool CalcuSheild(CharacterData attackData,float damage)
     {
         bool result = false;
-        if(!indexDictionary.ContainsKey(E_BuffKind.ShieldBuff))//シールドがなければ、戻ってください。
+        if(!indexDictionary.ContainsKey(E_BuffKind.ShieldBuff))//如果没有护盾，则返回
         {
-            // Debug.Log("シールドがなくなりました");
+            // Debug.Log("没有护盾了");
             return result;
         }
         if(shieldRipples == null)
         {
-            // Debug.LogWarning("The buff has already been removed.");
+            // Debug.LogWarning("Buff已经被删除了");
             return result;
         }
         if(shieldRipples.currentHealth<=0)
@@ -343,20 +331,20 @@ public class CharacterBuffManager
         }
         ShieldBuff buff = indexDictionary[E_BuffKind.ShieldBuff] as ShieldBuff;
         FMODUnity.RuntimeManager.PlayOneShot("event:/Monster/NorMal/shierdHit");
-        //反撃ダメージ
+        //反伤
         if(buff.GetLevel()>=4 && type == E_ChararcterType.player)
         {
             buff.DamageReflect(attackData,damage);
         }
 
-        //もし盾があれば
+        //如果有盾
         if(shieldRipples.currentHealth >0)
         {
             result = true;
         }
-        //シールドにダメージを与える
+        //对盾造成伤害
         shieldRipples.currentHealth -= damage;
-        //壊れた
+        //破碎
         if(shieldRipples.currentHealth <= 0)
         {
             shieldRipples.currentHealth = 0;
@@ -365,7 +353,7 @@ public class CharacterBuffManager
                 shieldRipples.isTrue = false;
                 shieldRipples.DestroyShield();
             }
-            if(type == E_ChararcterType.player && buff.GetLevel()>=2 && shieldRipples.isTrue)//プレイヤーの盾が壊れた後、ダメージを与える
+            if(type == E_ChararcterType.player && buff.GetLevel()>=2 && shieldRipples.isTrue)//玩家的盾破碎后造成伤害
             {
                 shieldRipples.ShieldDamage();
                 FMODUnity.RuntimeManager.PlayOneShot("event:/Monster/NorMal/shierdBoom");
@@ -373,9 +361,9 @@ public class CharacterBuffManager
                 // shieldRipples.SetShieldVisble(false);
             }
             // RemoveBuff(buff);
-            //シールドバーを破壊する
+            //销毁护盾条
             // shieldRipples.DestroyShield();
-            //表示設定を行う
+            //设置可见性
             // shieldRipples.isTrue = false;
             // shieldRipples.SetShieldVisble(false);
             // shieldRipples = null;
@@ -384,58 +372,54 @@ public class CharacterBuffManager
         return result;
     }
 
-    ///<summary>
-
-
-    ////// 現在のシールドがまだ有効かどうかを判断します。trueは有効を意味し、falseは無効を意味します。
-
-
-    ///</summary>
+    /// <summary>
+    /// 判断当前护盾是否还在生效,true代表生效，false代表没生效
+    /// </summary>
     /// <returns></returns>
     public bool HasShield()
     {
-        if(!indexDictionary.ContainsKey(E_BuffKind.ShieldBuff))//シールドがなければ、戻ってください。
+        if(!indexDictionary.ContainsKey(E_BuffKind.ShieldBuff))//如果没有护盾，则返回
         {
-            // Debug.Log("シールドがなくなりました");
+            // Debug.Log("没有护盾了");
             return false;
         }
         if(shieldRipples == null)
         {
-            // Debug.LogWarning("The buff has already been removed.");
+            // Debug.LogWarning("Buff已经被删除了");
             return false;
         }
         return shieldRipples.isTrue;
     }
 
     /// <summary>
-    /// プレイヤーがコンボを出せる回数を返します
+    /// 返回玩家可以连击的次数
     /// </summary>
     /// <returns></returns>
     public int PlayerSwordTimes()
     {
         if(type != E_ChararcterType.player)
         {
-            Debug.LogWarning("Be aware, you are obtaining combo counts for a non-player character.");
+            Debug.LogWarning("注意,你正在为非玩家角色获取连击次数");
             return 0;
         }
         
         if (!indexDictionary.ContainsKey(E_BuffKind.SwordBuff))
         {
-            return 2;//現在の企画案では、剣を捨てることはできないため、少なくとも2回の連続攻撃が必要となります。
+            return 2;//当前的策划案是不能丢弃剑，所以最低是两次连击次数
         }
 
         SwordBuff buff = indexDictionary[E_BuffKind.SwordBuff] as SwordBuff;
         return buff.GetPlayerTimes();
     }
     /// <summary>
-    /// キャラクターの剣のバフレベルを返します
+    /// 返回角色剑Buff等级
     /// </summary>
     /// <returns></returns>
     public int PlayerSwordLevel()
     {
         if(type != E_ChararcterType.player)
         {
-            Debug.LogWarning("Be aware, you are leveling up the sword for a non-player character.");
+            Debug.LogWarning("注意,你正在为非玩家角色获取剑等级");
             return 0;
         }
         if (!indexDictionary.ContainsKey(E_BuffKind.SwordBuff))
@@ -447,14 +431,14 @@ public class CharacterBuffManager
     }
 
     /// <summary>
-    /// プレイヤーの現在の銃のBuffレベルを返します。0はこのBuffがないことを示します。
+    /// 返回玩家当前枪的Buff等级,0代表没有这个Buff
     /// </summary>
     /// <returns></returns>
     public int PlayerGunBuffLevel()
     {
         if(type != E_ChararcterType.player)
         {
-            Debug.LogWarning("Be aware, you are obtaining firearm Buff levels for a non-player character.");
+            Debug.LogWarning("注意,你正在为非玩家角色获取枪械Buff等级");
             return 0;
         }
         if(!indexDictionary.ContainsKey(E_BuffKind.GunBuff))
@@ -467,14 +451,14 @@ public class CharacterBuffManager
     }
 
     /// <summary>
-    /// プレイヤーの現在の杖のBuffレベルを返します。0はこのBuffが存在しないことを意味します。
+    /// 返回玩家当前法杖的Buff等级，0代表没有这个Buff
     /// </summary>
     /// <returns></returns>
     public int PlayerStaffBuffLevel()
     {
         if(type != E_ChararcterType.player)
         {
-            Debug.LogWarning("Attention, you are obtaining the staff Buff level for a non-player character.");
+            Debug.LogWarning("注意,你正在为非玩家角色获取法杖Buff等级");
             return 0;
         }
         if(!indexDictionary.ContainsKey(E_BuffKind.StaffBuff))
@@ -487,14 +471,14 @@ public class CharacterBuffManager
     }
 
     /// <summary>
-    /// シールド値を回復する
+    /// 回复护盾值
     /// </summary>
-    /// <param name="raise">シールドの回復量</param>
+    /// <param name="raise">护盾的回复量</param>
     public void RaiseShieldHP(float raise)
     {
         if(!indexDictionary.ContainsKey(E_BuffKind.ShieldBuff))
         {
-            Debug.LogWarning("The current character has no shield.");
+            Debug.LogWarning("当前角色没有护盾");
             return;
         }
         shieldRipples.currentHealth += raise;
@@ -511,10 +495,10 @@ public class CharacterBuffManager
     }
 
     /// <summary>
-    /// HpItemBuffを追加し、さらなるラッパーを作成します。この関数を使用すると、buffの作成回数を減らすことができます。
+    /// 添加HpItemBuff,做一层封装，通过这个函数可以减少创建buff的次数
     /// </summary>
-    /// <param name="chararcterType">キャラクタータイプ</param>
-    /// <param name="gameObject">バフ保持者</param>
+    /// <param name="chararcterType">角色类型</param>
+    /// <param name="gameObject">Buff持有者</param>
     public void AddHpItemBuff(E_ChararcterType chararcterType,GameObject gameObject)
     {
         HpItemBuff hpItemBuff;
@@ -529,7 +513,7 @@ public class CharacterBuffManager
         AddBuff(hpItemBuff,gameObject,true);
     }
     
-    //これは、将来他のアイテムのBuffが存在する可能性に備えたインターフェースで、メソッドはタイプを入力します。辞書にインスタンスが存在しない場合は作成し、存在する場合はAddを再度呼び出します。
+    //这个是为了以后如果有其他的道具Buff准备的接口，方法为传入类型，如果字典里没有实例，则创建，否则直接再调用一次Add
     public void AddItemBuff(E_BuffKind buffKind)
     {
 

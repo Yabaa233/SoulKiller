@@ -8,7 +8,7 @@ public class TrapTrigger : MonoBehaviour
     public Action openTarp;
     private void OnTriggerEnter(Collider other)
     {
-        // デバッグログ("エントリ");
+        // Debug.Log("进入");
         openTarp();
     }
 }

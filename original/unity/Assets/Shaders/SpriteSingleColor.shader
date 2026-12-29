@@ -17,7 +17,6 @@ Shader "Unlit/GrayColorShader"
         _AlphaAmount("AlphaAmount",float) = 1
         _TimeStampSpeed("TimeStampSpeed",float) = 1
         _ColorMask ("Color Mask", Float) = 15
-        [HideinInspector]_TimeStamp("TimeStamp",float) = 0
     }
      
     SubShader

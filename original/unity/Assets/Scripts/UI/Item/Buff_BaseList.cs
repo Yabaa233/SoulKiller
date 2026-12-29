@@ -4,38 +4,35 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-///<summary>
-
-
-////// å±æ€§ã‚„æ­¦å™¨ã«é–¢é€£ã™ã‚‹ãƒãƒ•ã€ç¾åœ¨ã®ãƒãƒ•ã¨ãƒãƒ•ã®ã‚¢ãƒƒãƒ—ã‚°ãƒ¬ãƒ¼ãƒ‰çŠ¶æ³ã‚’è¡¨ç¤ºã—ã¾ã™ã€‚
-
-
-///</summary>
+/// <summary>
+/// ÊôĞÔºÍÎäÆ÷Ïà¹ØµÄBuff£¬ÏÔÊ¾µ±Ç°buffºÍbuffµÄÉı¼¶Çé¿ö
+/// xushi
+/// </summary>
 public class Buff_BaseList : BasePanel
 {
     //static readonly string path = "";
 
     public Buff_BaseList(UIType uIType) : base(uIType) { }
 
-    //ç¾åœ¨ã®Buffã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+    //µ±Ç°BuffÎïÌå
     GameObject buff;
-    //ç¾åœ¨ã®Buffç”»åƒ
+    //µ±Ç°BuffÍ¼Æ¬
     Image buffImage;
-    //ç¾åœ¨ã®ãƒãƒ•ã‚¢ãƒƒãƒ—ã‚°ãƒ¬ãƒ¼ãƒ‰çŠ¶æ³ãƒªã‚¹ãƒˆ
+    //µ±Ç°buffÉı¼¶Çé¿öÁĞ±í
     GameObject buffLevelList;
-    //ã‚¢ã‚¤ã‚³ãƒ³ã®è©³ç´°æƒ…å ±
+    //Í¼±êÏêÏ¸ĞÅÏ¢
     GameObject buffInfo;
-    //ã‚¢ã‚¤ã‚³ãƒ³ã®è©³ç´°æƒ…å ±ãƒ†ã‚­ã‚¹ãƒˆ
+    //Í¼±êÏêÏ¸ĞÅÏ¢ÎÄ×Ö
     Text buffInfoT;
 
-    //æ¸¡ã•ã‚ŒãŸæƒ…å ±
+    //´«ÈëµÄĞÅÏ¢
     BuffItemData itemData;
     int buffLevel;
 
-    //ç¾åœ¨ã€è©³ç´°ã‚’è¡¨ç¤ºã™ã‚‹ã“ã¨ã¯å¯èƒ½ã§ã™ã‹ï¼Ÿ
+    //µ±Ç°ÊÇ·ñ¿ÉÒÔÕ¹Ê¾ÏêÇé
     bool canShow=true;
 
-    //ç´¹ä»‹ãƒ‘ãƒãƒ«ã‚’é–‹ããŸã‚ã®ã‚³ãƒ«ãƒ¼ãƒãƒ³ã‚’ãƒ›ãƒãƒ¼ã—ã¾ã™
+    //ĞüÍ£´ò¿ª½éÉÜÃæ°åµÄĞ­³Ì
     Coroutine openBuffInfo;
 
     Material material;
@@ -49,13 +46,13 @@ public class Buff_BaseList : BasePanel
         buffInfo = UITool.FindChildGameObject("Img_Info");
         buffInfoT = buffInfo.GetComponentInChildren<Text>();
 
-        //ãƒã‚¦ã‚¹ã‚ªãƒ¼ãƒãƒ¼ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’ç›£è¦–ã™ã‚‹
+        //¼àÌıÊó±êÒÆÈë¶¯»­
         UITool.addTriggersListener(EventTriggerType.PointerEnter, PointerEnter, buff);
         UITool.addTriggersListener(EventTriggerType.PointerExit, PointerExit, buff);
 
         buffInfo.SetActive(false);
 
-        //ç¾åœ¨ã®buffã®æƒ…å ±ã‚’åˆæœŸåŒ–ã™ã‚‹
+        //³õÊ¼»¯µ±Ç°buffµÄĞÅÏ¢
         itemData = (BuffItemData)para[0];
         buffLevel = (int)para[1];
 
@@ -66,7 +63,7 @@ public class Buff_BaseList : BasePanel
 
         material= Object.Instantiate(material);
 
-        //ã‚¢ãƒƒãƒ—ã‚°ãƒ¬ãƒ¼ãƒ‰ã‚¢ã‚¤ã‚³ãƒ³ã®åˆæœŸåŒ–
+        //³õÊ¼»¯Éı¼¶Ğ¡Í¼±ê
         InitBuffLevelIcon();
     }
 
@@ -80,24 +77,24 @@ public class Buff_BaseList : BasePanel
 
     }
 
-    //canShowã‚’å¤‰æ›´ã™ã‚‹
+    //¸ü¸ÄcanShow
     public void SwitchShow(bool a)
     {
         canShow = a;
     }
 
-    //ç¾åœ¨ã®ãƒãƒ•ã®ã‚¢ãƒƒãƒ—ã‚°ãƒ¬ãƒ¼ãƒ‰ã‚’ãƒ­ãƒ¼ãƒ‰ã—ã¾ã™
+    //¼ÓÔØµ±Ç°buffµÄÉı¼¶
     public void InitBuffLevelIcon()
     {
 
-        //èª­ã¿è¾¼ã¿
+        //¼ÓÔØ
         for (int i = 0; i < buffLevel; i++)
         {
             PanelManager.Instance.Open(new Btn_Buff(), buffLevelList.transform, buffInfo,itemData.buffLevelDatas[i] ,UITool.GetUI());
         }
         
     }
-    //ãƒã‚¦ã‚¹ãƒ›ãƒãƒ¼ã‚¢ã‚¤ã‚³ãƒ³ã®è©³ç´°æƒ…å ±ã‚’è¡¨ç¤ºã™ã‚‹
+    //ÏÔÊ¾Êó±êĞüÍ£Í¼±êµÄÏêÏ¸ĞÅÏ¢
     public override void PointerEnter(BaseEventData data)
     {
         material.SetFloat("_TintColorIntensity", 2.5f);
@@ -111,7 +108,7 @@ public class Buff_BaseList : BasePanel
 
         FMODUnity.RuntimeManager.PlayOneShot("event:/UI/buffItemSelect");
     }
-    //ãƒã‚¦ã‚¹ãƒ›ãƒãƒ¼ã‚¢ã‚¤ã‚³ãƒ³ã®è©³ç´°æƒ…å ±ã‚’é–‰ã˜ã‚‹
+    //¹Ø±ÕÊó±êĞüÍ£Í¼±êµÄÏêÏ¸ĞÅÏ¢
     public override void PointerExit(BaseEventData data)
     {
 
@@ -132,17 +129,17 @@ public class Buff_BaseList : BasePanel
         OpenInfo();
 
     }
-    //ãƒã‚¦ã‚¹ã‚ªãƒ¼ãƒãƒ¼ã‚¢ã‚¤ã‚³ãƒ³ã®è©³ç´°æƒ…å ±ã‚’é–‹ã
+    //´ò¿ªÊó±êĞüÍ£Í¼±êµÄÏêÏ¸ĞÅÏ¢
     public void OpenInfo()
     {
 
         buffInfoT.text = itemData.buffDescribe;
-        //è©³ç´°æƒ…å ±ã‚’è¡¨ç¤ºã™ã‚‹
+        //ÏÔÊ¾ÏêÏ¸ĞÅÏ¢
         buffInfo.transform.SetParent(buffInfo.transform.parent.parent.parent.parent);
         buffInfo.SetActive(true);
 
     }
-    //ãƒã‚¦ã‚¹ãƒ›ãƒãƒ¼ã‚¢ã‚¤ã‚³ãƒ³ã®è©³ç´°æƒ…å ±ã‚’é–‰ã˜ã‚‹
+    //¹Ø±ÕÊó±êĞüÍ£Í¼±êµÄÏêÏ¸ĞÅÏ¢
     public  void CloseInfo()
     {
         buffInfo.transform.SetParent(UITool.GetUI().transform);

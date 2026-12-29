@@ -5,11 +5,11 @@ using UnityEngine.AI;
 
 public class EnemyControl : BaseEnemyControl
 {
-    [Header("敵のステートマシン関連")]
+    [Header("敌人状态机相关")]
     public EnemyFSM enemyFSM;
 
-    //属性状態記述クラスファイル
-    [Header("敵の攻撃状態SOテンプレート")]
+    //属性状态描述类文件
+    [Header("敌人攻击状态SO模板")]
     public EzEmyStateData_SO tempEnemyStateData; 
     public EzEmyStateData_SO TempEnemyStateData 
     {
@@ -30,17 +30,13 @@ public class EnemyControl : BaseEnemyControl
         SetTarget(GameManager.Instance.currentPlayer.transform);
     }
 
-    ///<summary>
-
-
-    ////// 敵の機能コンポーネントを初期化する
-
-
-    ///</summary>
+    /// <summary>
+    /// 初始化敌人上的功能组件
+    /// </summary>
     /// <param name="tagStr"></param>
     private void EnemyInit(string tagStr)
     {
-        //コンポーネントの取得
+        //组件获取
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
         enemyFSM = transform.GetComponent<EnemyFSM>();
@@ -54,20 +50,20 @@ public class EnemyControl : BaseEnemyControl
 
         baseEnemyFSM  = enemyFSM;
 
-        //自身の属性を設定する
+        //设置自身属性
         transform.tag = tagStr;
 
-        //関連状態の初期化を行います
+        //初始化一些相关状态
         characterBuffManager = new CharacterBuffManager();
         enemyData = new CharacterData(Instantiate(tempCharaterData));
         characterBuffManager.Init(E_ChararcterType.enemy);
         baseEnemyFSM = enemyFSM;
-        enemyData.currentComboAttack = 1;//攻撃倍率を設定する
-        // agent.speed = tempEnemyStateData.moveSpeed;//移動速度を設定します
+        enemyData.currentComboAttack = 1;//设置攻击倍率
+        // agent.speed = tempEnemyStateData.moveSpeed;//设置移动速度
 
 
-        //データ同期を行う
-        // Debug.Log("データはすでに同期されています。");
+        //做数据同步
+        // Debug.Log("数据已经同步");
         enemyFSM.parameter.enemyData = enemyData;
         enemyFSM.parameter.enemyStateData = tempEnemyStateData;
         enemyFSM.parameter.animator = animator;
@@ -79,7 +75,7 @@ public class EnemyControl : BaseEnemyControl
 
     protected new void Update() {
         base.Update();
-        //各管理クラスのUpdateメソッド
+        //各个管理类的Update方法
         characterBuffManager.OnUpdate(Time.deltaTime);
         if(enemyFSM.parameter.ableChase)
         {
@@ -90,7 +86,7 @@ public class EnemyControl : BaseEnemyControl
         }
 
 
-        /// バフのテスト
+        /// 测试Buff
         // if(enemyData.currentHealth <75)
         // {
         //     // characterBuffManager.RemoveBuff(E_BuffKind.HpUp);
@@ -111,13 +107,9 @@ public class EnemyControl : BaseEnemyControl
         enemyFSM.parameter.isDead = true;
     }
 
-///<summary>
-
-
-////// 追跡目標を設定する
-
-
-///</summary>
+/// <summary>
+/// 设置追踪目标
+/// </summary>
 /// <param name="transform"></param>
     public override void SetTarget(Transform transform)
     {

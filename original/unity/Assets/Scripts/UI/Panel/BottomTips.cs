@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// ãƒœãƒˆãƒ ãƒ’ãƒ³ãƒˆUI
+/// µ×²¿ÌáÊ¾UI
 /// xushi
 /// </summary>
 public class BottomTips : BasePanel
@@ -12,9 +12,9 @@ public class BottomTips : BasePanel
     static readonly string path = "UI/Panel/BottomTips";
 
     public BottomTips() : base(new UIType(path)) { }
-    //ãƒ’ãƒ³ãƒˆç”»åƒ
+    //ÌáÊ¾Í¼Æ¬
     Image image;
-    //ãƒ’ãƒ³ãƒˆãƒ†ã‚­ã‚¹ãƒˆ
+    //ÌáÊ¾ÎÄ×Ö
     Text text;
 
     Coroutine closePanel;
@@ -33,12 +33,12 @@ public class BottomTips : BasePanel
         closePanel = MonoHelper.Instance.StartCoroutine(IE_Close());
         coroutines.Add(closePanel); 
     }
-    //ç”»åƒã‚’è¨­å®šã™ã‚‹
+    //ÉèÖÃÍ¼Æ¬
     public void SetImage(Sprite sprite)
     {
         image.sprite = sprite;
     }
-    //ãƒ†ã‚­ã‚¹ãƒˆã‚’è¨­å®šã™ã‚‹
+    //ÉèÖÃÎÄ×Ö
     public void SetText(string str)
     {
         text.text = str;

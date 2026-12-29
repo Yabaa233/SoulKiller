@@ -11,62 +11,59 @@ public enum E_WeaponType
 }
 
 [RequireComponent(typeof(Rigidbody))]
-/// <summary>
-/// プレイヤー制御
-/// </summary>
 public class PlayerControl : MonoBehaviour
 {
-    [Header("戦闘関連")]
-    [Tooltip("現在の武器の種類")] public E_WeaponType weaponType; //武器の種類
-    [Tooltip("シューティング感覚に関連する設定")] public ComboNode shotComboNode;
-    [Tooltip("魔法攻撃感覚に関連する設定")] public ComboNode magicComboNode;
-    public ComboNode currentComboNode;  //現在の連続スキルノード
-    public CDClass dodgeCD = new CDClass(); //CDをスプリント
-    private bool canShot;   //ガンモードでの長押し連射の射撃時間が基準を満たしているかどうか
-    private bool magicBallStart = false;    //力を蓄え始めますか？は日本語です。翻訳する内容がありません。
-    public float staffHoldTime;   //目標蓄力時間
-    public float curHoldTime;   //現在の累積時間
-    public int dodgeCount = 1;  //スプリントの利用可能回数
-    [Header("武器のバフレベル")]
-    public int swordBuffLevel;  //剣バフレベル
-    public int swordBuffTimes;  //剣の連続攻撃の回数
-    public int gunBuffLevel;    //ガンバフレベル
-    public int staffBuffLevel;  //スタッフBuffレベル
-    [Header("浮遊砲制御コンポーネント")]
-    public GunControl gunControl;   //浮遊砲制御コンポーネント
+    [Header("战斗相关")]
+    [Tooltip("当前武器种类")] public E_WeaponType weaponType; //武器种类
+    [Tooltip("射击打击感相关配置")] public ComboNode shotComboNode;
+    [Tooltip("法术打击感相关配置")] public ComboNode magicComboNode;
+    public ComboNode currentComboNode;  //当前连招节点
+    public CDClass dodgeCD = new CDClass(); //冲刺CD
+    private bool canShot;   //枪模式长按连射射击时间是否达标
+    private bool magicBallStart = false;    //是否开始蓄力
+    public float staffHoldTime;   //目标蓄力时间
+    public float curHoldTime;   //当前蓄力时间
+    public int dodgeCount = 1;  //冲刺可用次数
+    [Header("武器Buff等级")]
+    public int swordBuffLevel;  //剑Buff等级
+    public int swordBuffTimes;  //剑可连击次数
+    public int gunBuffLevel;    //枪Buff等级
+    public int staffBuffLevel;  //杖Buff等级
+    [Header("浮游炮控制组件")]
+    public GunControl gunControl;   //浮游炮控制组件
     [SerializeField]
-    public GameObject comboTrigger;     //コンボの攻撃範囲トリガー
-    [Header("アニメーションコントローラー")]
+    public GameObject comboTrigger;     //连招的攻击范围触发器
+    [Header("动画控制器")]
     public Animator animator;
-    [Header("モバイルパフォーマンスに関連する")]
-    public Vector3 moveRes;    //移動方向の結果
+    [Header("移动表现相关")]
+    public Vector3 moveRes;    //移动方向结果
     public float staffStopLerp = 0.02f;
-    public bool useMouseScale = false; //マウスを使用して結果に向かい、キーボード入力を使用せずに結果に向かいます。攻撃をロックする際にも使用します。
-    private int scaleRes_Move = 1;   //結果として左右に移動する
-    private int scaleRes_Mouse = 1;   //キャラクターの攻撃時の左右の回転を制御するために使用します。
-    public Vector3 targetPoint;    //マウスの向きの重複作成を防ぐ
-    [Header("キャラクター剛体")]
-    public Rigidbody rb;   //キャラクター剛体
-    [Tooltip("骨格")] public Transform skeletal;  //骨格
-    [Tooltip("足の裏が光の輪に向かっています")] public Transform orientationObject; //あなたの足元が光の輪に向かっています
-    [Header("（使用しない）キャラクター数値テンプレート")]
-    public CharacterData_SO tempCharaterData;   //クローニング用
-    [Header("キャラクターの属性に関連する")]
-    public CharacterData characterData; //キャラクター属性設定SOファイルのインスタンス
-    [Tooltip("移動速度")] public Vector2 speed = new Vector3();
-    [Header("キャラクターBuffマネージャー")]
-    public CharacterBuffManager characterBuffManager;   //現在のBuff管理リスト
-    // public GameObject TestCube; //テストキューブ
+    public bool useMouseScale = false; //使用鼠标朝向结果，不使用键盘输入朝向结果，用于锁定攻击时朝向
+    private int scaleRes_Move = 1;   //移动左右朝向结果
+    private int scaleRes_Mouse = 1;   //用于控制角色攻击时左右旋转
+    public Vector3 targetPoint;    //防止重复创建的鼠标朝向
+    [Header("角色刚体")]
+    public Rigidbody rb;   //角色刚体
+    [Tooltip("骨骼")] public Transform skeletal;  //骨骼
+    [Tooltip("脚底朝向光圈")] public Transform orientationObject; //脚底的朝向光圈
+    [Header("角色数值模板（不会使用的）")]
+    public CharacterData_SO tempCharaterData;   //用于克隆
+    [Header("角色属性相关")]
+    public CharacterData characterData; //角色属性配置SO文件的实例
+    [Tooltip("移动速度")] public Vector2 speed = new Vector3();
+    [Header("角色Buff管理器")]
+    public CharacterBuffManager characterBuffManager;   //当前Buff的管理列表
+    // public GameObject TestCube; //测试攻击范围
     public bool lockHealth = false;
     public bool isDead = false;
     public bool IsDead { get { return isDead; } }
-    // [ヘッダー("キャラクターの音声コントローラー")]
-    [Header("特殊効果表示関連")]
-    [Tooltip("ダッシュ特殊効果の出現位置の補正")] public Vector3 effectDashPos = new Vector3(0.0f, 1.5f, 0.0f);
-    [Tooltip("攻撃特効の出現位置補正")] public Vector3 effectAtkPos = new Vector3(0.0f, 1.5f, 0.0f);
+    // [Header("角色声音控制器")]
+    [Header("特效显示相关")]
+    [Tooltip("冲刺特效出现位置补偿")] public Vector3 effectDashPos = new Vector3(0.0f, 1.5f, 0.0f);
+    [Tooltip("攻击特效出现位置补偿")] public Vector3 effectAtkPos = new Vector3(0.0f, 1.5f, 0.0f);
 
-    private Vector2 rightStickPos = new Vector2(960, 540);  //右スティックの方向コントローラーの座標
-    private Vector2 rightStickMoveSpeed = new Vector2(1200, 800);  //右スティックの感度
+    private Vector2 rightStickPos = new Vector2(960, 540);  //右摇杆方向控制器的坐标
+    private Vector2 rightStickMoveSpeed = new Vector2(1200, 800);  //右摇杆灵敏度
 
     #region 初始化相关
     private void Awake()
@@ -75,40 +72,40 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    ///  キャラクターの各機能コンポーネントを初期化する
+    ///  初始化获取角色上各功能组件
     /// </summary>
-    /// <param name="tagStr"> 初期化したいタグ </param>
+    /// <param name="tagStr"> 期望初始化的Tag </param>
     private void PlayerInit(string tagStr)
     {
-        //コンポーネントの取得
+        //组件获取
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
         gunControl = transform.Find("GunParent").GetComponent<GunControl>();
-        //サブオブジェクトの取得
+        //子物体获取
         skeletal = transform.Find("BOSS");
         orientationObject = transform.Find("OrientationObject");
-        //自分の属性設定
+        //自身属性设置
         transform.tag = tagStr;
-        useMouseScale = false;  //デフォルトではキーボードの向きを使用します
-        ResetAnimState();//自分のアニメーション状態をリセットする
-        //各子コンポーネントを作成する
-        characterData = new CharacterData(Instantiate(tempCharaterData));   //インスタンスを作成し、初期化します。
+        useMouseScale = false;  //默认使用键盘朝向
+        ResetAnimState();//重置自身动画状态
+        //创建各子component
+        characterData = new CharacterData(Instantiate(tempCharaterData));   //创建实例用来初始化
         characterBuffManager = new CharacterBuffManager();
     }
 
     private void Start()
     {
-        //ゲームマネージャーに登録する
+        //向GameManager注册
         GameManager.Instance.currentPlayer = this;
         GameManager.Instance.PlayerDie += PlayerDie;
-        //CDを登録する
+        //注册CD
         GameManager.Instance.CDList.Add(dodgeCD);
         dodgeCD.flag = true;
-        //Buffシステムの初期化
+        //初始化Buff系统
         characterBuffManager.Init(E_ChararcterType.player);
         PlayerBuffRebuild(BuffDataManager.Instance.playerBuffList);
         characterBuffManager.RefreshData();
-        //武器タイプを剣に初期化します
+        //初始化武器类型为剑
         gunControl.Init();
         SetWeaponType(E_WeaponType.sword);
     }
@@ -143,14 +140,14 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// アニメーションパラメーターの状態を初期化する
+    /// 初始化动画参数状态
     /// </summary>
     public void ResetAnimState()
     {
         if (animator == null)
         {
 #if UNITY_EDITOR
-            Debug.LogError("現在のキャラクターアニメーションコントローラーは空です" + this.gameObject);
+            Debug.LogError("当前角色动画控制器为空" + this.gameObject);
 #endif
             return;
         }
@@ -174,7 +171,7 @@ public class PlayerControl : MonoBehaviour
 
     #region 输入相关
     /// <summary>
-    ///  キャラクターの移動ベクトルを取得する
+    ///  获取角色的移动向量
     /// </summary>
     public void GetPlayerInput_Move(InputAction.CallbackContext callbackContext)
     {
@@ -187,9 +184,9 @@ public class PlayerControl : MonoBehaviour
         {
             return;
         }
-        //自分自身を参照点として使用し、その世界座標から自分の世界座標を引く（ただし、操作が完了すると逆方向になり、その理由はまだ見つかっていない）。
+        //用以自己为参考的目标点的世界坐标减去自己的世界坐标（但是操作完是反方向，原因暂未找出）
         moveRes = transform.position - transform.TransformPoint(moveRes);
-        //積み重ね加速
+        //叠加速度
         moveRes.x *= speed.x;
         moveRes.z *= speed.y;
         // moveRes.y = rb.velocity.y;
@@ -197,7 +194,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// モバイルデバイスでの移動入力
+    /// 移动端移动输入
     /// </summary>
     /// <param name="callbackContext"></param>
     public void GetPlayerInput_StickMove(Vector2 newPos)
@@ -211,9 +208,9 @@ public class PlayerControl : MonoBehaviour
         {
             return;
         }
-        //自分自身を参照点として使用し、その世界座標から自分の世界座標を引く（ただし、操作が完了すると逆方向になり、その理由はまだ見つかっていない）。
+        //用以自己为参考的目标点的世界坐标减去自己的世界坐标（但是操作完是反方向，原因暂未找出）
         moveRes = transform.position - transform.TransformPoint(moveRes);
-        //積み重ね加速
+        //叠加速度
         moveRes.x *= speed.x;
         moveRes.z *= speed.y;
         // moveRes.y = rb.velocity.y;
@@ -221,25 +218,25 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// モバイル端末でキャラクターの移動時の回転結果を取得する
+    /// 移动端获取角色移动时的旋转结果
     /// </summary>
     public void GetPlayerInput_StickMoveRotate(Vector2 newPos)
     {
         if (newPos.x != 0)
         {
-            //移動時の回転を修正する
+            //修改移动时的旋转
             scaleRes_Move = newPos.x > 0 ? -1 : 1;
         }
     }
 
     /// <summary>
-    /// モバイルデバイスへの入力方法
+    /// 移动端朝向输入
     /// </summary>
     /// <param name="callbackContext"></param>
     public void GetPlayerInput_StickRotate(Vector2 newPos)
     {
         Vector2 temp = newPos;
-        //操作手順1 増分式変位
+        //操作方案1 增量式位移
         // temp *= Time.deltaTime * rightStickMoveSpeed;
         // temp += rightStickPos;
         // rightStickPos.x = Mathf.Min(1920, temp.x);
@@ -247,7 +244,7 @@ public class PlayerControl : MonoBehaviour
         // rightStickPos.y = Mathf.Min(1080, temp.y);
         // rightStickPos.y = Mathf.Max(0, temp.y);
 
-        //操作スキーム2 位置変化式
+        //操作方案2 位置式位移
         temp /= 2;
         temp += Vector2.one / 2;
         temp.x *= 1920;
@@ -256,8 +253,8 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// キャラクターのアパーチャー方向を取得し調整する結果
-    /// キャラクターがマウスに向かってスケールする際の取得
+    /// 获取并调整角色的光圈朝向结果
+    /// 获取角色朝向鼠标时的缩放
     /// </summary>
     public void GetPlayerInput_MouseRotate()
     {
@@ -266,11 +263,11 @@ public class PlayerControl : MonoBehaviour
 #elif UNITY_ANDROID
         Ray ray = Camera.main.ScreenPointToRay(rightStickPos);
 #endif
-        //レイの衝突情報
+        //射线碰撞信息
         RaycastHit groundHit;
         if (Physics.Raycast(ray, out groundHit, 2000, LayerMask.GetMask("Ground")))
         {
-            targetPoint = groundHit.point;  //キャラクターの向きを取得し、その向きの光環を制御するために使用します。
+            targetPoint = groundHit.point;  //获取角色朝向，用于控制朝向光圈
             scaleRes_Mouse = Vector3.Dot(transform.right, groundHit.point - transform.position) > 0 ? 1 : -1;
         }
         targetPoint.y = orientationObject.transform.position.y;
@@ -280,19 +277,19 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// キャラクターの移動時の回転結果を取得する
+    /// 获取角色移动时的旋转结果
     /// </summary>
     public void GetPlayerInput_MoveRotate(InputAction.CallbackContext callbackContext)
     {
         if (callbackContext.ReadValue<Vector2>().x != 0)
         {
-            //移動時の回転を修正する
+            //修改移动时的旋转
             scaleRes_Move = callbackContext.ReadValue<Vector2>().x > 0 ? -1 : 1;
         }
     }
 
     /// <summary>
-    ///  キャラクターの攻撃入力を取得する
+    ///  获取角色的攻击输入
     /// </summary>
     public void GetPlayerInput_Attack(InputAction.CallbackContext context)
     {
@@ -302,7 +299,7 @@ public class PlayerControl : MonoBehaviour
             {
                 SetWeaponType(E_WeaponType.sword);
             }
-            else if (animator.GetBool("canAttack"))  //キー入力は攻撃可能な時だけ取得できます。
+            else if (animator.GetBool("canAttack"))  //只有可攻击时才能获取按键输入
             {
                 animator.SetBool("attack", true);
                 return;
@@ -312,7 +309,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// キャラクターのシューティング入力を取得する
+    /// 获取角色的射击输入
     /// </summary>
     public void GetPlayerInput_ShotAttack(InputAction.CallbackContext context)
     {
@@ -332,7 +329,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// キャラクターの魔法攻撃力を取得する
+    /// 获取角色的法术攻击输入
     /// </summary>
     public void GetPlayerInput_StaffAttack(InputAction.CallbackContext context)
     {
@@ -346,7 +343,7 @@ public class PlayerControl : MonoBehaviour
                 curHoldTime = 0;
             }
             moveRes = Vector3.zero;
-            // Debug.Log("リリースの準備が整いました");
+            // Debug.Log("准备释放");
             CM_Effect.Instance.PlayerGetDamaged(Color.black, 10, 0.6f);
             if (staffBuffLevel == 4)
             {
@@ -355,18 +352,18 @@ public class PlayerControl : MonoBehaviour
             SetUseMouseScale(true);
             magicBallStart = true;
             EffectManager.Instance.playerMagicRange.gameObject.SetActive(true);
-            EffectManager.Instance.playerMagicRange.GetComponent<AreaControl>().IsBuffed = staffBuffLevel >= 2 ? true : false;  //力を蓄える時間を短縮する条件を満たしていますか？
+            EffectManager.Instance.playerMagicRange.GetComponent<AreaControl>().IsBuffed = staffBuffLevel >= 2 ? true : false;  //是否满足降低蓄力时间的条件
             GameManager.Instance.SetMouse_Shot();
             FmodManager.Instance.PlaySpecialSound("event:/Player/Zhang/fireBallBefore");
         }
         else if (context.phase == InputActionPhase.Canceled)
         {
-            // Debug.Log("蓄えた力を解放する");
+            // Debug.Log("松开蓄力");
             if (weaponType == E_WeaponType.staff && curHoldTime >= staffHoldTime)
             {
                 CM_Effect.Instance.PlayerGetDamaged(Color.white, 8, 0.6f);
-                magicBallStart = false; //長押し連射をキャンセル
-                // Debug.Log("火球を発射する");
+                magicBallStart = false; //取消长按连发
+                // Debug.Log("发射法球");
                 gunControl.StaffModeShot(targetPoint);
             }
             ExitStaffMode();
@@ -375,7 +372,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// スペルモードを終了します
+    /// 退出法术模式
     /// </summary>
     public void ExitStaffMode()
     {
@@ -388,7 +385,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// キャラクターの回避入力の取得
+    /// 角色闪避输入获取
     /// </summary>
     public void GetPlayerInput_Dodge(InputAction.CallbackContext context)
     {
@@ -397,7 +394,7 @@ public class PlayerControl : MonoBehaviour
             if (dodgeCD.flag)
             {
                 dodgeCount = characterBuffManager.GetDogeTimes();
-                // Debug.Log("スプリント");
+                // Debug.Log("冲刺");
                 if ((animator.GetBool("canDodge")))
                 {
                     animator.SetTrigger("dodge");
@@ -418,16 +415,14 @@ public class PlayerControl : MonoBehaviour
     #endregion
 
     #region 控制相关
-    ///<summary>
-
-    ////// 自分の3次元ベクトル差分関数
-    /// フレームごとの補間
-    /// このプロジェクトではxz軸のみを使用しているため、y軸の差は考慮していません。
-
-    ///</summary>
-    /// <param name="cur"> 現在の値 </param>
-    /// <param name="tar"> 目標値 </param>
-    /// <param name="value"> 微分係数 </param>
+    /// <summary>
+    /// 自己的三维向量差值函数
+    /// 按帧插值
+    /// 本项目只使用xz轴，所以不对y轴差值
+    /// </summary>
+    /// <param name="cur"> 当前值 </param>
+    /// <param name="tar"> 目标值 </param>
+    /// <param name="value"> 差值系数 </param>
     /// <returns></returns>
     public void V3Lerp(ref Vector3 cur, Vector3 tar, float value)
     {
@@ -436,8 +431,8 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// キャラクターの移動制御
-    /// キャラクターの速度を変更します
+    /// 角色Move运动控制
+    /// 改变角色velocity
     /// </summary>
     public void PlayerBaseMove(float velocityLerpValue)
     {
@@ -449,7 +444,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// キャラクターの動きが徐々に止まります。
+    /// 角色运动逐渐停止运动
     /// </summary>
     public void PlayerStopMove(float StopLerpValue)
     {
@@ -459,38 +454,30 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// マウスの向きを使用するかどうかを切り替えます
+    /// 切换是否使用鼠标朝向
     /// </summary>
-    /// <param name="_useMouseScale"> はい または いいえ </param>
+    /// <param name="_useMouseScale"> 是或否 </param>
     public void SetUseMouseScale(bool _useMouseScale)
     {
         useMouseScale = _useMouseScale;
     }
 
-    ///<summary>
-
-
-    ////// 移動はキャラクターのLocalScale（左右の向き）を変更します。
-    /// 移動やスプリント時の方向調整に使用されます。
-
-
-    ///</summary>
+    /// <summary>
+    /// 移动改变角色LocalScale（左右朝向）
+    /// 用于移动和冲刺时的面向调整
+    /// </summary>
     public void PlayerBaseRotate_Move()
     {
         if (!useMouseScale)
         {
-            skeletal.localScale = new Vector3(scaleRes_Move, 1, 1);   //方向を調整する
+            skeletal.localScale = new Vector3(scaleRes_Move, 1, 1);   //调整朝向
         }
     }
 
-    ///<summary>
-
-
-    ////// 攻撃はキャラクターのLocalScale（左右の向き）を変更します
-    /// 攻撃時の方向調整用
-
-
-    ///</summary>
+    /// <summary>
+    /// 攻击改变角色LocalScale（左右朝向）
+    /// 用于攻击时的面向调整
+    /// </summary>
     public void PlayerBaseRotate_Attack()
     {
         scaleRes_Move = scaleRes_Mouse;
@@ -498,22 +485,22 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// キャラクターの基本的な回避行動
+    /// 角色基础闪避运动
     /// </summary>
-    /// <param name="dodgePower"> 回避速度 </param>
+    /// <param name="dodgePower"> 闪避速度 </param>
     public void PlayerBaseMove_Dodge(float dodgePower)
     {
         PlayerBaseMove_ForceMove(dodgePower);
-        //スケルトンの中心位置に特殊効果を表示します
+        //在骨架中心位置显示特效
         EffectManager.Instance.SetDashEffect(transform.position + effectDashPos, rb.velocity);
         FMODUnity.RuntimeManager.PlayOneShot("event:/Player/shift");
     }
 
     /// <summary>
-    /// キャラクターの強制移動
+    /// 角色强制移动
     /// </summary>
-    /// <param name="movePower"> 強制移動速度 </param>
-    /// <param name="useKeyBord"> キーボードを使って方向を制御するかどうか </param>
+    /// <param name="movePower"> 强制移动速度 </param>
+    /// <param name="useKeyBord"> 是否使用键盘控制方向 </param>
     public void PlayerBaseMove_ForceMove(float movePower)
     {
         Vector3 plusVelocity;
@@ -539,13 +526,9 @@ public class PlayerControl : MonoBehaviour
         rb.velocity = new Vector3(dir.x, rb.velocity.y, dir.z);
     }
 
-    ///<summary>
-
-
-    ////// 武器のタイプを設定します。
-
-
-    ///</summary>
+    /// <summary>
+    /// 设置武器类型
+    /// </summary>
     public void SetWeaponType(E_WeaponType targetType)
     {
         if (gunControl.ModeChangeOver != 0) return;
@@ -565,87 +548,81 @@ public class PlayerControl : MonoBehaviour
             weaponType = E_WeaponType.staff;
             canShot = false;
         }
-        gunControl.ChangeMode(targetType);  //フロート砲モードに切り替えます
+        gunControl.ChangeMode(targetType);  //切换浮游炮模式
     }
 
-    ///<summary>
-
-
-    ////// 次のノードにコンボを切り替えます
-
-
-    ///</summary>
+    /// <summary>
+    /// 切换连招到下一个node
+    /// </summary>
     public void ChangeCombo(ComboNode nextCombo)
     {
         currentComboNode = nextCombo;
-        // Debug.Log("スイッチする" + currentComboNode);
+        // Debug.Log("切换到" + currentComboNode);
     }
     #endregion
 
     #region 战斗相关
     /// <summary>
-    /// トリガーを起動する
+    /// 开启触发器
     /// </summary>
     public void OpenTrigger()
     {
         comboTrigger.SetActive(true);
-        // Debug.Log("表現");
+        // Debug.Log("显示");
     }
-    ///<summary>
-
-    ////// 攻撃特効を生成する
-
-    ///</summary>
+    /// <summary>
+    /// 生成攻击特效
+    /// </summary>
     public void CreateEffect()
     {
         EffectManager.Instance.SetAttackEffect(currentComboNode.attackEffect, comboTrigger.transform.position + effectAtkPos, comboTrigger.transform.rotation);
         FMODUnity.RuntimeManager.PlayOneShot(currentComboNode.attackSound);
     }
     /// <summary>
-    /// トリガーを閉じる
+    /// 关闭触发器
     /// </summary>
     public void CloseTrigger()
     {
         comboTrigger.SetActive(false);
-        // Debug.Log("クローズ");
+        // Debug.Log("关闭");
     }
     /// <summary>
-    /// キャラクターの探索突撃
-    /// 現在のComboNodeに基づいて判断します
+    /// 角色索敌突进
+    /// 基于当前ComboNode判断
     /// </summary>
     public void PlayerAttackMove_Plunge()
     {
-        //方向ベクトルを取得します（目標点から中心点へのベクトルを取得）、それを正規化した後、z方向の長さでベクトルを伸ばします。
+        //获取朝向向量（目标点-中心点获取向量）归一化后乘以z方向长度拉伸向量
         Vector3 dir = targetPoint - orientationObject.position;
-        dir.y = 0;   //ピッチ角を消去します
-        Vector3 dirNormal = dir.normalized; //正規化されたベクトルの結果を保存します。
+        dir.y = 0;   //消除俯仰角
+        Vector3 dirNormal = dir.normalized; //保存朝向向量的归一化结果
         dir = dirNormal * currentComboNode.halfPlungeBoxSize.z;
-        //中心位置を取得します（向きベクトルに移動した後の位置を中心位置と考えることができます）
+        //获取中心位置（可想象成通过将中心位置向朝向向量移动后的位置就是中心位置）
         dir = new Vector3(orientationObject.position.x + dir.x, transform.position.y, orientationObject.position.z + dir.z);
         Collider[] colliders = Physics.OverlapBox(dir, currentComboNode.halfPlungeBoxSize, orientationObject.transform.rotation, LayerMask.GetMask("EmyBody"));
 
         // TestCube.transform.position = dir;
         // TestCube.transform.localScale = currentComboNode.halfPlungeBoxSize * 2;
         // TestCube.transform.rotation = orientationObject.transform.rotation;
-        //Tiggerのサイズを変更し、dirはもう使用されていないので、ここで再利用することが可能です。
+        //修改Tigger的尺寸，dir没用了可以在这里复用
         dir = dirNormal * (currentComboNode.attackRange.z / 2 + currentComboNode.attackRangeDeviation);
         dir = new Vector3(orientationObject.position.x + dir.x, transform.position.y, orientationObject.position.z + dir.z);
         comboTrigger.transform.position = dir;
         comboTrigger.transform.localScale = currentComboNode.attackRange;
         comboTrigger.transform.rotation = orientationObject.transform.rotation;
-        //追跡しなければならない
+        //如果没有就不追踪
         if (colliders.Length == 0)
         {
             if (moveRes.magnitude > 3.0f)
             {
-                // Debug.Log("敵が見つからない、キーボードの方向で敵を探す");
+                // Debug.Log("没有搜索到敌人，键盘方向索敌");
                 // rb.velocity = Vector3.zero;
                 dir = moveRes.normalized * currentComboNode.plungePower;
                 rb.velocity = new Vector3(dir.x * currentComboNode.forceSpeed.x, rb.velocity.y, dir.z * currentComboNode.forceSpeed.y);
             }
             else
             {
-                // Debug.Log("敵が見つからない、マウスの方向で敵を探す");
+                // Debug.Log("没有搜索到敌人，鼠标方向索敌");
                 // rb.velocity = Vector3.zero;
                 dir = (targetPoint - transform.position).normalized * currentComboNode.plungePower;
                 rb.velocity = new Vector3(dir.x * currentComboNode.forceSpeed.x, rb.velocity.y, dir.z * currentComboNode.forceSpeed.y);
@@ -653,7 +630,7 @@ public class PlayerControl : MonoBehaviour
         }
         else
         {
-            dir = colliders[0].transform.position - orientationObject.position;    //変数の再利用
+            dir = colliders[0].transform.position - orientationObject.position;    //重复利用变量
             dir.y = 0;
             float minDistence = dir.magnitude;
             foreach (Collider c in colliders)
@@ -666,47 +643,43 @@ public class PlayerControl : MonoBehaviour
                     colliders[0] = c;
                 }
             }
-            dir = colliders[0].transform.position - orientationObject.position;    //変数の再利用
+            dir = colliders[0].transform.position - orientationObject.position;    //重复利用变量
             dir.y = 0;
-            //あまりにも近すぎると追跡しない、攻撃範囲に入ったら追撃しない。
+            //如果太近就不追踪，进入攻击距离不在追击
             if (dir.magnitude > currentComboNode.attackRange.z)
             {
-                //敵を追いかける速度は、距離が遠くなるほど速度が上がります。
-                // Debug.Log("敵を検出し、距離が遠い、索敵");
+                //追击敌人速度，越远速率越高
+                // Debug.Log("搜索到敌人，并且距离较远，索敌");
                 // rb.velocity = Vector3.zero;
                 rb.velocity = dir * currentComboNode.plungePower;
             }
             else
             {
-                // Debug.Log("敵を検出し、距離も近い、索敵しない");
+                // Debug.Log("搜索到敌人，并且距离不远，不索敌");
             }
         }
     }
 
     /// <summary>
-    /// ヘビーアタックロジック
+    /// 重攻击逻辑
     /// </summary>
     private void PlayerAttack_Heavy(InputActionPhase phase)
     {
         if (phase == InputActionPhase.Started)
         {
-            // Debug.Log("ヘビーアタック");
+            // Debug.Log("重攻击");
             animator.SetTrigger("heavyAttack");
         }
         else
         {
-            // Debug.Log("ヘビーアタックをクリア");
+            // Debug.Log("清除重攻击");
             animator.ResetTrigger("heavyAttack");
         }
     }
 
-    ///<summary>
-
-
-    ////// 銃撃のロジック
-
-
-    ///</summary>
+    /// <summary>
+    /// 枪攻击逻辑
+    /// </summary>
     private void PlayerAttack_Gun()
     {
         // if (canShot && animator.GetBool("canAttack"))
@@ -717,12 +690,12 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// スティック攻撃ロジック
+    /// 杖攻击逻辑
     /// </summary>
     private void PlayerAttack_Staff()
     {
-        //攻撃不能な状態になった時、蓄積時間をリセットします。
-        //スプリントを中断するために適用されます
+        //进入不可攻击状态时重置蓄力时间
+        //适用于冲刺打断
         // if (!animator.GetBool("canAttack") && staffBuffLevel < 4)
         // {
         //     ExitStaffMode();
@@ -736,18 +709,18 @@ public class PlayerControl : MonoBehaviour
                 curHoldTime = staffHoldTime;
             }
             EffectManager.Instance.playerMagicRange.position = targetPoint;
-            //マウスの方向へ向かう
+            //朝向鼠标方向
             PlayerBaseRotate_Attack();
-            //パワーを蓄えている間は移動することができません。
+            //蓄力中无法移动
             PlayerStopMove(staffStopLerp);
         }
     }
 
     /// <summary>
-    /// プレイヤーのコンボ数に応じて、プレイヤーの攻撃倍率を上げる
+    /// 根据玩家连击数提升玩家攻击倍率
     /// </summary>
     /// <param name="maxMagnification"> 最大倍率 </param>
-    /// <param name="stepMagnification"> 連続ヒットごとの増加倍率 </param>
+    /// <param name="stepMagnification"> 每连击增加的倍率 </param>
     public void SetCurrentComboAttack(float maxMagnification, float stepMagnification)
     {
         if (swordBuffLevel == 4)
@@ -761,10 +734,10 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// プレイヤーのコンボ数に応じて、プレイヤーの攻撃倍率を上げる
+    /// 根据玩家连击数提升玩家攻击倍率
     /// </summary>
     /// <param name="maxMagnification"> 最大倍率 </param>
-    /// <param name="stepMagnification"> 連続ヒットごとの増加倍率 </param>
+    /// <param name="stepMagnification"> 每连击增加的倍率 </param>
     public void SetSpecifyComboAttack(E_WeaponType weaponType, float maxMagnification, float stepMagnification)
     {
         if (weaponType == E_WeaponType.gun)
@@ -791,42 +764,38 @@ public class PlayerControl : MonoBehaviour
         }
     }
 
-    ///<summary>
-
-
-    ////// 攻撃判定
-
-
-    ///</summary>
-    /// <param name="other"> 打撃を受けた物体 </param>
+    /// <summary>
+    /// 攻击判定
+    /// </summary>
+    /// <param name="other"> 被打击物体 </param>
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "EmyBody")
         {
-            // Debug.Log("攻撃がヒットします");
+            // Debug.Log("攻击命中");
             SetCurrentComboAttack(2f, 0.1f);
             GameManager.Instance.PlayerAttack(other.transform.parent.GetComponent<BaseEnemyControl>(), transform.position);
-            GameManager.Instance.Player_StartHitEffect();   //打撃感プロセスを開始します
+            GameManager.Instance.Player_StartHitEffect();   //开始打击感流程
         }
         if (other.tag == "BossBody")
         {
             SetCurrentComboAttack(2, 0.1f);
             GameManager.Instance.PlayerAttack(other.GetComponent<BossControl>());
-            GameManager.Instance.Player_StartHitEffect();   //打撃感プロセスを開始します
+            GameManager.Instance.Player_StartHitEffect();   //开始打击感流程
         }
     }
 
     /// <summary>
-    /// アニメーションを一時停止、チョッピング効果
+    /// 暂停动画 卡顿效果
     /// </summary>
-    /// <param name="pauseSpeed"> アニメーション再生速度を一時停止 </param>
+    /// <param name="pauseSpeed"> 期望动画播放速度 </param>
     public void PauseAnimation(float pauseSpeed)
     {
         animator.speed = pauseSpeed;
     }
 
     /// <summary>
-    /// アニメーションの復元 ラグ効果
+    /// 恢复动画 卡顿效果
     /// </summary>
     public void ContinueAnimation()
     {
@@ -835,23 +804,17 @@ public class PlayerControl : MonoBehaviour
     #endregion
 
     #region 测试相关
-    ///<summary>
-
-    ////// 入力をブロックする
-
-    ///</summary>
+    /// <summary>
+    /// 屏蔽输入
+    /// </summary>
     public void DisableInput()
     {
         GetComponent<PlayerInput>().enabled = false;
     }
 
-    ///<summary>
-
-
-    ////// 入力を復元する
-
-
-    ///</summary>
+    /// <summary>
+    /// 恢复输入
+    /// </summary>
     public void EnableInput()
     {
         GetComponent<PlayerInput>().enabled = true;
@@ -860,7 +823,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// Buff関連データを再読み込みします
+    /// 重新加载Buff相关数据
     /// </summary>
     private void RebuildBuffLevel()
     {
@@ -877,7 +840,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// プレイヤーのバフを再読み込みします
+    /// 重新加载玩家Buff
     /// </summary>
     public void PlayerBuffRebuild(List<I_BuffBase> newBuffList)
     {
@@ -890,18 +853,18 @@ public class PlayerControl : MonoBehaviour
 
 
     /// <summary>
-    /// キャラクターの死
+    /// 角色死亡
     /// </summary>
     public void PlayerDie()
     {
         isDead = true;
-        DisableInput(); //入力をブロックする
+        DisableInput(); //屏蔽输入
         ContinueAnimation();
         animator.SetTrigger("die");
     }
 
     /// <summary>
-    /// キャラクターが攻撃を受けました
+    /// 角色收到攻击
     /// </summary>
     public void GetDamage()
     {
@@ -913,7 +876,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// Qキーを押した後の操作テスト
+    /// 按下Q键后的操作测试
     /// </summary>
     public void GetInputKey_Q(InputAction.CallbackContext context)
     {
@@ -924,7 +887,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// Eキーを押した後の操作テスト
+    /// 按下E键后的操作测试
     /// </summary>
     public void GetInputKey_E(InputAction.CallbackContext context)
     {
@@ -935,7 +898,7 @@ public class PlayerControl : MonoBehaviour
     }
 
     /// <summary>
-    /// Rキーを押した後の操作テスト
+    /// 按下R键后的操作测试
     /// </summary>
     public void GetInputKey_R(InputAction.CallbackContext context)
     {

@@ -4,13 +4,10 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-///<summary>
-
-
-////// 申し訳ありませんが、提供された内容は識別および翻訳することができません。
-
-
-///</summary>
+/// <summary>
+/// �����壬���������ѡ��Ҫ����������
+/// xushi
+/// </summary>
 public class Btn_Abandon : BasePanel
 {
     static readonly string path = "UI/Item/Btn_Abandon";
@@ -22,25 +19,25 @@ public class Btn_Abandon : BasePanel
     Image buffIcon;
     //�������
     Text buffInfo;
-    //一級の能力展示
+    //一级的能力展示
     Text buffLevel1Info;
 
     //�����buff����
     BuffItemData buffItem;
 
-    //一般的な背景
+    //普通背景
     GameObject back;
-    //選択状態の背景
+    //选中状态背景
     GameObject selectBack;
-    //選択状態で光る
+    //选中状态发光
     GameObject light;
-    //表面プレッシャーブラック（ホバー後に削除）
+    //表面压黑（悬停后移除）
     GameObject topBack;
     
-    //アニメーション
+    //动画
     Animator anim;
 
-    //コルーチンを長押し
+    //长按协程
     Coroutine pointerDown;
 
 
@@ -73,7 +70,7 @@ public class Btn_Abandon : BasePanel
         buffIcon.sprite = buffItem.buffSprite;
         buffLevel1Info.text = buffItem.buffLevelDatas[0].levelDescribe;
 
-        //パフォーマンス関連
+        //表现相关
         selectBack.SetActive(false);
         light.SetActive(false);
 
@@ -122,7 +119,7 @@ public class Btn_Abandon : BasePanel
         anim.SetTrigger("CancelAbondon");
     }
 
-    //長押しロジック
+    //长按逻辑
     IEnumerator IE_PointerDown()
     {
         anim.SetTrigger("StartAbondon");
@@ -148,9 +145,9 @@ public class Btn_Abandon : BasePanel
         Debug.Log("������buff");
 
         //���ݹ�������������
-        PanelManager.Instance.Open(new SelectPanel(), null, "Advanced", buffLevel+1);
+        PanelManager.Instance.Open(new SelectPanel(), null, "进阶", buffLevel+1);
 
-        //メイン画面を更新するボタン
+        //刷新主界面按钮
         Area_MainBuff area=PanelManager.Instance.GetPanel("Area_MainBuff") as Area_MainBuff;
         area.RefreshBuffButton();
     }

@@ -5,35 +5,32 @@ using System;
 
 
 
-//HPアイテムが提供するバフ
-/// <summary>
-/// HPアイテムバフ
-/// </summary>
+//Hp道具给予的Buff
 [Serializable]
 public class HpItemBuff : I_BuffBase
 {
-    [Header("Obtaining data part through external parameter passing")]
-    //現在のキャラクターの参照を保存する
-    [Tooltip("Current role reference")]GameObject buffKeeper;
-    //現在のキャラクターのBuffManagerを保存します
-    [Tooltip("Current Role Buff Manager")]CharacterBuffManager characterBuffManager;
-    //現在のBUFFの種類
-    [Tooltip("Current Buff Type")]E_BuffKind buffType;
-    //現在のキャラクタータイプ
-    [Tooltip("Current role type")]E_ChararcterType chararcterType;
-    //現在のBuffが積み重ねられた層の数
-    [Tooltip("Current Buff Level")]public int currentLevel;
-    [Tooltip("The cooldown of the bleeding buff.")]public CDClass HpItemBuffCD;
-    [Tooltip("List of Duration for Blood Loss Buff")]public List<CDClass> HpItemBuffKeepCDList = new List<CDClass>();
+    [Header("外部传参获得数据部分")]
+    //存当前角色的引用
+    [Tooltip("当前角色引用")]GameObject buffKeeper;
+    //存当前角色的BuffManager
+    [Tooltip("当前角色Buff管理器")]CharacterBuffManager characterBuffManager;
+    //当前BUFF种类
+    [Tooltip("当前Buff类型")]E_BuffKind buffType;
+    //当前角色的类型
+    [Tooltip("当前角色类型")]E_ChararcterType chararcterType;
+    //当前Buff叠加的层数->level 这里就不改名称了
+    [Tooltip("当前Buff等级")]public int currentLevel;
+    [Tooltip("掉血Buff的CD")]public CDClass HpItemBuffCD;
+    [Tooltip("掉血Buff的持续时间List")]public List<CDClass> HpItemBuffKeepCDList = new List<CDClass>();
 
     public HpItemBuff(E_ChararcterType _chararcterType,int level = 0)
     {
-        //代入
+        //赋值
         this.currentLevel = level;
         buffType = E_BuffKind.HpItemBuff;
         chararcterType = _chararcterType;
 
-        //統一されたCDをいくつか追加してください。
+        //添加一些统一的CD
         HpItemBuffCD = new CDClass();
         HpItemBuffCD.maxCDTime = 1;
         HpItemBuffCD.flag = true;
@@ -43,13 +40,13 @@ public class HpItemBuff : I_BuffBase
 
     public void OnAdd(GameObject _buffKeeper)
     {
-        //持続時間を追加します
+        //添加持续时间
         CDClass temp = new CDClass();
         temp.maxCDTime = 20;
         temp.flag = false;
         HpItemBuffKeepCDList.Add(temp);
         
-        //レイヤーを一つ追加します
+        //增加一层层数
         currentLevel += 1;
 
         this.buffKeeper = _buffKeeper;
@@ -63,8 +60,8 @@ public class HpItemBuff : I_BuffBase
 
     public void OnUpdate(float deltaTime)
     {
-        CDUpdate();//現在のCDを更新し、リストを処理します。
-        if(currentLevel <=0)//レイヤーがなくなったら、このバフを削除してください。
+        CDUpdate();//更新当前CD，处理列表
+        if(currentLevel <=0)//没有层数了就移除这个Buff
         {
             SelfRemove();
             return;
@@ -81,13 +78,10 @@ public class HpItemBuff : I_BuffBase
         }
     }
 
-    //CDを更新する
-    /// <summary>
-    /// バフの更新
-    /// </summary>
+    //更新CD
     public void CDUpdate()
     {
-        List<CDClass> HpItemFuzhu = new List<CDClass>(HpItemBuffKeepCDList); //補助配列をスキャンし、元の配列の要素を削除します。
+        List<CDClass> HpItemFuzhu = new List<CDClass>(HpItemBuffKeepCDList); //遍历辅助数组，移除原数组的元素
         foreach (CDClass temp in HpItemFuzhu.ToArray())
         {
             if (!temp.flag && temp.curTime < temp.maxCDTime)
@@ -96,7 +90,7 @@ public class HpItemBuff : I_BuffBase
                 if (temp.curTime > temp.maxCDTime)
                 {
                     HpItemBuffKeepCDList.Remove(temp);
-                    currentLevel -=1 ;//バフを一つ減らす
+                    currentLevel -=1 ;//减少一层Buff
                 }
             }
         }
@@ -128,9 +122,6 @@ public class HpItemBuff : I_BuffBase
     }
 
 ////////////
-    /// <summary>
-    /// バフの初期化
-    /// </summary>
     public void PlayerHpItemBuff()//OnAdd
     {
         
@@ -144,9 +135,6 @@ public class HpItemBuff : I_BuffBase
         }
     }
 
-    /// <summary>
-    /// バフの更新
-    /// </summary>
     public void UpdatePlayerHpItemBuff()//Update
     {
         PlayerControl playerControl = buffKeeper.GetComponent<PlayerControl>();
@@ -155,15 +143,12 @@ public class HpItemBuff : I_BuffBase
         float damage = BuffDataManager.Instance.playerHpReduce * currentLevel;
         characterData.currentHealth -= damage;
 
-        PanelManager.Instance.GenerateDamageNum(damage,playerControl.gameObject.transform,false,true);//ダメージ数値を生成する
+        PanelManager.Instance.GenerateDamageNum(damage,playerControl.gameObject.transform,false,true);//产生伤害数字 
 
-        GameManager.Instance.PlayerHealthCheck();//プレイヤーのHPをチェックする
+        GameManager.Instance.PlayerHealthCheck();//检查玩家血量
     }
 
-    /// <summary>
-    /// バフの終了
-    /// </summary>
-    //自動削除方法
+    //自动移除方法
     public void SelfRemove()
     {
         switch(chararcterType)
@@ -176,7 +161,7 @@ public class HpItemBuff : I_BuffBase
 
     public void PlayerSelfRemove()
     {
-        Debug.Log("Executed removal");
+        Debug.Log("执行了移除");
         PlayerControl playerControl = buffKeeper.GetComponent<PlayerControl>();
         playerControl.characterBuffManager.RemoveBuff(this);
     }

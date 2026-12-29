@@ -6,11 +6,11 @@ using UnityEngine.AI;
 
 public class StaffEnemyContorl : BaseEnemyControl
 {
-    [Header("敵の状態機関に関連する")]
+    [Header("敌人状态机相关")]
     public long_DistanceFSM enemyFSM;
     public Transform firePoint;
 
-    [Header("敵の攻撃状態SOテンプレート")]
+    [Header("敌人攻击状态SO模板")]
     public StaffEmyStateData_SO tempEnemyStateData; 
     public StaffEmyStateData_SO TempEnemyStateData 
     {
@@ -30,7 +30,7 @@ public class StaffEnemyContorl : BaseEnemyControl
 
     private void EnemyInit(string tagStr)
     {
-        //コンポーネントの取得
+        //组件获取
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
         enemyFSM = transform.GetComponent<long_DistanceFSM>();
@@ -42,23 +42,23 @@ public class StaffEnemyContorl : BaseEnemyControl
         orientationObject = transform.Find("OrientationObject");
         firePoint = transform.Find("firepoint");
 
-        //自分の属性の設定
+        //设置自身属性
         transform.tag = tagStr;
 
-        //いくつかの関連する状態を初期化します
+        //初始化一些相关状态
         characterBuffManager = new CharacterBuffManager();
         enemyData = new CharacterData(Instantiate(tempCharaterData));
         characterBuffManager.Init(E_ChararcterType.enemy);
         baseEnemyFSM  = enemyFSM;
-        enemyData.currentComboAttack = 1;//攻撃倍率の設定
+        enemyData.currentComboAttack = 1;//设置攻击倍率
         moveSpeed = tempEnemyStateData.moveSpeed;
-        agent.speed = tempEnemyStateData.moveSpeed;//移動速度の設定
+        agent.speed = tempEnemyStateData.moveSpeed;//设置移动速度
 
         baseEnemyFSM  = enemyFSM;
 
 
 
-        //データの同期
+        //做数据同步
         enemyFSM.parameter.enemyData = enemyData;
         enemyFSM.parameter.enemyStateData = tempEnemyStateData;
         enemyFSM.parameter.enemyType = E_EnemyType.STAFF;
@@ -73,9 +73,9 @@ public class StaffEnemyContorl : BaseEnemyControl
     }
     protected new void Update() {
         base.Update();
-        //各管理クラスのUpdateメソッド
+        //各个管理类的Update方法
         characterBuffManager.OnUpdate(Time.deltaTime);
-        // characterBuffManager.AddBuff(new HpUp(gameObject,characterBuffManager.type));//HPを上げる方法
+        // characterBuffManager.AddBuff(new HpUp(gameObject,characterBuffManager.type));//加血方法
         if(enemyFSM.parameter.ableAttact)
         {
             warningArea.enabled = false;
@@ -96,11 +96,9 @@ public class StaffEnemyContorl : BaseEnemyControl
         base.Die();
         enemyFSM.parameter.isDead = true;
     }
-///<summary>
-
-////// 追跡目標の設定
-
-///</summary>
+/// <summary>
+/// 设置追踪目标
+/// </summary>
 /// <param name="transform"></param>
     public override void SetTarget(Transform transform)
     {

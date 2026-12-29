@@ -2,9 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// ダッシュ爆発の敵の状態
-/// </summary>
 public class DashBoomEnemyState : IState
 {
     public void OnEnter()
@@ -28,13 +25,6 @@ public class DashBoomEnemyState : IState
     }
 }
 
-///<summary>
-
-
-////// 状態の初期化
-
-
-///</summary>
 public class DBoomEnemy_IdleState : IState
 {
     private DashBoomEnemyFSM manager;
@@ -48,7 +38,7 @@ public class DBoomEnemy_IdleState : IState
 
     public void OnEnter()
     {
-        // Debug.Log("スタンバイモードに入りました");
+        // Debug.Log("进入了待机状态");
         parameter.agent.enabled = false;
         parameter.animator.Play("Idle");
     }
@@ -72,24 +62,17 @@ public class DBoomEnemy_IdleState : IState
         }
         if(parameter.getHit)
         {
-            manager.TranstionState(E_EnemyStateType.Hit);//攻撃を受けて状態を切り替えます
+            manager.TranstionState(E_EnemyStateType.Hit);//受到攻击切换状态
             return;
         }
         if(parameter.ableAttact)
         {
-            manager.TranstionState(E_EnemyStateType.Find);//警戒距離に到達し、衝突型の敵に対するジャンプのヒント
+            manager.TranstionState(E_EnemyStateType.Find);//到了警戒距离，冲撞类敌人的弹跳提示
             return;
         }
     }
 }
 
-///<summary>
-
-
-////// 状態の更新
-
-
-///</summary>
 public class DBoomEnemy_FindState : IState
 {
     private DashBoomEnemyFSM manager;
@@ -104,7 +87,7 @@ public class DBoomEnemy_FindState : IState
 
     public void OnEnter()
     {
-        Debug.Log("ディスカバリーモードに入りました");
+        Debug.Log("进入了发现状态");
         nextStateTime = Time.time + timer;
         parameter.animator.Play("Find");
     }
@@ -122,7 +105,7 @@ public class DBoomEnemy_FindState : IState
     {
         manager.FaceToTarget();
         manager.RotateToTarget();
-        //攻撃を受けると、直接に被弾状態になります。
+        //受到攻击直接进入受击状态
         if(parameter.isBoom)
         {
              manager.TranstionState(E_EnemyStateType.Boom);
@@ -130,9 +113,9 @@ public class DBoomEnemy_FindState : IState
         }
         if(parameter.getHit)
         {
-            manager.TranstionState(E_EnemyStateType.Hit);//攻撃を受け、攻撃受け状態に切り替えます。
+            manager.TranstionState(E_EnemyStateType.Hit);//受到攻击，切换到受到攻击状态
         }
-        //跳ねるアニメーションを再生する
+        //播放弹跳的动画
         AnimatorStateInfo animatorInfo;
         animatorInfo = parameter.animator.GetCurrentAnimatorStateInfo(0);
         if(animatorInfo.normalizedTime > 0.99f && animatorInfo.IsName("Find")&&Time.time > nextStateTime)
@@ -143,14 +126,11 @@ public class DBoomEnemy_FindState : IState
 }
 
 
-/// <summary>
-/// ステータスの終了
-/// </summary>
 public class DBoomEnemy_ChaseState : IState
 {
     private DashBoomEnemyFSM manager;
     private DashBoomEnemyParameter parameter;
-    // Vector3 faceVector; //プレイヤーに向かうベクトル
+    // Vector3 faceVector;//朝向玩家的向量
     // private float timer = 1.5f;
     // private float nextStateTime;
     public DBoomEnemy_ChaseState(DashBoomEnemyFSM _manager)
@@ -161,8 +141,8 @@ public class DBoomEnemy_ChaseState : IState
 
     public void OnEnter()
     {
-        // Debug.Log("スプリント状態に入ります");
-        //この瞬間にキャラクターに向かっているベクトルを得る
+        // Debug.Log("进入冲刺状态");
+        //得到这一时刻朝向角色的向量
         // faceVector = parameter.target.position - parameter.enemyPos.position;
         // parameter.isDash = true;
         // nextStateTime = Time.time + timer;
@@ -183,7 +163,7 @@ public class DBoomEnemy_ChaseState : IState
 
     public void OnUpDate()
     {
-        //新しい追跡ロジック
+        //新的追踪逻辑
         if(parameter.isBoom)
         {
              manager.TranstionState(E_EnemyStateType.Boom);
@@ -206,10 +186,10 @@ public class DBoomEnemy_ChaseState : IState
         }
         manager.FaceToTarget();
         manager.RotateToTarget();
-        //オリジナルのスプリントロジック
+        //原本的冲刺逻辑
         // if(parameter.isDash)
         // {
-        //     // Debug.Log("一度ダッシュしました");
+        //     // Debug.Log("冲刺了一次");
         //     manager.FaceToTarget();
         //     manager.RotateToTarget();
         //     manager.rb.AddForce(faceVector.normalized * parameter.enemyStateData.dashPower, ForceMode.Impulse);
@@ -227,10 +207,10 @@ public class DBoomEnemy_ChaseState : IState
         // }
         // if(parameter.isDizzy)
         // {
-        //     manager.TranstionState(E_EnemyStateType.Dizzy);//壁にぶつかってめまい状態になる
+        //     manager.TranstionState(E_EnemyStateType.Dizzy);//撞到墙体进入眩晕状态
         //     return;
         // }
-        // if(manager.rb.velocity.magnitude < 1.5f && Time.time > nextStateTime)//速度が閾値より小さい場合、Find状態に移行します
+        // if(manager.rb.velocity.magnitude < 1.5f&&Time.time > nextStateTime)//速度小于一个阈值,进入Find状态
         // {   
         //     manager.rb.velocity = new Vector3(0f,0f,0f);
         //     manager.TranstionState(E_EnemyStateType.Find);
@@ -238,10 +218,7 @@ public class DBoomEnemy_ChaseState : IState
     }
 }
 
-//目まい状態でやるべきことは、ただしばらく静止するだけです。
-/// <summary>
-/// めまい状態
-/// </summary>
+//眩晕状态要做的只是单纯停留一段时间
 public class DBoomEnemy_DizzyState : IState
 {
     private DashBoomEnemyFSM manager;
@@ -256,7 +233,7 @@ public class DBoomEnemy_DizzyState : IState
 
     public void OnEnter()
     {
-        // Debug.Log("私はめまいを感じています。");
+        // Debug.Log("进入了眩晕状态");
         parameter.isDizzy = false;
         nextStateTime = Time.time + timer;
         parameter.animator.Play("GetHit");
@@ -276,31 +253,22 @@ public class DBoomEnemy_DizzyState : IState
     {
         if(parameter.getHit)
         {
-            manager.TranstionState(E_EnemyStateType.Hit);//攻撃を受け、攻撃受け状態に切り替えます。
+            manager.TranstionState(E_EnemyStateType.Hit);//受到攻击，切换到受到攻击状态
         }
         if(Time.time > nextStateTime)
         {
-            manager.TranstionState(E_EnemyStateType.Idle);//まず、ここで待機状態に戻してください。
+            manager.TranstionState(E_EnemyStateType.Idle);//这里先让它回到待机状态
         }
     }
 }
 
 
-///<summary>
-
-
-
-////// 被打击的状态
-
-
-
-///</summary>
 public class  DBoomEnemy_GetHitState: IState
 {
     private DashBoomEnemyFSM manager;
     private DashBoomEnemyParameter parameter;
     
-    private float timeBtwState = 0.3f;//少なくとも0.5秒間、打撃状態に留まる
+    private float timeBtwState = 0.3f;//在受击状态停留至少0.5s
     private float nextStateTime;
     public DBoomEnemy_GetHitState(DashBoomEnemyFSM _manager)
     {
@@ -312,7 +280,7 @@ public class  DBoomEnemy_GetHitState: IState
     {
         nextStateTime = Time.time + timeBtwState;
         parameter.animator.Play("GetHit");
-        // Debug.Log("叩かれる状態に入りました。");
+        // Debug.Log("进入了受击状态");
          //FMODUnity.RuntimeManager.PlayOneShot(parameter.enemyData.getHitSound);
         // FmodManager.Instance.PlaySoundOnce(parameter.enemyData.getHitSound);
 
@@ -330,7 +298,7 @@ public class  DBoomEnemy_GetHitState: IState
 
     public void OnUpDate()
     {
-        //  Debug.Log("ブームに乗る");
+        //  Debug.Log("进入Boom");
         if(parameter.enemyData.currentHealth <=0)
         {
             manager.TranstionState(E_EnemyStateType.Boom);
@@ -350,22 +318,13 @@ public class  DBoomEnemy_GetHitState: IState
 }
 
 
-///<summary>
-
-
-
-////// 爆発状態
-
-
-
-///</summary>
 public class DBoomEnemy_BoomState : IState
 {
     private DashBoomEnemyFSM manager;
     private DashBoomEnemyParameter parameter;
     private float timer = 1f;
     private float nextStateTime;
-    private Vector3 nowPos;//現在の位置を一時的に保存する
+    private Vector3 nowPos;//暂存现在的位置
     public DBoomEnemy_BoomState(DashBoomEnemyFSM _manager)
     {
         this.manager = _manager;
@@ -374,7 +333,7 @@ public class DBoomEnemy_BoomState : IState
 
     public void OnEnter()
     {
-        // Debug.Log("爆発状態に入りました");
+        // Debug.Log("进入了爆炸状态");
         timer = parameter.enemyStateData.boomDelay;
         nextStateTime = Time.time + timer;
         nowPos = parameter.enemyPos.position;
@@ -407,15 +366,6 @@ public class DBoomEnemy_BoomState : IState
 }
 
 
-///<summary>
-
-
-
-////// 死亡状態
-
-
-
-///</summary>
 public class DBoomEnemy_DeadState :IState
 {
     private DashBoomEnemyFSM manager;
@@ -436,7 +386,7 @@ public class DBoomEnemy_DeadState :IState
         boomEffect.transform.position = parameter.enemyPos.position;
         boomEffect.transform.GetChild(0).GetComponent<ParticleSystem>().Play();
 
-        //ここで自爆のダメージ判定を行います
+        //在这里做自爆的伤害判定
         if(parameter.playerIsStay)
         {
             GameManager.Instance.EnemyAttack(parameter.enemyPos.gameObject.GetComponent<BaseEnemyControl>());

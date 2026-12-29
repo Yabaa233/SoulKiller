@@ -1000,33 +1000,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 2500
---- !u!114 &-8925982483803985268
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/Summon
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/Summon
-  Guid:
-    Data1: 1411766024
-    Data2: 1161331642
-    Data3: -1768623186
-    Data4: 1509213863
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1304
 --- !u!114 &-8922395025129665244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1162,34 +1135,6 @@ MonoBehaviour:
   MinDistance: 350
   MaxDistance: 3800
   Length: 870
---- !u!114 &-8896319832427509385
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Gun/Fire
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Gun/Fire
-  Guid:
-    Data1: 932616030
-    Data2: 1195829783
-    Data3: 1630257337
-    Data4: 917330682
-  Banks:
-  - {fileID: 1507753814676677064}
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 700
 --- !u!114 &-8883524665864851908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1237,33 +1182,6 @@ MonoBehaviour:
   - Name: 
     Value: 104460
   Exists: 1
---- !u!114 &-8873224355915778369
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/Find
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/Find
-  Guid:
-    Data1: -763716652
-    Data2: 1193763075
-    Data3: -409356657
-    Data4: -1718232300
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1500
 --- !u!114 &-8857920002660980277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2449,34 +2367,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 2000
   Length: 687
---- !u!114 &-8540384781172682573
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BGM/level2
-  m_EditorClassIdentifier: 
-  Path: event:/BGM/level2
-  Guid:
-    Data1: 487820021
-    Data2: 1076593456
-    Data3: -180217427
-    Data4: -632360628
-  Banks:
-  - {fileID: -4165557587428182921}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 6691591742026052370}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-8539248820567092034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3459,33 +3349,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 2000
   Length: 2905
---- !u!114 &-8230601432690964861
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Zhang/fireBallBefore
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Zhang/fireBallBefore
-  Guid:
-    Data1: -1539244430
-    Data2: 1286229981
-    Data3: -799409531
-    Data4: -137286821
-  Banks:
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3500
 --- !u!114 &-8218458517996228936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4788,33 +4651,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &-7830081606640449514
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/ShierdBO
-  m_EditorClassIdentifier: 
-  Path: event:/Player/ShierdBO
-  Guid:
-    Data1: 1970896365
-    Data2: 1153079221
-    Data3: 1430460831
-    Data4: 63595538
-  Banks:
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 859
 --- !u!114 &-7823421278072818458
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5199,33 +5035,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 93000
---- !u!114 &-7711905966225017620
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/hitPro3
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/hitPro3
-  Guid:
-    Data1: -1922060507
-    Data2: 1116545324
-    Data3: 318417078
-    Data4: -1204278240
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 500
 --- !u!114 &-7704975077817810192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5440,33 +5249,6 @@ MonoBehaviour:
   MinDistance: 250
   MaxDistance: 3000
   Length: 464
---- !u!114 &-7644036939823744276
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/duiduiBorn
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/duiduiBorn
-  Guid:
-    Data1: 2106384148
-    Data2: 1305044754
-    Data3: 1291095955
-    Data4: 1144613103
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1304
 --- !u!114 &-7639806215765022558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6888,33 +6670,6 @@ MonoBehaviour:
   MinDistance: 60.5
   MaxDistance: 1600
   Length: 6705
---- !u!114 &-7196430900277599567
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/JiDu/little
-  m_EditorClassIdentifier: 
-  Path: event:/Level/JiDu/little
-  Guid:
-    Data1: -1279501071
-    Data2: 1214411599
-    Data3: -1192536899
-    Data4: 169022480
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 2000
 --- !u!114 &-7190380437547782167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7936,33 +7691,6 @@ MonoBehaviour:
   MinDistance: 300
   MaxDistance: 3000
   Length: 4625
---- !u!114 &-6844415709808818285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/dash
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/dash
-  Guid:
-    Data1: -1926667852
-    Data2: 1269252716
-    Data3: 995966856
-    Data4: 34789136
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 500
 --- !u!114 &-6837247613718588448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9383,33 +9111,6 @@ MonoBehaviour:
   MinDistance: 40
   MaxDistance: 2300
   Length: 14794
---- !u!114 &-6373378551435018570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/inCrazy
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/inCrazy
-  Guid:
-    Data1: -18954704
-    Data2: 1233517056
-    Data3: -1994222709
-    Data4: 1897649585
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-6368887050557815838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9631,33 +9332,6 @@ MonoBehaviour:
   MinDistance: 45
   MaxDistance: 2000
   Length: 2001
---- !u!114 &-6284885784880337079
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/humanHitPro
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/humanHitPro
-  Guid:
-    Data1: -133935038
-    Data2: 1116791598
-    Data3: 815336577
-    Data4: -1864050890
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1000
 --- !u!114 &-6284021259397111311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11405,33 +11079,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 1400
   Length: 10000
---- !u!114 &-5802433818892141622
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/hitPro4Alina
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/hitPro4Alina
-  Guid:
-    Data1: 521022449
-    Data2: 1255661339
-    Data3: 2016991885
-    Data4: 663063990
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1000
 --- !u!114 &-5787502876022527582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12456,33 +12103,6 @@ MonoBehaviour:
   MinDistance: 55
   MaxDistance: 2000
   Length: 227
---- !u!114 &-5517969959711534048
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Shift
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Shift
-  Guid:
-    Data1: -614335457
-    Data2: 1077636631
-    Data3: 1208620710
-    Data4: -1193569609
-  Banks:
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1060
 --- !u!114 &-5502368852420390448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14504,33 +14124,6 @@ MonoBehaviour:
   MinDistance: 200
   MaxDistance: 2800
   Length: 736
---- !u!114 &-5049748237765772225
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/panelOpen
-  m_EditorClassIdentifier: 
-  Path: event:/UI/panelOpen
-  Guid:
-    Data1: 1985220937
-    Data2: 1203430167
-    Data3: 2096353723
-    Data4: 730003340
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 757
 --- !u!114 &-5044497876576941354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15209,24 +14802,6 @@ MonoBehaviour:
   MinDistance: 55
   MaxDistance: 2100
   Length: 180021
---- !u!114 &-4846241738766271847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/UI.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/StreamingAssets/Desktop/UI.bank
-  Name: UI
-  StudioPath: bank:/UI
-  lastModified: 638709098151379163
-  FileSizes: []
-  Exists: 1
 --- !u!114 &-4843255757651160939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15666,33 +15241,6 @@ MonoBehaviour:
   MinDistance: 20
   MaxDistance: 3000
   Length: 1279
---- !u!114 &-4714257378938507111
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/hit2
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/hit2
-  Guid:
-    Data1: 940405067
-    Data2: 1201750410
-    Data3: 737529267
-    Data4: 793928293
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1000
 --- !u!114 &-4704392963902472691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16535,33 +16083,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 381419
---- !u!114 &-4533141045715522200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/hit
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/hit
-  Guid:
-    Data1: 1898428562
-    Data2: 1313618158
-    Data3: -576110445
-    Data4: 1209532861
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-4523663122843374891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17304,26 +16825,6 @@ MonoBehaviour:
   MinDistance: 350
   MaxDistance: 3800
   Length: 1007
---- !u!114 &-4280509904968894253
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.strings.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/StreamingAssets/Desktop/Master.strings.bank
-  Name: Master.strings
-  StudioPath: bank:/Master.strings
-  lastModified: 638709098144510573
-  FileSizes:
-  - Name: 
-    Value: 4710
-  Exists: 1
 --- !u!114 &-4278977055714894156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17459,35 +16960,6 @@ MonoBehaviour:
   MinDistance: 90
   MaxDistance: 2500
   Length: 750
---- !u!114 &-4234598771482279668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BGM/normalBGM
-  m_EditorClassIdentifier: 
-  Path: event:/BGM/normalBGM
-  Guid:
-    Data1: -371365592
-    Data2: 1286140963
-    Data3: 316346754
-    Data4: 889232486
-  Banks:
-  - {fileID: -4165557587428182921}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 3447034894869763424}
-  - {fileID: 6924399007373703966}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 175057
 --- !u!114 &-4224532519115178759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17702,24 +17174,6 @@ MonoBehaviour:
   MinDistance: 45
   MaxDistance: 2000
   Length: 600
---- !u!114 &-4165557587428182921
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Music.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/StreamingAssets/Desktop/Music.bank
-  Name: Music
-  StudioPath: bank:/Music
-  lastModified: 638709098151304258
-  FileSizes: []
-  Exists: 1
 --- !u!114 &-4160471011527281413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17751,34 +17205,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 2247
---- !u!114 &-4152576472907632130
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BGM/canChangeBGM
-  m_EditorClassIdentifier: 
-  Path: event:/BGM/canChangeBGM
-  Guid:
-    Data1: -618563349
-    Data2: 1169533542
-    Data3: -1537363266
-    Data4: 525554568
-  Banks:
-  - {fileID: -4165557587428182921}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 2884349625646995648}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-4147859368035378516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18512,33 +17938,6 @@ MonoBehaviour:
   MinDistance: 55
   MaxDistance: 2000
   Length: 96
---- !u!114 &-3931056669033748296
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/death2
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/death2
-  Guid:
-    Data1: 585124934
-    Data2: 1082893621
-    Data3: -197377360
-    Data4: -680343
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1900
 --- !u!114 &-3913500301476862537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20068,34 +19467,6 @@ MonoBehaviour:
   MinDistance: 250
   MaxDistance: 3000
   Length: 343
---- !u!114 &-3517130878371411683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BGM/level3
-  m_EditorClassIdentifier: 
-  Path: event:/BGM/level3
-  Guid:
-    Data1: 832957452
-    Data2: 1140209482
-    Data3: -876204866
-    Data4: 2079771819
-  Banks:
-  - {fileID: -4165557587428182921}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: -1117411006092169140}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-3513564279083101258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21911,33 +21282,6 @@ MonoBehaviour:
   MinDistance: 150
   MaxDistance: 2200
   Length: 1945
---- !u!114 &-3050607011465878522
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/levelUP
-  m_EditorClassIdentifier: 
-  Path: event:/UI/levelUP
-  Guid:
-    Data1: 1918097816
-    Data2: 1125578994
-    Data3: 998602373
-    Data4: 754209068
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1750
 --- !u!114 &-3048482730326185352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21965,33 +21309,6 @@ MonoBehaviour:
   MinDistance: 40
   MaxDistance: 3000
   Length: 2812
---- !u!114 &-3035024917904747446
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/hitPro2
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/hitPro2
-  Guid:
-    Data1: 813736395
-    Data2: 1149352611
-    Data3: 1665085364
-    Data4: 338746452
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 500
 --- !u!114 &-3031510544150040992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22208,33 +21525,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 1100
   Length: 52330
---- !u!114 &-2986319201508022083
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/ShiftOut
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/ShiftOut
-  Guid:
-    Data1: -1233657674
-    Data2: 1146000034
-    Data3: -1627137389
-    Data4: 924588263
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1050
 --- !u!114 &-2971196818601507093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22987,33 +22277,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1750
---- !u!114 &-2761787396238873940
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/noHumanHitPro
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/noHumanHitPro
-  Guid:
-    Data1: -1386928975
-    Data2: 1147647731
-    Data3: 1366092934
-    Data4: -1253025321
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 860
 --- !u!114 &-2753425637613887563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23331,33 +22594,6 @@ MonoBehaviour:
   MinDistance: 20
   MaxDistance: 3000
   Length: 460
---- !u!114 &-2661191418271909516
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/JiDu/big
-  m_EditorClassIdentifier: 
-  Path: event:/Level/JiDu/big
-  Guid:
-    Data1: 1378374623
-    Data2: 1289641225
-    Data3: -212075390
-    Data4: -627571426
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3550
 --- !u!114 &-2659877323311703692
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23386,33 +22622,6 @@ MonoBehaviour:
   MinDistance: 250
   MaxDistance: 10000
   Length: 7
---- !u!114 &-2651560950126659185
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/panelClose
-  m_EditorClassIdentifier: 
-  Path: event:/UI/panelClose
-  Guid:
-    Data1: 1255206551
-    Data2: 1232153800
-    Data3: -225771114
-    Data4: 200427319
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 489
 --- !u!114 &-2649355579784270833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24091,33 +23300,6 @@ MonoBehaviour:
   MinDistance: 100
   MaxDistance: 4000
   Length: 2460
---- !u!114 &-2477571188619360845
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/AoMan/qiziHit
-  m_EditorClassIdentifier: 
-  Path: event:/Level/AoMan/qiziHit
-  Guid:
-    Data1: -745152624
-    Data2: 1113084794
-    Data3: -1888379203
-    Data4: -1952434004
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1453
 --- !u!114 &-2461390364413259793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24426,33 +23608,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 2247
---- !u!114 &-2411061623204094547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/Biu
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/Biu
-  Guid:
-    Data1: -2007295904
-    Data2: 1118967080
-    Data3: 1335762560
-    Data4: 219443563
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 4103
 --- !u!114 &-2409563876499343982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26740,33 +25895,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 62395
---- !u!114 &-1720983245397590284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BGM/startBGM
-  m_EditorClassIdentifier: 
-  Path: event:/BGM/startBGM
-  Guid:
-    Data1: 1892417164
-    Data2: 1182488112
-    Data3: -2104688488
-    Data4: -862630805
-  Banks:
-  - {fileID: -4165557587428182921}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 137743
 --- !u!114 &-1717918741103891959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26794,34 +25922,6 @@ MonoBehaviour:
   MinDistance: 200
   MaxDistance: 2800
   Length: 3094
---- !u!114 &-1705251519469994615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/AoMan/qiziGround
-  m_EditorClassIdentifier: 
-  Path: event:/Level/AoMan/qiziGround
-  Guid:
-    Data1: 734215918
-    Data2: 1119540875
-    Data3: 1169643658
-    Data4: -315299311
-  Banks:
-  - {fileID: 5050173385049474763}
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 900
 --- !u!114 &-1694928113169936317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26849,33 +25949,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 1000
   Length: 31
---- !u!114 &-1686739200370394227
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/BaoShi/pipeHit
-  m_EditorClassIdentifier: 
-  Path: event:/Level/BaoShi/pipeHit
-  Guid:
-    Data1: -122122420
-    Data2: 1192904770
-    Data3: 85804949
-    Data4: -649311854
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 500
 --- !u!114 &-1680370285229183188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27116,33 +26189,6 @@ MonoBehaviour:
   MinDistance: 300
   MaxDistance: 1800
   Length: 2000
---- !u!114 &-1638222805527187737
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/DashEnemy/ZhuangJi
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/DashEnemy/ZhuangJi
-  Guid:
-    Data1: -1993678372
-    Data2: 1270003564
-    Data3: 725574058
-    Data4: -1249107661
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 740
 --- !u!114 &-1633567978328075448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28869,30 +27915,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &-1117411006092169140
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/level3/battleState
-  m_EditorClassIdentifier: 
-  Name: battleState
-  StudioPath: 
-  Min: 0
-  Max: 2
-  Default: 0
-  ID:
-    data1: 2261544512
-    data2: 1316730235
-  Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
 --- !u!114 &-1116800187909248295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29833,33 +28855,6 @@ MonoBehaviour:
   MinDistance: 25
   MaxDistance: 5600
   Length: 3832
---- !u!114 &-842112402677091054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/BaoShi/changziGround
-  m_EditorClassIdentifier: 
-  Path: event:/Level/BaoShi/changziGround
-  Guid:
-    Data1: 1857409870
-    Data2: 1130176937
-    Data3: 1241340338
-    Data4: -356748162
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 900
 --- !u!114 &-824926359201719169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30482,33 +29477,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 22092
---- !u!114 &-618879848645178490
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/click
-  m_EditorClassIdentifier: 
-  Path: event:/UI/click
-  Guid:
-    Data1: 1026016695
-    Data2: 1238185565
-    Data3: 837902754
-    Data4: 1755151777
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 500
 --- !u!114 &-612752305822997852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30641,34 +29609,6 @@ MonoBehaviour:
   MinDistance: 45
   MaxDistance: 2000
   Length: 2000
---- !u!114 &-550966833359404803
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/shierdBoom
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/shierdBoom
-  Guid:
-    Data1: -108552373
-    Data2: 1210542313
-    Data3: 1235315599
-    Data4: -948170495
-  Banks:
-  - {fileID: 6625363478398423374}
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 2000
 --- !u!114 &-545523952082051966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30750,34 +29690,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 96
---- !u!114 &-520870110914570270
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Sword/sword2
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Sword/sword2
-  Guid:
-    Data1: 1475962649
-    Data2: 1114592739
-    Data3: -565912959
-    Data4: -2049389134
-  Banks:
-  - {fileID: 1507753814676677064}
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 550
 --- !u!114 &-511163331328131952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30965,33 +29877,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 3062
---- !u!114 &-482535687882503267
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/BeforeSkill
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/BeforeSkill
-  Guid:
-    Data1: 419229060
-    Data2: 1113666753
-    Data3: -1624433772
-    Data4: -1575955218
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1200
 --- !u!114 &-476353022127014190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32747,33 +31632,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 5000
   Length: 2650
---- !u!114 &-19974910118079682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/FireBall
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/FireBall
-  Guid:
-    Data1: 1397872379
-    Data2: 1220526660
-    Data3: -478467676
-    Data4: 290923906
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1142
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32787,92 +31645,92 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: 
   EditorBanks:
-  - {fileID: -4280509904968894253}
-  - {fileID: 1507753814676677064}
-  - {fileID: 5050173385049474763}
-  - {fileID: 6625363478398423374}
-  - {fileID: 5344142583646577430}
-  - {fileID: -4165557587428182921}
-  - {fileID: 6299324134500616923}
-  - {fileID: -4846241738766271847}
+  - {fileID: -8778885770078823188}
+  - {fileID: 388820172303000122}
+  - {fileID: -3118858148336421536}
+  - {fileID: 5115863516008419625}
+  - {fileID: -2965920701333897798}
+  - {fileID: -5958584118135741800}
+  - {fileID: 3853215865083088334}
+  - {fileID: 8465662700104142023}
   EditorEvents:
-  - {fileID: -8925982483803985268}
-  - {fileID: -520870110914570270}
-  - {fileID: 8428041716600258054}
-  - {fileID: -6373378551435018570}
-  - {fileID: 3865471260186536212}
-  - {fileID: 793261598200715760}
-  - {fileID: -8896319832427509385}
-  - {fileID: -2411061623204094547}
-  - {fileID: 9009036354414163849}
-  - {fileID: -482535687882503267}
-  - {fileID: -4533141045715522200}
-  - {fileID: -6844415709808818285}
-  - {fileID: -2986319201508022083}
-  - {fileID: 1147566970639849834}
-  - {fileID: 1961506471095642237}
-  - {fileID: 7076851033993517539}
-  - {fileID: 2412019900471514345}
-  - {fileID: 4284151549230619983}
-  - {fileID: -1686739200370394227}
-  - {fileID: -842112402677091054}
-  - {fileID: 8544852758823162230}
-  - {fileID: 854112653706252808}
-  - {fileID: 6276082732754891611}
-  - {fileID: -2477571188619360845}
-  - {fileID: 6387172507114527547}
-  - {fileID: -2661191418271909516}
-  - {fileID: -1705251519469994615}
-  - {fileID: -7196430900277599567}
-  - {fileID: -550966833359404803}
-  - {fileID: 784497565301692765}
-  - {fileID: -7644036939823744276}
-  - {fileID: 1567521277512581894}
-  - {fileID: -7711905966225017620}
-  - {fileID: 7910863728161873985}
-  - {fileID: 4916786994681523696}
-  - {fileID: -6284885784880337079}
-  - {fileID: -3931056669033748296}
-  - {fileID: 5256451599386753469}
-  - {fileID: -4714257378938507111}
-  - {fileID: 7401214541385376633}
-  - {fileID: -2761787396238873940}
-  - {fileID: 8963581830943870334}
-  - {fileID: -3035024917904747446}
-  - {fileID: -8873224355915778369}
-  - {fileID: 484119567336551899}
-  - {fileID: -1638222805527187737}
-  - {fileID: -5802433818892141622}
-  - {fileID: -19974910118079682}
-  - {fileID: -3517130878371411683}
-  - {fileID: -4234598771482279668}
-  - {fileID: -1720983245397590284}
-  - {fileID: 4625085017655890594}
-  - {fileID: -4152576472907632130}
-  - {fileID: -8540384781172682573}
-  - {fileID: -5517969959711534048}
-  - {fileID: 8544464591312133343}
-  - {fileID: 7154469334007788317}
-  - {fileID: -8230601432690964861}
-  - {fileID: 4410033730584157967}
-  - {fileID: 5229034315544353184}
-  - {fileID: -7830081606640449514}
-  - {fileID: 7103282207203865367}
-  - {fileID: 2926168216486118115}
-  - {fileID: -5049748237765772225}
-  - {fileID: 8315607813845719111}
-  - {fileID: -2651560950126659185}
-  - {fileID: -3050607011465878522}
-  - {fileID: -618879848645178490}
-  - {fileID: 8717392974164567450}
-  - {fileID: 4341302140444769957}
-  - {fileID: 3454588658725390913}
+  - {fileID: 4403026705067694072}
+  - {fileID: -4019063898008346766}
+  - {fileID: 1612549992429506248}
+  - {fileID: -8705845746405890618}
+  - {fileID: 7443250127063496991}
+  - {fileID: -3168343226841529750}
+  - {fileID: -6711532581190168277}
+  - {fileID: -8798358925352775329}
+  - {fileID: 7904039637755768706}
+  - {fileID: 2685916904012353420}
+  - {fileID: 6602532726316013811}
+  - {fileID: -5687751763485561509}
+  - {fileID: -2753425637613887563}
+  - {fileID: 7933337537003720560}
+  - {fileID: 6989118296912997739}
+  - {fileID: -5109523799462577393}
+  - {fileID: 8028917093375382984}
+  - {fileID: -8407907594547327154}
+  - {fileID: -6099260700894781746}
+  - {fileID: -5269794393334011648}
+  - {fileID: -5180931222793604188}
+  - {fileID: -5943415598966867952}
+  - {fileID: 5001536298084412634}
+  - {fileID: 5339918300382739629}
+  - {fileID: 4055174126697715841}
+  - {fileID: -419990921352679833}
+  - {fileID: -304241598226604161}
+  - {fileID: -5658110486816395847}
+  - {fileID: 6756150471353834927}
+  - {fileID: 3185260275471682028}
+  - {fileID: -2706052945025680684}
+  - {fileID: -6619424816929555559}
+  - {fileID: -2639114484435340639}
+  - {fileID: -1454640563251985163}
+  - {fileID: -6904472756061457700}
+  - {fileID: 7193103095861375759}
+  - {fileID: 5605247665918072014}
+  - {fileID: 4097801463777979553}
+  - {fileID: -6926271475207456531}
+  - {fileID: 9038025077874969750}
+  - {fileID: 224209239367178755}
+  - {fileID: 2631048773476100522}
+  - {fileID: 3310330222089241769}
+  - {fileID: -6268547047633339067}
+  - {fileID: -3707571669102523151}
+  - {fileID: 3550108393941515138}
+  - {fileID: 2820725173790943242}
+  - {fileID: -7943144016858593640}
+  - {fileID: 4324516299399354539}
+  - {fileID: -470352520495715558}
+  - {fileID: 8299913747400880492}
+  - {fileID: -4745080920986769640}
+  - {fileID: 789354935432458667}
+  - {fileID: 4345618303325075137}
+  - {fileID: -1570724367052301675}
+  - {fileID: -5044497876576941354}
+  - {fileID: -7999698272134655339}
+  - {fileID: 3511095156329029946}
+  - {fileID: -2767429430411853572}
+  - {fileID: 1900362704759716902}
+  - {fileID: 6040296492140265881}
+  - {fileID: 2059665929396517257}
+  - {fileID: 371410847571109035}
+  - {fileID: -8802070510281140929}
+  - {fileID: 6241533680829573257}
+  - {fileID: -75874575243126992}
+  - {fileID: -8552256648099853154}
+  - {fileID: -1941741377780363260}
+  - {fileID: -2336403850995308569}
+  - {fileID: 8488648297064791864}
+  - {fileID: 9034025379639419295}
   EditorParameters: []
   MasterBanks:
-  - {fileID: 6625363478398423374}
+  - {fileID: 388820172303000122}
   StringsBanks:
-  - {fileID: -4280509904968894253}
-  cacheTime: 638709098151379163
+  - {fileID: -8778885770078823188}
+  cacheTime: 637967967853685850
   cacheVersion: 131591
 --- !u!114 &1497936112224745
 MonoBehaviour:
@@ -34491,33 +33349,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 2247
---- !u!114 &484119567336551899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/Gun/Fire
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/Gun/Fire
-  Guid:
-    Data1: -1664241196
-    Data2: 1092802911
-    Data3: 997686916
-    Data4: 1214570964
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 800
 --- !u!114 &487904232218900375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35170,34 +34001,6 @@ MonoBehaviour:
   MinDistance: 70
   MaxDistance: 3400
   Length: 105
---- !u!114 &784497565301692765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SuCai/hitBoom
-  m_EditorClassIdentifier: 
-  Path: event:/SuCai/hitBoom
-  Guid:
-    Data1: -1081709663
-    Data2: 1262108867
-    Data3: 93445037
-    Data4: 2074159386
-  Banks:
-  - {fileID: 6625363478398423374}
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &789354935432458667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35281,33 +34084,6 @@ MonoBehaviour:
   MinDistance: 350
   MaxDistance: 4000
   Length: 2972
---- !u!114 &793261598200715760
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/Sword3
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/Sword3
-  Guid:
-    Data1: 419716941
-    Data2: 1192484975
-    Data3: -1952487033
-    Data4: -638242776
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1000
 --- !u!114 &793947229653885437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35467,33 +34243,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &854112653706252808
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/BaoShi/fire
-  m_EditorClassIdentifier: 
-  Path: event:/Level/BaoShi/fire
-  Guid:
-    Data1: 479570307
-    Data2: 1195408038
-    Data3: 1904795321
-    Data4: -1404718779
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3092
 --- !u!114 &857282274135821216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36691,33 +35440,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 2976
---- !u!114 &1147566970639849834
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/Sword2
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/Sword2
-  Guid:
-    Data1: 1513434823
-    Data2: 1145191571
-    Data3: -1416903278
-    Data4: -1101005319
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 550
 --- !u!114 &1152668007852759540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37637,24 +36359,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 202625
---- !u!114 &1507753814676677064
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/BOSS.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/StreamingAssets/Desktop/BOSS.bank
-  Name: BOSS
-  StudioPath: bank:/BOSS
-  lastModified: 638709098144460721
-  FileSizes: []
-  Exists: 1
 --- !u!114 &1531410417461302718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37867,33 +36571,6 @@ MonoBehaviour:
   MinDistance: 55
   MaxDistance: 2100
   Length: 1597
---- !u!114 &1567521277512581894
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/humanHitNormal
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/humanHitNormal
-  Guid:
-    Data1: 1905122581
-    Data2: 1206679206
-    Data3: -1747558505
-    Data4: -535223658
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 320
 --- !u!114 &1567689703038597798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39470,33 +38147,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 2000
   Length: 2000
---- !u!114 &1961506471095642237
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/heal
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/heal
-  Guid:
-    Data1: 1928162538
-    Data2: 1116988990
-    Data3: -1787632983
-    Data4: 778667051
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3500
 --- !u!114 &1995762306818820338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40990,33 +39640,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 10259
---- !u!114 &2412019900471514345
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/JiDu/hurt
-  m_EditorClassIdentifier: 
-  Path: event:/Level/JiDu/hurt
-  Guid:
-    Data1: -702462945
-    Data2: 1128856070
-    Data3: -854931534
-    Data4: -1547881415
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1000
 --- !u!114 &2431111149437525845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42665,30 +41288,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 3733
---- !u!114 &2884349625646995648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/canChangeBGM/normalBattleState
-  m_EditorClassIdentifier: 
-  Name: normalBattleState
-  StudioPath: 
-  Min: 0
-  Max: 4
-  Default: 0
-  ID:
-    data1: 3458875393
-    data2: 834735275
-  Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
 --- !u!114 &2884595653392691354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42927,33 +41526,6 @@ MonoBehaviour:
   MinDistance: 3400
   MaxDistance: 10000
   Length: 4500
---- !u!114 &2926168216486118115
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/buffItemSelect
-  m_EditorClassIdentifier: 
-  Path: event:/UI/buffItemSelect
-  Guid:
-    Data1: -521372602
-    Data2: 1145996359
-    Data3: -732152937
-    Data4: -439089237
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 679
 --- !u!114 &2934203546786558440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44977,30 +43549,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 2000
   Length: 1375
---- !u!114 &3447034894869763424
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/normalBGM/battleState
-  m_EditorClassIdentifier: 
-  Name: battleState
-  StudioPath: 
-  Min: 0
-  Max: 2
-  Default: 0
-  ID:
-    data1: 2261544512
-    data2: 1316730235
-  Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
 --- !u!114 &3448507813560068366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45055,33 +43603,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 3200
   Length: 31
---- !u!114 &3454588658725390913
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/levelDown
-  m_EditorClassIdentifier: 
-  Path: event:/UI/levelDown
-  Guid:
-    Data1: 2117776107
-    Data2: 1243062241
-    Data3: -2111709540
-    Data4: -1878155682
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1032
 --- !u!114 &3455638404383023192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46566,34 +45087,6 @@ MonoBehaviour:
   lastModified: 637967162514400540
   FileSizes: []
   Exists: 1
---- !u!114 &3865471260186536212
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Sword/sword3
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Sword/sword3
-  Guid:
-    Data1: -220241853
-    Data2: 1286496237
-    Data3: 1760064641
-    Data4: 384271540
-  Banks:
-  - {fileID: 1507753814676677064}
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1000
 --- !u!114 &3866213835113060986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48000,34 +46493,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &4284151549230619983
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/shierdHit
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/shierdHit
-  Guid:
-    Data1: 531711809
-    Data2: 1168827845
-    Data3: -1460540280
-    Data4: -483588137
-  Banks:
-  - {fileID: 5050173385049474763}
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 500
 --- !u!114 &4298219187533605688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48302,33 +46767,6 @@ MonoBehaviour:
   MinDistance: 250
   MaxDistance: 10000
   Length: 7
---- !u!114 &4341302140444769957
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/readySelect
-  m_EditorClassIdentifier: 
-  Path: event:/UI/readySelect
-  Guid:
-    Data1: -413801503
-    Data2: 1096939192
-    Data3: -1660767851
-    Data4: 1875168737
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 6466
 --- !u!114 &4345618303325075137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48624,33 +47062,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 800
---- !u!114 &4410033730584157967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Zhang/fireBallBoom
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Zhang/fireBallBoom
-  Guid:
-    Data1: 2028381328
-    Data2: 1173769548
-    Data3: 294191506
-    Data4: -1707743612
-  Banks:
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 940
 --- !u!114 &4419574675164178880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49341,34 +47752,6 @@ MonoBehaviour:
   MinDistance: 200
   MaxDistance: 2800
   Length: 10411
---- !u!114 &4625085017655890594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BGM/finalBGM
-  m_EditorClassIdentifier: 
-  Path: event:/BGM/finalBGM
-  Guid:
-    Data1: -1892731713
-    Data2: 1078119552
-    Data3: -114837616
-    Data4: -174089565
-  Banks:
-  - {fileID: -4165557587428182921}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 5073006703947238108}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &4625769291775716690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50393,33 +48776,6 @@ MonoBehaviour:
   MinDistance: 250
   MaxDistance: 3000
   Length: 2000
---- !u!114 &4916786994681523696
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/shift
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/shift
-  Guid:
-    Data1: -1509432012
-    Data2: 1313722439
-    Data3: -148085346
-    Data4: -1107823343
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 500
 --- !u!114 &4924137539848900238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50803,24 +49159,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 2000
   Length: 3656
---- !u!114 &5050173385049474763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Level.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/StreamingAssets/Desktop/Level.bank
-  Name: Level
-  StudioPath: bank:/Level
-  lastModified: 638709098144500599
-  FileSizes: []
-  Exists: 1
 --- !u!114 &5050425709432391380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50948,30 +49286,6 @@ MonoBehaviour:
   ID:
     data1: 656940016
     data2: 415635816
-  Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
---- !u!114 &5073006703947238108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/finalBGM/bossState
-  m_EditorClassIdentifier: 
-  Name: bossState
-  StudioPath: 
-  Min: 0
-  Max: 10
-  Default: 0
-  ID:
-    data1: 219236528
-    data2: 3067688035
   Type: 0
   IsGlobal: 0
   Labels: []
@@ -51398,33 +49712,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &5229034315544353184
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Zhang/fireBallBoomLow
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Zhang/fireBallBoomLow
-  Guid:
-    Data1: -2117314353
-    Data2: 1188670947
-    Data3: 406544038
-    Data4: -1487518392
-  Banks:
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 3620
 --- !u!114 &5236726105790727891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51508,33 +49795,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 475
---- !u!114 &5256451599386753469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/DuiDui/DashNoMachine
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/DuiDui/DashNoMachine
-  Guid:
-    Data1: 1412010311
-    Data2: 1205175735
-    Data3: 435216267
-    Data4: -2043350120
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 750
 --- !u!114 &5256457350233026036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51831,24 +50091,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1850
---- !u!114 &5344142583646577430
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Monster.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/StreamingAssets/Desktop/Monster.bank
-  Name: Monster
-  StudioPath: bank:/Monster
-  lastModified: 638709098144555511
-  FileSizes: []
-  Exists: 1
 --- !u!114 &5361129900016771467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55194,33 +53436,6 @@ MonoBehaviour:
   MinDistance: 45
   MaxDistance: 2000
   Length: 0
---- !u!114 &6276082732754891611
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/BaoShi/gulugulu
-  m_EditorClassIdentifier: 
-  Path: event:/Level/BaoShi/gulugulu
-  Guid:
-    Data1: -31239035
-    Data2: 1141845352
-    Data3: -308221042
-    Data4: 1639600816
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 1
-  Is3D: 1
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 26775
 --- !u!114 &6278684120063269290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55248,24 +53463,6 @@ MonoBehaviour:
   MinDistance: 350
   MaxDistance: 3800
   Length: 870
---- !u!114 &6299324134500616923
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Player.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/StreamingAssets/Desktop/Player.bank
-  Name: Player
-  StudioPath: bank:/Player
-  lastModified: 638709098151359214
-  FileSizes: []
-  Exists: 1
 --- !u!114 &6306912765524808794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55677,33 +53874,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 89456
---- !u!114 &6387172507114527547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/AoMan/qiziBoom
-  m_EditorClassIdentifier: 
-  Path: event:/Level/AoMan/qiziBoom
-  Guid:
-    Data1: -1421656404
-    Data2: 1104175698
-    Data3: 1618065842
-    Data4: -370237163
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1850
 --- !u!114 &6390498847915403240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56582,24 +54752,6 @@ MonoBehaviour:
   MinDistance: 200
   MaxDistance: 2800
   Length: 5719
---- !u!114 &6625363478398423374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/StreamingAssets/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 638709098144510573
-  FileSizes: []
-  Exists: 1
 --- !u!114 &6661489302568814860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56766,30 +54918,6 @@ MonoBehaviour:
   MinDistance: 250
   MaxDistance: 3100
   Length: 7
---- !u!114 &6691591742026052370
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/level2/battleState
-  m_EditorClassIdentifier: 
-  Name: battleState
-  StudioPath: 
-  Min: 0
-  Max: 2
-  Default: 0
-  ID:
-    data1: 2261544512
-    data2: 1316730235
-  Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
 --- !u!114 &6698478556428031950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57515,30 +55643,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 3200
   Length: 675
---- !u!114 &6924399007373703966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/normalBGM/levelID
-  m_EditorClassIdentifier: 
-  Name: levelID
-  StudioPath: 
-  Min: 0
-  Max: 4
-  Default: 0
-  ID:
-    data1: 2248135172
-    data2: 1018543673
-  Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
 --- !u!114 &6925058202472279935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58129,34 +56233,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &7076851033993517539
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Sword/sword1
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Sword/sword1
-  Guid:
-    Data1: 356661758
-    Data2: 1232962140
-    Data3: 1655966359
-    Data4: -1400448668
-  Banks:
-  - {fileID: 1507753814676677064}
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 400
 --- !u!114 &7092466353052855768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58212,33 +56288,6 @@ MonoBehaviour:
   MinDistance: 10
   MaxDistance: 1800
   Length: 630
---- !u!114 &7103282207203865367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/ItemSelect
-  m_EditorClassIdentifier: 
-  Path: event:/UI/ItemSelect
-  Guid:
-    Data1: 1303319866
-    Data2: 1158158995
-    Data3: 1604845954
-    Data4: 878890836
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 653
 --- !u!114 &7104393295305839540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58399,33 +56448,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &7154469334007788317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/heal
-  m_EditorClassIdentifier: 
-  Path: event:/Player/heal
-  Guid:
-    Data1: -1048974739
-    Data2: 1307503430
-    Data3: 773347203
-    Data4: 274590052
-  Banks:
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 550
 --- !u!114 &7155578863913353818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59441,33 +57463,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 1541
---- !u!114 &7401214541385376633
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/Sword/TriAtt
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/Sword/TriAtt
-  Guid:
-    Data1: 1261084263
-    Data2: 1147116285
-    Data3: 34616455
-    Data4: 268401475
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 2802
 --- !u!114 &7410287830705162178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61309,33 +59304,6 @@ MonoBehaviour:
   MinDistance: 6.4
   MaxDistance: 2000
   Length: 2000
---- !u!114 &7910863728161873985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/noHumanHitNormal
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/noHumanHitNormal
-  Guid:
-    Data1: -188918225
-    Data2: 1273189803
-    Data3: 2101017473
-    Data4: 638800181
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 700
 --- !u!114 &7915450243466520568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62729,33 +60697,6 @@ MonoBehaviour:
   MinDistance: 50
   MaxDistance: 2000
   Length: 830
---- !u!114 &8315607813845719111
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/buffInfoOpen
-  m_EditorClassIdentifier: 
-  Path: event:/UI/buffInfoOpen
-  Guid:
-    Data1: -1630319247
-    Data2: 1200812940
-    Data3: 800133284
-    Data4: 331445580
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1044
 --- !u!114 &8326662628700482053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63244,33 +61185,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 2990
---- !u!114 &8428041716600258054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/Sword1
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/Sword1
-  Guid:
-    Data1: -2096051672
-    Data2: 1319485645
-    Data3: -1846761846
-    Data4: 1470313835
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 400
 --- !u!114 &8429205710391538926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63717,60 +61631,6 @@ MonoBehaviour:
   MinDistance: 300
   MaxDistance: 4000
   Length: 440
---- !u!114 &8544464591312133343
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Player/Sword/HaveayAtt
-  m_EditorClassIdentifier: 
-  Path: event:/Player/Sword/HaveayAtt
-  Guid:
-    Data1: 1034543703
-    Data2: 1185988479
-    Data3: -963039350
-    Data4: 1591309226
-  Banks:
-  - {fileID: 6299324134500616923}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1240
---- !u!114 &8544852758823162230
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Level/BaoShi/pipeBoom
-  m_EditorClassIdentifier: 
-  Path: event:/Level/BaoShi/pipeBoom
-  Guid:
-    Data1: -320099497
-    Data2: 1325782343
-    Data3: 777419917
-    Data4: -482578783
-  Banks:
-  - {fileID: 5050173385049474763}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 982
 --- !u!114 &8551552652173337981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64192,33 +62052,6 @@ MonoBehaviour:
   MinDistance: 250
   MaxDistance: 3000
   Length: 31
---- !u!114 &8717392974164567450
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/smallItemSelect
-  m_EditorClassIdentifier: 
-  Path: event:/UI/smallItemSelect
-  Guid:
-    Data1: 1020475834
-    Data2: 1252493131
-    Data3: 306796184
-    Data4: 1589260449
-  Banks:
-  - {fileID: -4846241738766271847}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 391
 --- !u!114 &8726811235789136297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65294,33 +63127,6 @@ MonoBehaviour:
   MinDistance: 250
   MaxDistance: 10000
   Length: 7
---- !u!114 &8963581830943870334
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Monster/NorMal/death1
-  m_EditorClassIdentifier: 
-  Path: event:/Monster/NorMal/death1
-  Guid:
-    Data1: 1486470070
-    Data2: 1315359654
-    Data3: -339021637
-    Data4: 730646120
-  Banks:
-  - {fileID: 5344142583646577430}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 1350
 --- !u!114 &8966338802433558040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65453,33 +63259,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 0
   Length: 7272
---- !u!114 &9009036354414163849
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/BOSS/gunFire
-  m_EditorClassIdentifier: 
-  Path: event:/BOSS/gunFire
-  Guid:
-    Data1: -1617132929
-    Data2: 1153544822
-    Data3: 1677326730
-    Data4: 497903576
-  Banks:
-  - {fileID: 1507753814676677064}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 700
 --- !u!114 &9009375474740824090
 MonoBehaviour:
   m_ObjectHideFlags: 0
