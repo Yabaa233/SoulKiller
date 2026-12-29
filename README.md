@@ -7,7 +7,7 @@
 | [research](research/) | 重制计划、专项研究与草图。新结论更新至对应专题 |
 | [original/unity](original/unity/) | 原版 Unity 工程根目录，版本见 [ProjectVersion.txt](original/unity/ProjectSettings/ProjectVersion.txt)。从 [Assets/Scripts](original/unity/Assets/Scripts/) 查实现 |
 | [original/design](original/design/) | 原团队设计资料。入口为[整体设计草案](original/design/系统文档/整体设计草案.docx)和[关卡指标](original/design/关卡文档/关卡总Metric.xlsx) |
-| `original/windows` | 原版 Windows 发行包，入口为 `original/windows/SoulKiller.exe`。不入库，从 GitHub Release 下载 `SoulKiller-original-windows.zip` 解压到此处 |
+| `original/windows` | 原版 Windows 发行包，入口为 `original/windows/SoulKiller.exe`。不入库，从 [原版运行包 Release](https://github.com/Yabaa233/SoulKiller/releases/tag/original-windows) 下载 `SoulKiller-original-windows.zip` 解压到此处 |
 
 ## 仓库与多端开发
 
