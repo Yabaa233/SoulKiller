@@ -1,0 +1,15 @@
+# 原版 Windows 运行包不入库，打包后发布到 GitHub Release
+/original/windows/
+/release/
+
+# 设计资料中的工具自动备份与 SVN 冲突残留
+*.blend1
+*.r[0-9]*
+
+# 临时目录与系统文件
+/.restore/
+/.remote-inspect.git/
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*

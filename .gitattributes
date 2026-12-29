@@ -1,0 +1,17 @@
+# 设计资料中的二进制文件走 Git LFS（Unity 工程的规则见 original/unity/.gitattributes）
+original/design/**/*.doc filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.docx filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.xlsx filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.png filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.gif filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.blend filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.obj filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.xd filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.sai2 filter=lfs diff=lfs merge=lfs -text
+original/design/**/*.spp filter=lfs diff=lfs merge=lfs -text
+
+*.md text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
